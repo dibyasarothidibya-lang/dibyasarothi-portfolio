@@ -1,32 +1,24 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 
-const NAV_ITEMS = [
-  { href: "/", label: "Overview" },
-  { href: "/work", label: "Engineering Work" },
-  { href: "/about", label: "About" },
-  { href: "/credentials", label: "Credentials" },
-  { href: "/contact", label: "Contact" },
+const ANCHORS = [
+  { href: "#work", label: "Work" },
+  { href: "#expertise", label: "Expertise" },
+  { href: "#about", label: "About" },
+  { href: "#recognition", label: "Recognition" },
+  { href: "#contact", label: "Contact" },
 ];
 
 export function SiteHeader() {
-  const pathname = usePathname();
   const [open, setOpen] = useState(false);
-
-  const isActive = (href: string) => {
-    if (href === "/") return pathname === "/";
-    return pathname === href || pathname.startsWith(`${href}/`);
-  };
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#e5e2dc] bg-white/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <Link
-          href="/"
+        <a
+          href="#top"
           className="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-[#111110]"
         >
           <span
@@ -34,21 +26,17 @@ export function SiteHeader() {
             aria-hidden="true"
           />
           <span>Dibya Sarothi</span>
-        </Link>
+        </a>
 
         <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
-          {NAV_ITEMS.map((item) => (
-            <Link
+          {ANCHORS.map((item) => (
+            <a
               key={item.href}
               href={item.href}
-              className={`text-[14px] transition-colors ${
-                isActive(item.href)
-                  ? "font-medium text-[#111110]"
-                  : "text-[#5e5c56] hover:text-[#111110]"
-              }`}
+              className="font-mono-tech text-[11.5px] uppercase tracking-[0.12em] text-[#5e5c56] transition-colors hover:text-[#111110]"
             >
               {item.label}
-            </Link>
+            </a>
           ))}
         </nav>
 
@@ -69,19 +57,15 @@ export function SiteHeader() {
           aria-label="Mobile"
         >
           <ul className="flex flex-col gap-3">
-            {NAV_ITEMS.map((item) => (
+            {ANCHORS.map((item) => (
               <li key={item.href}>
-                <Link
+                <a
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className={`block py-1 text-[15px] ${
-                    isActive(item.href)
-                      ? "font-medium text-[#e56a17]"
-                      : "text-[#4a4945]"
-                  }`}
+                  className="font-mono-tech block py-1 text-[12.5px] uppercase tracking-[0.12em] text-[#4a4945] hover:text-[#e56a17]"
                 >
                   {item.label}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>

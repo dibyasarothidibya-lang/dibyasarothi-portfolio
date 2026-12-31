@@ -1,38 +1,53 @@
-import Link from "next/link";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import {
   SITE_PROFILE,
   WORK_ITEMS,
   VERIFIED_CREDENTIALS,
   getWorkBySlug,
 } from "@/lib/portfolioData";
-import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
+import {
+  ExpandableProjectSection,
+  InlineDocumentViewer,
+} from "@/components/OnePagePortfolioClient";
 
-const CAPABILITY_ROWS = [
+const EXPERTISE_GROUPS = [
   {
-    area: "Backend systems",
-    detail: "Multi-tenant APIs, RBAC, async job queues, and Rust/Python service architecture.",
-    stack: "Django · FastAPI · Rust (Axum) · Express",
+    index: "01",
+    title: "Backend & Systems",
+    built: ["Python", "Django & DRF", "FastAPI", "Rust (Axum)", "Express.js", "REST APIs", "RBAC & Multi-tenancy"],
   },
   {
-    area: "Full-stack applications",
-    detail: "End-to-end web products with strict TypeScript contracts and fast, restrained UIs.",
-    stack: "Next.js · React · TypeScript · Tailwind",
+    index: "02",
+    title: "Frontend Engineering",
+    built: ["TypeScript", "JavaScript", "React", "Next.js (App Router)", "Tailwind CSS", "MapLibre GL"],
   },
   {
-    area: "Database & data engineering",
-    detail: "Normalized schemas, Row-Level Security, WAL durability, extraction, and deduplication.",
-    stack: "PostgreSQL · SQLite · Redis · Playwright",
+    index: "03",
+    title: "Data & Infrastructure",
+    built: ["PostgreSQL & RLS", "SQLite (WAL)", "Redis / ARQ", "Docker Compose", "Playwright", "Firebase / Azure"],
   },
   {
-    area: "Applied AI",
-    detail: "Evidence-grounded retrieval, schema-gated outputs, and voice/workflow orchestration.",
-    stack: "pgvector · FastMCP · Corrective RAG · Twilio",
+    index: "04",
+    title: "Applied AI",
+    built: ["pgvector & RAG", "Corrective RAG", "5 FastMCP Servers", "Schema-gated LLMs", "Document Extraction"],
+  },
+];
+
+const APPROACH_ITEMS = [
+  {
+    title: "Verify before generating",
+    example: "MediGuard AI",
+    body: "Deterministic PostgreSQL/DGDA and openFDA lookups always run before any language model speaks, so unverified medicine queries return honest not-found states.",
   },
   {
-    area: "Software architecture",
-    detail: "Adapter boundaries, idempotent webhooks, decimal billing math, and explicit failure states.",
-    stack: "Docker · Firebase · GitHub Actions",
+    title: "Enforce boundaries at the lowest layer",
+    example: "VoiceOPS · ClientForge",
+    body: "Tenant isolation belongs inside database Row-Level Security and server-side queryset managers—not just frontend state or informal conventions.",
+  },
+  {
+    title: "Model uncertainty explicitly",
+    example: "AdMind · Primus",
+    body: "Unconfigured external providers report explicitly rather than returning fake success, and distributed sync states separate acknowledged from independently verified.",
   },
 ];
 
@@ -40,14 +55,29 @@ export default function HomePage() {
   const mediguard = getWorkBySlug("mediguard-ai")!;
   const admind = getWorkBySlug("admind")!;
   const voiceops = getWorkBySlug("voiceops")!;
-  const supportingSlugs = ["data-harbour", "clientforge", "omnios", "primus", "bhara-koto"];
-  const supporting = supportingSlugs
-    .map((s) => WORK_ITEMS.find((w) => w.slug === s))
-    .filter((x): x is NonNullable<typeof x> => Boolean(x));
+  const cc = VERIFIED_CREDENTIALS.cloudcamp2026;
+
+  const docs = [
+    {
+      src: cc.certificateImage,
+      alt: "Certificate of Participation — Idea to Unicorn, The International AI Builders Congress 2026",
+      caption: "CloudCamp 2026 Certificate",
+    },
+    {
+      src: cc.tableCardImage,
+      alt: "AI Builders Congress 2026 table card for MediGuard AI",
+      caption: "Table Card · 1-M-02-07",
+    },
+    {
+      src: cc.pitchScriptImage,
+      alt: "MediGuard AI 3-Minute Live Pitch Script",
+      caption: "3-Minute Live Pitch Script",
+    },
+  ];
 
   return (
-    <div>
-      {/* 1. EDITORIAL HERO — Clean 4:5 Portrait, Zero Frame Noise */}
+    <div id="top">
+      {/* 01 — HERO */}
       <section className="overflow-x-hidden border-b border-[#e5e2dc] bg-[#faf9f6]">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-16 lg:py-24">
           <div className="min-w-0 lg:col-span-7">
@@ -62,30 +92,33 @@ export default function HomePage() {
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-6">
-              <Link
-                href="/work"
+              <a
+                href="#work"
                 className="inline-flex items-center gap-2 bg-[#111110] px-5 py-3 text-[14px] font-medium text-white transition-colors hover:bg-[#e56a17]"
               >
                 Explore engineering work
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              </a>
+              <a
+                href="#contact"
+                className="text-[14px] font-medium text-[#111110] underline underline-offset-4 hover:text-[#e56a17]"
+              >
+                Contact
+              </a>
               <a
                 href={SITE_PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#111110] underline underline-offset-4 hover:text-[#e56a17]"
+                className="inline-flex items-center gap-1 text-[14px] font-medium text-[#5e5c56] hover:text-[#111110]"
               >
-                GitHub
-                <ArrowUpRight className="h-4 w-4" />
+                GitHub <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
               <a
                 href={SITE_PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#5e5c56] hover:text-[#111110]"
+                className="inline-flex items-center gap-1 text-[14px] font-medium text-[#5e5c56] hover:text-[#111110]"
               >
-                LinkedIn
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                LinkedIn <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>
           </div>
@@ -100,231 +133,279 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. FLAGSHIP FEATURE — Full-Width Asymmetrical Editorial Narrative */}
-      <section className="mx-auto max-w-6xl px-6 py-24">
-        <div className="flex flex-col justify-between gap-4 border-b border-[#111110] pb-4 sm:flex-row sm:items-end">
-          <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#e56a17]">
-            Flagship Project
-          </p>
-          <p className="font-mono-tech text-[11px] tracking-[0.08em] uppercase text-[#706e67]">
-            Public · Live Deployment · CloudCamp 2026 Showcase
-          </p>
-        </div>
-
-        <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-7">
-            <Link href={`/work/${mediguard.slug}`} className="block overflow-hidden bg-[#faf9f6]">
-              <img
-                src={mediguard.artwork}
-                alt="MediGuard AI conceptual illustration"
-                className="aspect-[3/2] w-full object-cover"
-              />
-            </Link>
-          </div>
-
-          <div className="lg:col-span-5">
-            <h2 className="text-[36px] leading-[1.1] font-semibold tracking-[-0.03em] text-[#111110]">
-              {mediguard.name}
-            </h2>
-            <p className="mt-4 text-[16.5px] leading-[1.65] text-[#2c2b28]">
-              Post-visit healthcare infrastructure built to eliminate guesswork after a doctor&apos;s consultation. Every answer is grounded against nearly 50,000 official DGDA and live openFDA records before AI ever speaks.
-            </p>
-            <p className="mt-4 text-[15px] leading-[1.65] text-[#5e5c56]">
-              Its 2-step, phone-bound QR verification ties a buyer&apos;s number to a package&apos;s batch and serial code—immediately flagging copied or reused scans as counterfeit.
-            </p>
-            <p className="font-mono-tech mt-6 text-[12px] text-[#706e67]">
-              Django · Next.js · PostgreSQL + pgvector · FastMCP · Azure
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-6">
-              <Link
-                href={`/work/${mediguard.slug}`}
-                className="inline-flex items-center gap-2 border-b-2 border-[#e56a17] pb-1 text-[14.5px] font-semibold text-[#111110] hover:text-[#e56a17]"
-              >
-                Read case study
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <a
-                href={mediguard.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[14px] font-medium text-[#5e5c56] hover:text-[#111110]"
-              >
-                mediguard.us.ci
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Embedded architecture preview for flagship */}
-        <div className="mt-12">
-          <ArchitectureDiagram diagramKey="mediguard" />
-        </div>
+      {/* 02 — SELECTED WORK + INLINE CASE STUDIES + FULL 16-PROJECT ARCHIVE */}
+      <section id="work" className="scroll-mt-20 mx-auto max-w-6xl px-6 py-24">
+        <ExpandableProjectSection
+          mediguard={mediguard}
+          pair={[admind, voiceops]}
+          allItems={WORK_ITEMS}
+        />
       </section>
 
-      {/* 3. SECONDARY FLAGSHIP PAIR — Open Editorial Spreads (No Heavy Card Boxes) */}
-      <section className="border-t border-[#e5e2dc] bg-[#faf9f6]">
+      {/* 03 — ENGINEERING EXPERTISE */}
+      <section id="expertise" className="scroll-mt-20 border-y border-[#e5e2dc] bg-[#faf9f6]">
         <div className="mx-auto max-w-6xl px-6 py-20">
-          <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#e56a17]">
-            Selected Private Systems
-          </p>
-          <div className="mt-8 grid gap-14 lg:grid-cols-2">
-            {[admind, voiceops].map((item) => (
-              <article key={item.slug} className="border-t border-[#111110] pt-6">
-                <Link href={`/work/${item.slug}`} className="block overflow-hidden bg-white">
-                  <img
-                    src={item.artwork}
-                    alt={`${item.name} editorial artwork`}
-                    className="aspect-[3/2] w-full object-cover"
-                  />
-                </Link>
-                <div className="mt-6 flex items-baseline justify-between gap-4">
-                  <h3 className="text-[26px] font-semibold tracking-[-0.025em] text-[#111110]">
-                    <Link href={`/work/${item.slug}`} className="hover:text-[#e56a17]">
-                      {item.name}
-                    </Link>
-                  </h3>
-                  <span className="font-mono-tech text-[11px] uppercase tracking-[0.08em] text-[#706e67]">
-                    Private · Active
-                  </span>
-                </div>
-                <p className="mt-3 text-[15.5px] leading-[1.65] text-[#4a4945]">
-                  {item.slug === "admind"
-                    ? "A five-crate pure-Rust SaaS backend enforcing compile-time boundaries, Argon2id auth, SQLite WAL durability, and explicit reporting for unconfigured providers."
-                    : "Multi-tenant AI voice operations platform isolating organizations with PostgreSQL Row-Level Security while decoupling Twilio, Vapi, and Retell behind clean adapters."}
+          <div className="border-b border-[#e5e2dc] pb-5">
+            <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#e56a17]">
+              Engineering Expertise
+            </p>
+            <h2 className="mt-2 text-[28px] font-semibold tracking-[-0.02em] text-[#111110]">
+              Core Technical Areas
+            </h2>
+          </div>
+
+          <div className="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            {EXPERTISE_GROUPS.map((g) => (
+              <div key={g.index} className="border-t border-[#111110] pt-4">
+                <p className="font-mono-tech text-[11px] text-[#e56a17]">
+                  {g.index} / {g.title.toUpperCase()}
                 </p>
-                <Link
-                  href={`/work/${item.slug}`}
-                  className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#111110] hover:text-[#e56a17]"
-                >
-                  Read case study
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </article>
+                <ul className="mt-4 space-y-1.5 text-[14.5px] text-[#2c2b28]">
+                  {g.built.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
+
+          {/* Compact Engineering Approach */}
+          <div className="mt-16 border-t border-[#e5e2dc] pt-12">
+            <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#706e67]">
+              Engineering Approach
+            </p>
+            <div className="mt-6 grid gap-10 md:grid-cols-3">
+              {APPROACH_ITEMS.map((item) => (
+                <div key={item.title}>
+                  <h3 className="text-[16px] font-semibold text-[#111110]">
+                    {item.title}
+                  </h3>
+                  <p className="font-mono-tech mt-1 text-[11px] text-[#e56a17]">
+                    {item.example}
+                  </p>
+                  <p className="mt-2.5 text-[14.5px] leading-[1.65] text-[#4a4945]">
+                    {item.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 4. SUPPORTING SYSTEMS — Compact Editorial Ledger (Not Cloned Cards) */}
-      <section className="mx-auto max-w-6xl px-6 py-20">
-        <div className="flex flex-col justify-between gap-3 border-b border-[#e5e2dc] pb-5 sm:flex-row sm:items-end">
-          <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-[#111110]">
-            More Engineering Systems
-          </h2>
-          <Link
-            href="/work"
-            className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#111110] hover:text-[#e56a17]"
-          >
-            Full 16-project archive
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-
-        <div className="divide-y divide-[#e5e2dc]">
-          {supporting.map((item) => (
-            <Link
-              key={item.slug}
-              href={`/work/${item.slug}`}
-              className="group grid gap-5 py-6 sm:grid-cols-12 sm:items-center"
-            >
-              <div className="sm:col-span-2">
-                {item.artwork && (
-                  <img
-                    src={item.artwork}
-                    alt={`${item.name} illustration`}
-                    className="aspect-[3/2] w-full object-cover"
-                  />
-                )}
-              </div>
-              <div className="sm:col-span-3">
-                <h3 className="text-[18px] font-semibold text-[#111110] group-hover:text-[#e56a17]">
-                  {item.name}
-                </h3>
-                <p className="font-mono-tech mt-0.5 text-[11px] uppercase tracking-[0.06em] text-[#706e67]">
-                  {item.visibility} · {item.status}
-                </p>
-              </div>
-              <p className="text-[14.5px] leading-[1.6] text-[#4a4945] sm:col-span-5">
-                {item.shortDescription}
-              </p>
-              <span className="inline-flex items-center gap-1 text-[13.5px] font-medium text-[#111110] group-hover:text-[#e56a17] sm:col-span-2 sm:justify-end">
-                Case study
-                <ArrowRight className="h-3.5 w-3.5" />
-              </span>
-            </Link>
-          ))}
+      {/* 04 — ABOUT */}
+      <section id="about" className="scroll-mt-20 mx-auto max-w-6xl px-6 py-20">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#e56a17]">
+              About
+            </p>
+            <h2 className="mt-2 text-[28px] font-semibold tracking-[-0.02em] text-[#111110]">
+              {SITE_PROFILE.name}
+            </h2>
+            <p className="font-mono-tech mt-2 text-[12px] text-[#706e67]">
+              {SITE_PROFILE.location}
+            </p>
+          </div>
+          <div className="space-y-4 text-[16px] leading-[1.75] text-[#2c2b28] lg:col-span-8">
+            <p>
+              I&apos;m a software developer in Dhaka focused on backend engineering, full-stack web systems, and computer science fundamentals including data structures and algorithms.
+            </p>
+            <p>
+              Most of my work involves taking messy, real-world problems—medicine verification, multi-tenant operations, web extraction, and voice workflows—and turning them into structured software with clear boundaries and explicit failure handling.
+            </p>
+            <p className="font-mono-tech pt-2 text-[12.5px] text-[#5e5c56]">
+              HSC (Science, 2025) GPA 5.00 / 5.00 · SSC (Science, 2023) Golden GPA 5.00 / 5.00 · IELTS Academic 7.0
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* 5. SIMPLIFIED CAPABILITIES & CREDENTIALS SNAPSHOT */}
-      <section className="border-t border-[#e5e2dc] bg-[#faf9f6]">
+      {/* 05 — RECOGNITION & CREDENTIALS (WITH INLINE DOCUMENT LIGHTBOX) */}
+      <section id="recognition" className="scroll-mt-20 border-t border-[#e5e2dc] bg-[#faf9f6]">
         <div className="mx-auto max-w-6xl px-6 py-20">
-          <div className="grid gap-16 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#e56a17]">
-                Where I Build
-              </p>
-              <div className="mt-6 divide-y divide-[#e5e2dc] border-y border-[#e5e2dc]">
-                {CAPABILITY_ROWS.map((row) => (
-                  <div
-                    key={row.area}
-                    className="grid gap-1.5 py-4 sm:grid-cols-12 sm:items-baseline"
-                  >
-                    <p className="text-[15px] font-semibold text-[#111110] sm:col-span-4">
-                      {row.area}
-                    </p>
-                    <div className="sm:col-span-8">
-                      <p className="text-[14px] text-[#4a4945]">{row.detail}</p>
-                      <p className="font-mono-tech mt-1 text-[11.5px] text-[#706e67]">
-                        {row.stack}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+          <div className="border-b border-[#e5e2dc] pb-5">
+            <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#e56a17]">
+              Recognition &amp; Credentials
+            </p>
+            <h2 className="mt-2 text-[28px] font-semibold tracking-[-0.02em] text-[#111110]">
+              Verified Certificates &amp; Milestones
+            </h2>
+          </div>
+
+          {/* Official CloudCamp 2026 Documents with inline click-to-enlarge viewer */}
+          <div className="mt-10">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-[20px] font-semibold text-[#111110]">
+                {cc.title}
+              </h3>
+              <span className="font-mono-tech text-[12px] text-[#706e67]">
+                {cc.date}
+              </span>
+            </div>
+            <p className="mt-1 text-[14.5px] text-[#4a4945]">
+              {cc.event} · {cc.organizer} · Showcased {cc.projectShowcased} ({cc.tableLocation})
+            </p>
+
+            <div className="mt-6">
+              <InlineDocumentViewer docs={docs} />
             </div>
 
-            <div className="lg:col-span-5">
-              <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#e56a17]">
-                Credentials
+            <p className="mt-4 text-[12.5px] text-[#706e67]">
+              Signatories: {cc.signatories.join(" · ")}
+            </p>
+          </div>
+
+          {/* Separate: Potential University Grant Interest (not awarded) */}
+          <div className="mt-12 border-t border-[#e5e2dc] pt-10">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-[19px] font-semibold text-[#111110]">
+                MediGuard AI — Potential University Grant Interest ({cc.grantInterest.totalPotential})
+              </h3>
+              <span className="font-mono-tech border border-[#f5cfb4] bg-[#fff4ec] px-2 py-0.5 text-[11px] text-[#a8490b]">
+                Not Awarded · Follow-Up Stage
+              </span>
+            </div>
+            <div className="mt-5 grid gap-6 md:grid-cols-2">
+              {cc.grantInterest.items.map((g) => (
+                <div key={g.source} className="border-l-2 border-[#e56a17] pl-5">
+                  <p className="font-mono-tech text-[12px] font-semibold text-[#e56a17]">
+                    {g.amount} (potential)
+                  </p>
+                  <p className="mt-1 text-[15px] font-semibold text-[#111110]">
+                    {g.source}
+                  </p>
+                  <p className="mt-1.5 text-[14px] leading-[1.6] text-[#4a4945]">
+                    {g.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Academics, Coursework & Leadership */}
+          <div className="mt-12 grid gap-10 border-t border-[#e5e2dc] pt-10 md:grid-cols-2">
+            <div>
+              <p className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#706e67]">
+                Academics &amp; Coursework
               </p>
-              <ul className="mt-6 divide-y divide-[#e5e2dc] border-y border-[#e5e2dc]">
-                <li className="py-4">
-                  <p className="text-[15px] font-medium text-[#111110]">
-                    CloudCamp Bangladesh · AI Builders Congress 2026
-                  </p>
-                  <p className="text-[13.5px] text-[#5e5c56]">
-                    Certificate of Participation — Idea to Unicorn (Dec 2026)
-                  </p>
-                </li>
-                <li className="flex items-baseline justify-between gap-4 py-4">
-                  <span className="text-[15px] font-medium text-[#111110]">
-                    HSC (Science) · GPA 5.00 / 5.00
+              <ul className="mt-4 divide-y divide-[#e5e2dc]">
+                {VERIFIED_CREDENTIALS.education.map((e) => (
+                  <li key={e.title} className="flex justify-between gap-4 py-3 text-[14.5px]">
+                    <span className="text-[#111110]">{e.title}</span>
+                    <span className="font-mono-tech shrink-0 text-[12.5px] text-[#5e5c56]">
+                      {e.detail} · {e.period}
+                    </span>
+                  </li>
+                ))}
+                <li className="flex justify-between gap-4 py-3 text-[14.5px]">
+                  <span className="text-[#111110]">{VERIFIED_CREDENTIALS.language.title}</span>
+                  <span className="font-mono-tech shrink-0 text-[12.5px] text-[#5e5c56]">
+                    {VERIFIED_CREDENTIALS.language.detail}
                   </span>
-                  <span className="font-mono-tech text-[12px] text-[#706e67]">2025</span>
                 </li>
-                <li className="flex items-baseline justify-between gap-4 py-4">
-                  <span className="text-[15px] font-medium text-[#111110]">
-                    SSC (Science) · Golden GPA 5.00
-                  </span>
-                  <span className="font-mono-tech text-[12px] text-[#706e67]">2023</span>
-                </li>
-                <li className="flex items-baseline justify-between gap-4 py-4">
-                  <span className="text-[15px] font-medium text-[#111110]">
-                    {VERIFIED_CREDENTIALS.language.title} · {VERIFIED_CREDENTIALS.language.detail}
-                  </span>
-                  <span className="font-mono-tech text-[12px] text-[#706e67]">2025</span>
-                </li>
+                {VERIFIED_CREDENTIALS.coursework.map((c) => (
+                  <li key={c.title} className="flex justify-between gap-4 py-3 text-[14px]">
+                    <span className="text-[#4a4945]">{c.title}</span>
+                    <span className="font-mono-tech shrink-0 text-[12px] text-[#706e67]">
+                      {c.year}
+                    </span>
+                  </li>
+                ))}
               </ul>
-              <Link
-                href="/credentials"
-                className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#111110] hover:text-[#e56a17]"
-              >
-                View certificates &amp; archive
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+            </div>
+            <div>
+              <p className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#706e67]">
+                Leadership &amp; Recognition
+              </p>
+              <ul className="mt-4 divide-y divide-[#e5e2dc]">
+                {VERIFIED_CREDENTIALS.recognition.map((r) => (
+                  <li key={r.title} className="py-3">
+                    <div className="flex justify-between gap-4 text-[14.5px]">
+                      <span className="font-medium text-[#111110]">{r.title}</span>
+                      <span className="font-mono-tech shrink-0 text-[12px] text-[#706e67]">
+                        {r.period}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-[13.5px] text-[#5e5c56]">{r.detail}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Real Project Photos Archive (Inline Collapsible) */}
+          <details className="mt-12 border-t border-[#e5e2dc] pt-8">
+            <summary className="font-mono-tech cursor-pointer text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#111110] hover:text-[#e56a17]">
+              Project Screenshots &amp; Brand Archive ({VERIFIED_CREDENTIALS.projectArchivePhotos.length} items) +
+            </summary>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {VERIFIED_CREDENTIALS.projectArchivePhotos.map((photo) => (
+                <figure key={photo.image} className="bg-white border border-[#e5e2dc]">
+                  <img
+                    src={photo.image}
+                    alt={photo.title}
+                    className="aspect-[16/10] w-full object-cover border-b border-[#e5e2dc]"
+                  />
+                  <figcaption className="p-3">
+                    <p className="text-[13px] font-medium text-[#111110]">{photo.title}</p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </details>
+        </div>
+      </section>
+
+      {/* 06 — CONTACT */}
+      <section id="contact" className="scroll-mt-20 border-t border-[#e5e2dc] bg-white">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-6">
+              <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#e56a17]">
+                Contact
+              </p>
+              <h2 className="mt-2 text-[32px] font-semibold tracking-[-0.025em] text-[#111110]">
+                Let&apos;s talk about building something solid.
+              </h2>
+            </div>
+            <div className="lg:col-span-6">
+              <div className="divide-y divide-[#e5e2dc] border-y border-[#e5e2dc]">
+                <a
+                  href={`mailto:${SITE_PROFILE.email}`}
+                  className="flex items-center justify-between py-3.5 text-[15px] font-medium text-[#111110] hover:text-[#e56a17]"
+                >
+                  <span>{SITE_PROFILE.email}</span>
+                  <Mail className="h-4 w-4 text-[#706e67]" />
+                </a>
+                <a
+                  href={SITE_PROFILE.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between py-3.5 text-[15px] font-medium text-[#111110] hover:text-[#e56a17]"
+                >
+                  <span>WhatsApp · {SITE_PROFILE.whatsapp}</span>
+                  <ArrowUpRight className="h-4 w-4 text-[#706e67]" />
+                </a>
+                <a
+                  href={SITE_PROFILE.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between py-3.5 text-[15px] font-medium text-[#111110] hover:text-[#e56a17]"
+                >
+                  <span>LinkedIn</span>
+                  <ArrowUpRight className="h-4 w-4 text-[#706e67]" />
+                </a>
+                <a
+                  href={SITE_PROFILE.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between py-3.5 text-[15px] font-medium text-[#111110] hover:text-[#e56a17]"
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRight className="h-4 w-4 text-[#706e67]" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
