@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { WORK_ITEMS } from "@/lib/portfolioData";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://dibyasarothi.is-a.dev";
   const staticRoutes = ["", "/work", "/about", "/credentials", "/contact"].map(
