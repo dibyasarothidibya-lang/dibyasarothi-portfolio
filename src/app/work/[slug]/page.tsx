@@ -51,7 +51,6 @@ export default async function CaseStudyPage({
         Back to Engineering Work
       </Link>
 
-      {/* Case study header */}
       <header className="mt-8 border-b border-[#e5e2dc] pb-10">
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#e56a17]">
@@ -95,7 +94,6 @@ export default async function CaseStudyPage({
         </div>
       )}
 
-      {/* 01 Overview */}
       <section className="mt-14 space-y-4">
         <h2 className="font-mono-tech text-[12px] uppercase tracking-[0.12em] text-[#e56a17]">
           01 — Overview
@@ -107,7 +105,6 @@ export default async function CaseStudyPage({
         ))}
       </section>
 
-      {/* 02 Problem & Motivation */}
       <section className="mt-14 space-y-4 border-t border-[#e5e2dc] pt-10">
         <h2 className="font-mono-tech text-[12px] uppercase tracking-[0.12em] text-[#e56a17]">
           02 — Problem &amp; Motivation
@@ -119,10 +116,9 @@ export default async function CaseStudyPage({
         ))}
       </section>
 
-      {/* 03 Architecture */}
       <section className="mt-14 space-y-5 border-t border-[#e5e2dc] pt-10">
         <h2 className="font-mono-tech text-[12px] uppercase tracking-[0.12em] text-[#e56a17]">
-          03 — Architecture
+          03 — System Architecture
         </h2>
         <ArchitectureDiagram diagramKey={cs.architecture.diagramKey} />
         <p className="font-mono-tech text-[12px] text-[#706e67]">
@@ -133,10 +129,9 @@ export default async function CaseStudyPage({
         </p>
       </section>
 
-      {/* 04 Engineering Decisions */}
       <section className="mt-14 space-y-5 border-t border-[#e5e2dc] pt-10">
         <h2 className="font-mono-tech text-[12px] uppercase tracking-[0.12em] text-[#e56a17]">
-          04 — Engineering Decisions
+          04 — Technology &amp; Engineering Decisions
         </h2>
         <div className="overflow-x-auto border border-[#e5e2dc]">
           <table className="w-full border-collapse text-left text-[14px]">
@@ -164,10 +159,9 @@ export default async function CaseStudyPage({
         </div>
       </section>
 
-      {/* 05 Implementation */}
       <section className="mt-14 space-y-6 border-t border-[#e5e2dc] pt-10">
         <h2 className="font-mono-tech text-[12px] uppercase tracking-[0.12em] text-[#e56a17]">
-          05 — Implementation
+          05 — Implementation Details
         </h2>
         <div className="grid gap-8 sm:grid-cols-2">
           {cs.implementation.map((block) => (
@@ -185,10 +179,9 @@ export default async function CaseStudyPage({
         </div>
       </section>
 
-      {/* 06 Challenges & Trade-offs */}
       <section className="mt-14 space-y-6 border-t border-[#e5e2dc] pt-10">
         <h2 className="font-mono-tech text-[12px] uppercase tracking-[0.12em] text-[#e56a17]">
-          06 — Challenges &amp; Trade-offs
+          06 — Difficult Technical Challenges
         </h2>
         <div className="space-y-6">
           {cs.challenges.map((c) => (
@@ -204,20 +197,40 @@ export default async function CaseStudyPage({
         </div>
       </section>
 
-      {/* 07 Current Status */}
       <section className="mt-14 space-y-3 border-t border-[#e5e2dc] pt-10">
         <h2 className="font-mono-tech text-[12px] uppercase tracking-[0.12em] text-[#e56a17]">
-          07 — Current Status
+          07 — Trade-offs &amp; Limitations
+        </h2>
+        <ul className="list-disc space-y-2 pl-5 text-[15.5px] leading-[1.7] text-[#2c2b28]">
+          {cs.tradeoffs.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-14 space-y-3 border-t border-[#e5e2dc] pt-10">
+        <h2 className="font-mono-tech text-[12px] uppercase tracking-[0.12em] text-[#e56a17]">
+          08 — Current Status
         </h2>
         <p className="text-[15.5px] leading-[1.7] text-[#2c2b28]">
           {cs.statusNote}
         </p>
       </section>
 
-      {/* 08 Links */}
+      <section className="mt-14 space-y-3 border-t border-[#e5e2dc] pt-10">
+        <h2 className="font-mono-tech text-[12px] uppercase tracking-[0.12em] text-[#e56a17]">
+          09 — Future Direction
+        </h2>
+        <ul className="list-disc space-y-2 pl-5 text-[15.5px] leading-[1.7] text-[#2c2b28]">
+          {cs.futureDirection.map((f) => (
+            <li key={f}>{f}</li>
+          ))}
+        </ul>
+      </section>
+
       <section className="mt-14 space-y-4 border-t border-[#e5e2dc] pt-10">
         <h2 className="font-mono-tech text-[12px] uppercase tracking-[0.12em] text-[#e56a17]">
-          08 — Links
+          10 — Links
         </h2>
         <div className="flex flex-wrap items-center gap-6 text-[14.5px] font-medium">
           {item.liveUrl && (
@@ -250,7 +263,6 @@ export default async function CaseStudyPage({
         </div>
       </section>
 
-      {/* Next case study navigation */}
       <div className="mt-16 border-t border-[#e5e2dc] pt-8">
         <p className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#706e67]">
           Next Case Study

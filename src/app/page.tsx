@@ -13,17 +13,17 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* 1. HERO */}
+      {/* 1. HERO — Balanced Two-Column with Prominent Real 4:5 Portrait */}
       <section className="border-b border-[#e5e2dc] bg-[#faf9f6] editorial-grid">
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 lg:grid-cols-12 lg:items-end lg:py-24">
-          <div className="lg:col-span-8">
+        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 lg:grid-cols-12 lg:items-center lg:py-22">
+          <div className="lg:col-span-7">
             <p className="font-mono-tech text-[12px] tracking-[0.12em] uppercase text-[#706e67]">
-              {SITE_PROFILE.location}
+              {SITE_PROFILE.name} · {SITE_PROFILE.location}
             </p>
-            <h1 className="mt-4 max-w-3xl text-[40px] leading-[1.08] font-semibold tracking-[-0.03em] text-[#111110] sm:text-[52px]">
+            <h1 className="mt-4 max-w-2xl text-[40px] leading-[1.08] font-semibold tracking-[-0.03em] text-[#111110] sm:text-[52px]">
               {SITE_PROFILE.heroHeadline}
             </h1>
-            <p className="mt-5 max-w-2xl text-[17px] leading-[1.65] text-[#4a4945]">
+            <p className="mt-5 max-w-xl text-[17px] leading-[1.65] text-[#4a4945]">
               {SITE_PROFILE.heroSummary}
             </p>
             <p className="font-mono-tech mt-4 text-[12px] text-[#706e67]">
@@ -35,7 +35,7 @@ export default function HomePage() {
                 href="/work"
                 className="inline-flex items-center gap-2 bg-[#111110] px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-[#e56a17]"
               >
-                Engineering Work
+                Explore Engineering Work
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <a
@@ -56,62 +56,41 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Restrained architectural schematic accent */}
-          <div className="hidden lg:col-span-4 lg:block">
-            <svg
-              viewBox="0 0 320 200"
-              className="w-full border border-[#e5e2dc] bg-white"
-              role="img"
-              aria-label="Backend request flow diagram"
-            >
-              <line x1="0" y1="30" x2="320" y2="30" stroke="#ebe8e1" strokeWidth="1" />
-              <rect x="0" y="0" width="48" height="3" fill="#e56a17" />
-              <text
-                x="16"
-                y="20"
-                fill="#706e67"
-                fontSize="9.5"
-                letterSpacing="1.2"
-                fontFamily="var(--font-mono), monospace"
-              >
-                SYSTEM_OVERVIEW
-              </text>
-              <rect x="24" y="84" width="66" height="44" fill="#faf9f6" stroke="#cfccc4" strokeWidth="1" />
-              <text x="57" y="110" textAnchor="middle" fill="#111110" fontSize="11" fontWeight="600">Client</text>
-              <rect x="126" y="72" width="76" height="68" fill="#111110" />
-              <text x="164" y="103" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="600">API</text>
-              <text x="164" y="119" textAnchor="middle" fill="#f38020" fontSize="9.5" fontFamily="var(--font-mono), monospace">Validate</text>
-              <rect x="234" y="58" width="64" height="38" fill="#fff4ec" stroke="#e56a17" strokeWidth="1" />
-              <text x="266" y="81" textAnchor="middle" fill="#111110" fontSize="10.5" fontWeight="600">Data</text>
-              <rect x="234" y="114" width="64" height="38" fill="#faf9f6" stroke="#cfccc4" strokeWidth="1" />
-              <text x="266" y="137" textAnchor="middle" fill="#111110" fontSize="10.5" fontWeight="600">AI / Jobs</text>
-              <line x1="90" y1="106" x2="126" y2="106" stroke="#706e67" strokeWidth="1.2" />
-              <path d="M 202 96 H 218 V 77 H 234" stroke="#e56a17" strokeWidth="1.4" fill="none" />
-              <path d="M 202 116 H 218 V 133 H 234" stroke="#706e67" strokeWidth="1.2" fill="none" />
-              <text x="24" y="178" fill="#8a8880" fontSize="9" fontFamily="var(--font-mono), monospace">
-                DETERMINISTIC CORE · OBSERVABLE EDGES
-              </text>
-            </svg>
+          {/* Real, unretouched 4:5 editorial portrait */}
+          <div className="lg:col-span-5 lg:flex lg:justify-end">
+            <figure className="w-full max-w-[340px]">
+              <div className="overflow-hidden border border-[#cfccc4] bg-white p-1.5">
+                <img
+                  src={SITE_PROFILE.portrait}
+                  alt="Portrait of Dibya Sarothi"
+                  className="aspect-[4/5] w-full object-cover object-top"
+                />
+              </div>
+              <figcaption className="font-mono-tech mt-2.5 flex items-center justify-between text-[11px] text-[#706e67]">
+                <span>DIBYA SAROTHI</span>
+                <span>DHAKA, BD</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
 
-      {/* 2. SELECTED ENGINEERING WORK */}
+      {/* 2. SELECTED FLAGSHIP ENGINEERING WORK */}
       <section className="mx-auto max-w-6xl px-6 py-20">
         <div className="flex flex-col justify-between gap-4 border-b border-[#e5e2dc] pb-6 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#e56a17]">
-              01 / Selected Work
+              01 / Selected Flagship Systems
             </p>
             <h2 className="mt-2 text-[28px] font-semibold tracking-[-0.02em] text-[#111110]">
-              Featured Engineering Systems
+              Featured Engineering Work
             </h2>
           </div>
           <Link
             href="/work"
             className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#111110] hover:text-[#e56a17]"
           >
-            View full engineering index
+            View all 16 projects &amp; archive
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -156,7 +135,7 @@ export default function HomePage() {
                 </p>
 
                 <div className="mt-5 flex flex-wrap gap-1.5">
-                  {item.technologies.slice(0, 4).map((tech) => (
+                  {item.technologies.slice(0, 5).map((tech) => (
                     <span
                       key={tech}
                       className="font-mono-tech bg-[#f3f2ee] px-2 py-0.5 text-[11.5px] text-[#4a4945]"
@@ -169,9 +148,9 @@ export default function HomePage() {
                 <div className="mt-6 flex flex-wrap items-center gap-5 border-t border-[#ece9e2] pt-4 text-[13.5px] font-medium">
                   <Link
                     href={`/work/${item.slug}`}
-                    className="inline-flex items-center gap-1 text-[#111110] hover:text-[#e56a17]"
+                    className="font-mono-tech inline-flex items-center gap-1.5 text-[12px] font-semibold tracking-[0.04em] text-[#111110] hover:text-[#e56a17]"
                   >
-                    View Case Study
+                    READ CASE STUDY
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                   {item.liveUrl && (
@@ -241,79 +220,42 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. TECHNICAL APPROACH & INTERESTS */}
+      {/* 4. VERIFIED CREDENTIALS & BACKGROUND */}
       <section className="mx-auto max-w-6xl px-6 py-20">
         <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-7">
             <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#e56a17]">
-              03 / Approach
-            </p>
-            <h2 className="mt-2 text-[28px] font-semibold tracking-[-0.02em] text-[#111110]">
-              How I approach software
-            </h2>
-          </div>
-          <div className="grid gap-8 sm:grid-cols-2 lg:col-span-8">
-            <div className="border-t border-[#e5e2dc] pt-4">
-              <h3 className="text-[16px] font-semibold text-[#111110]">
-                Deterministic foundations first
-              </h3>
-              <p className="mt-2 text-[14.5px] leading-[1.6] text-[#4a4945]">
-                Core rules belong in relational schemas, explicit constraints, and validated APIs—not buried inside prompts.
-              </p>
-            </div>
-            <div className="border-t border-[#e5e2dc] pt-4">
-              <h3 className="text-[16px] font-semibold text-[#111110]">
-                Clear system boundaries
-              </h3>
-              <p className="mt-2 text-[14.5px] leading-[1.6] text-[#4a4945]">
-                Adapters around external providers (telephony, scraping targets, payments) keep business logic readable and testable.
-              </p>
-            </div>
-            <div className="border-t border-[#e5e2dc] pt-4">
-              <h3 className="text-[16px] font-semibold text-[#111110]">
-                Isolation by default
-              </h3>
-              <p className="mt-2 text-[14.5px] leading-[1.6] text-[#4a4945]">
-                In multi-tenant systems, organization context is checked at middleware and reinforced at the database layer wherever practical.
-              </p>
-            </div>
-            <div className="border-t border-[#e5e2dc] pt-4">
-              <h3 className="text-[16px] font-semibold text-[#111110]">
-                Honest scope and status
-              </h3>
-              <p className="mt-2 text-[14.5px] leading-[1.6] text-[#4a4945]">
-                Prototypes, active private builds, and shipped products are labeled clearly so visitors know what is operational today.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. SELECTED CREDENTIALS & BACKGROUND */}
-      <section className="border-t border-[#e5e2dc] bg-[#faf9f6]">
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#e56a17]">
-              04 / Credentials
+              03 / Recognition &amp; Credentials
             </p>
             <h2 className="mt-2 text-[24px] font-semibold tracking-[-0.02em] text-[#111110]">
-              Academic &amp; Verified Recognition
+              Recent Verified Highlights
             </h2>
-            <ul className="mt-6 divide-y divide-[#e5e2dc] border-y border-[#e5e2dc] bg-white px-5">
-              <li className="flex items-baseline justify-between gap-4 py-4">
-                <span className="text-[14.5px] font-medium text-[#111110]">
+            <ul className="mt-6 divide-y divide-[#e5e2dc] border-y border-[#e5e2dc]">
+              <li className="flex flex-col justify-between gap-1 py-4 sm:flex-row sm:items-baseline">
+                <div>
+                  <p className="text-[15px] font-medium text-[#111110]">
+                    {VERIFIED_CREDENTIALS.cloudcamp2026.title}
+                  </p>
+                  <p className="text-[13.5px] text-[#5e5c56]">
+                    {VERIFIED_CREDENTIALS.cloudcamp2026.event} · CloudCamp Bangladesh
+                  </p>
+                </div>
+                <span className="font-mono-tech text-[12px] text-[#706e67]">Dec 2026</span>
+              </li>
+              <li className="flex flex-col justify-between gap-1 py-4 sm:flex-row sm:items-baseline">
+                <span className="text-[15px] font-medium text-[#111110]">
                   HSC (Science) · GPA 5.00 / 5.00
                 </span>
                 <span className="font-mono-tech text-[12px] text-[#706e67]">2025</span>
               </li>
-              <li className="flex items-baseline justify-between gap-4 py-4">
-                <span className="text-[14.5px] font-medium text-[#111110]">
+              <li className="flex flex-col justify-between gap-1 py-4 sm:flex-row sm:items-baseline">
+                <span className="text-[15px] font-medium text-[#111110]">
                   {VERIFIED_CREDENTIALS.language.title} · {VERIFIED_CREDENTIALS.language.detail}
                 </span>
                 <span className="font-mono-tech text-[12px] text-[#706e67]">2025</span>
               </li>
-              <li className="flex items-baseline justify-between gap-4 py-4">
-                <span className="text-[14.5px] font-medium text-[#111110]">
+              <li className="flex flex-col justify-between gap-1 py-4 sm:flex-row sm:items-baseline">
+                <span className="text-[15px] font-medium text-[#111110]">
                   Sergeant, Bangladesh National Cadet Corps
                 </span>
                 <span className="font-mono-tech text-[12px] text-[#706e67]">2023–2025</span>
@@ -323,20 +265,20 @@ export default function HomePage() {
               href="/credentials"
               className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#111110] hover:text-[#e56a17]"
             >
-              View credentials &amp; documents
+              View certificates &amp; documents
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-5">
             <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#e56a17]">
-              05 / Background
+              04 / Background
             </p>
             <h2 className="mt-2 text-[24px] font-semibold tracking-[-0.02em] text-[#111110]">
               About
             </h2>
             <p className="mt-6 text-[15px] leading-[1.7] text-[#4a4945]">
-              I&apos;m a developer based in Dhaka, Bangladesh, focused on backend engineering, full-stack web systems, and computer science fundamentals including data structures and algorithms. Most of my recent work sits around multi-tenant web applications, data extraction pipelines, and verification-first uses of AI.
+              I&apos;m a developer based in Dhaka, Bangladesh, focused on backend engineering, multi-tenant web architecture, data pipelines, and Rust/Python systems—alongside computer science fundamentals and data structures.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-6 text-[14px] font-medium">
               <Link

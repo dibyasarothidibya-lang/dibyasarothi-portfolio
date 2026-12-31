@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" fill="none">
+  <defs>
+    <pattern id="bkGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#C8C4BA" stroke-width="0.8" stroke-opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="#F8F7F2"/>
+  <rect x="64" y="64" width="1072" height="672" fill="url(#bkGrid)" stroke="#14231F" stroke-width="2"/>
+  <!-- Abstract transit corridor & ordered station graph (Dhaka Metro Rail / Bus motif) -->
+  <path d="M 140 560 L 340 560 L 500 400 L 760 400 L 940 220 L 1060 220" stroke="#186049" stroke-width="14" stroke-linecap="square" stroke-linejoin="miter" fill="none"/>
+  <path d="M 140 280 L 420 280 L 580 440 L 820 440 L 1060 600" stroke="#14231F" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter" fill="none"/>
+  <path d="M 340 560 V 280" stroke="#E56A17" stroke-width="6" stroke-dasharray="10 8"/>
+  <!-- Station node ticks -->
+  <g fill="#FFFFFF" stroke="#14231F" stroke-width="4">
+    <circle cx="140" cy="560" r="16"/>
+    <circle cx="340" cy="560" r="16"/>
+    <circle cx="500" cy="400" r="18" fill="#E56A17"/>
+    <circle cx="760" cy="400" r="16"/>
+    <circle cx="940" cy="220" r="16"/>
+    <circle cx="1060" cy="220" r="16"/>
+    <circle cx="420" cy="280" r="14"/>
+    <circle cx="820" cy="440" r="14"/>
+  </g>
+  <!-- Minimal fare matrix bars (top left) -->
+  <g transform="translate(116, 118)">
+    <rect width="204" height="106" fill="#FFFFFF" stroke="#14231F" stroke-width="2"/>
+    <rect x="20" y="24" width="110" height="10" fill="#186049"/>
+    <rect x="20" y="48" width="156" height="10" fill="#14231F"/>
+    <rect x="20" y="72" width="82" height="10" fill="#E56A17"/>
+  </g>
+</svg>

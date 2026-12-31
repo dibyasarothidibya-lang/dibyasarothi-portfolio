@@ -92,7 +92,6 @@ export function ArchitectureDiagram({
         </marker>
       </defs>
 
-      {/* Subtle architectural frame lines */}
       <line x1="0" y1="32" x2="920" y2="32" stroke="#ebe8e1" strokeWidth="1" />
       <text
         x="24"
@@ -117,6 +116,21 @@ export function ArchitectureDiagram({
           <path d="M 406 142 L 434 142 V 178 H 462" stroke="#706e67" strokeWidth="1.4" fill="none" markerEnd="url(#arr)" />
           <path d="M 644 86 L 674 86 V 122 H 702" stroke="#e56a17" strokeWidth="1.5" fill="none" markerEnd="url(#arrO)" />
           <path d="M 644 178 L 674 178 V 142 H 702" stroke="#e56a17" strokeWidth="1.5" fill="none" markerEnd="url(#arrO)" />
+        </g>
+      )}
+
+      {diagramKey === "admind" && (
+        <g>
+          <Box x={36} y={96} w={156} h={72} title="admind-server" sub="Entrypoint · Shutdown" dark />
+          <Box x={242} y={54} w={172} h={64} title="admind-api" sub="Axum · Argon2id · Keys" accent />
+          <Box x={242} y={146} w={172} h={64} title="admind-config" sub="Env · SecretString" />
+          <Box x={474} y={96} w={180} h={72} title="admind-core" sub="Traits · Domain · Audit" />
+          <Box x={708} y={96} w={176} h={72} title="admind-db" sub="SQLite WAL · Migrations" />
+          <path d="M 192 122 L 218 122 V 86 H 240" stroke="#e56a17" strokeWidth="1.5" fill="none" markerEnd="url(#arrO)" />
+          <path d="M 192 142 L 218 142 V 178 H 240" stroke="#706e67" strokeWidth="1.4" fill="none" markerEnd="url(#arr)" />
+          <path d="M 414 86 L 444 86 V 122 H 472" stroke="#706e67" strokeWidth="1.4" fill="none" markerEnd="url(#arr)" />
+          <path d="M 414 178 L 444 178 V 142 H 472" stroke="#706e67" strokeWidth="1.4" fill="none" markerEnd="url(#arr)" />
+          <line x1="654" y1="132" x2="706" y2="132" stroke="#706e67" strokeWidth="1.4" markerEnd="url(#arr)" />
         </g>
       )}
 
@@ -153,8 +167,8 @@ export function ArchitectureDiagram({
       {diagramKey === "clientforge" && (
         <g>
           <Box x={36} y={96} w={162} h={72} title="Next.js Workspace" sub="Org context" />
-          <Box x={248} y={96} w={176} h={72} title="Tenant Middleware" sub="Membership & RBAC" dark />
-          <Box x={478} y={54} w={178} h={64} title="PostgreSQL" sub="Tenant-scoped ORM" />
+          <Box x={248} y={96} w={176} h={72} title="Django 5.1 Backend" sub="Server-side tenancy" dark />
+          <Box x={478} y={54} w={178} h={64} title="PostgreSQL 17" sub="Locks · Audit logs" />
           <Box x={478} y={146} w={178} h={64} title="Billing Engine" sub="Decimal line-items" accent />
           <Box x={708} y={146} w={176} h={64} title="Stripe Webhooks" sub="Idempotent sync" />
           <line x1="198" y1="132" x2="246" y2="132" stroke="#706e67" strokeWidth="1.4" markerEnd="url(#arr)" />
@@ -178,13 +192,27 @@ export function ArchitectureDiagram({
         </g>
       )}
 
+      {diagramKey === "primus" && (
+        <g>
+          <Box x={36} y={64} w={168} h={58} title="HubSpot CRM" sub="External records" />
+          <Box x={36} y={148} w={168} h={58} title="QuickBooks Online" sub="Financial state" />
+          <Box x={272} y={96} w={184} h={76} title="Drift Observer" sub="Detect divergence" dark />
+          <Box x={514} y={96} w={172} h={76} title="Controlled Recovery" sub="State transitions" accent />
+          <Box x={742} y={96} w={142} h={76} title="Verify State" sub="Independent check" />
+          <path d="M 204 93 H 238 V 124 H 270" stroke="#706e67" strokeWidth="1.4" fill="none" markerEnd="url(#arr)" />
+          <path d="M 204 177 H 238 V 146 H 270" stroke="#706e67" strokeWidth="1.4" fill="none" markerEnd="url(#arr)" />
+          <line x1="456" y1="134" x2="512" y2="134" stroke="#e56a17" strokeWidth="1.5" markerEnd="url(#arrO)" />
+          <line x1="686" y1="134" x2="740" y2="134" stroke="#706e67" strokeWidth="1.4" markerEnd="url(#arr)" />
+        </g>
+      )}
+
       {diagramKey === "bhara-koto" && (
         <g>
-          <Box x={36} y={96} w={168} h={72} title="Mobile Web Client" sub="Origin → Dest" />
-          <Box x={256} y={96} w={180} h={72} title="Django API" sub="Stage lookup" dark />
-          <Box x={492} y={54} w={180} h={64} title="PostgreSQL Routes" sub="Ordered stops" />
-          <Box x={492} y={146} w={180} h={64} title="Fare Matrices" sub="Bus · Metro Rail" accent />
-          <Box x={724} y={96} w={160} h={72} title="Fare Breakdown" sub="JSON response" />
+          <Box x={36} y={96} w={168} h={72} title="MapLibre Client" sub="OpenFreeMap tiles" />
+          <Box x={256} y={96} w={180} h={72} title="Django REST API" sub="BRTA · DMTCL" dark />
+          <Box x={492} y={54} w={180} h={64} title="Transit Corridors" sub="Ordered bus / metro" />
+          <Box x={492} y={146} w={180} h={64} title="Fare Matrices" sub="16-station Metro Rail" accent />
+          <Box x={724} y={96} w={160} h={72} title="Crowd Reports" sub="Moderation queue" />
           <line x1="204" y1="132" x2="254" y2="132" stroke="#706e67" strokeWidth="1.4" markerEnd="url(#arr)" />
           <path d="M 436 122 L 464 122 V 86 H 490" stroke="#706e67" strokeWidth="1.4" fill="none" markerEnd="url(#arr)" />
           <path d="M 436 142 L 464 142 V 178 H 490" stroke="#e56a17" strokeWidth="1.5" fill="none" markerEnd="url(#arrO)" />

@@ -4,38 +4,83 @@ import { VERIFIED_CREDENTIALS } from "@/lib/portfolioData";
 export const metadata: Metadata = {
   title: "Credentials",
   description:
-    "Verified education, language proficiency, coursework, and recognition for Dibya Sarothi.",
+    "Verified certificates, CloudCamp 2026 participation, academic results, language proficiency, and recognition for Dibya Sarothi.",
 };
 
 export default function CredentialsPage() {
+  const cc = VERIFIED_CREDENTIALS.cloudcamp2026;
+
   return (
-    <div className="mx-auto max-w-4xl px-6 py-16">
+    <div className="mx-auto max-w-5xl px-6 py-16">
       <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#e56a17]">
         Credentials
       </p>
       <h1 className="mt-3 text-[38px] font-semibold tracking-[-0.03em] text-[#111110]">
-        Education, certifications &amp; recognition.
+        Certifications, events &amp; recognition.
       </h1>
       <p className="mt-4 max-w-2xl text-[16px] leading-[1.65] text-[#4a4945]">
-        A concise record of verified academic results, language proficiency, structured coursework, and leadership recognition.
+        Verified records from competitions, academic examinations, structured coursework, and leadership roles.
       </p>
 
-      {/* CloudCamp 2026 — Reserved, unpublished until official documents are supplied */}
-      <section className="mt-12 border border-dashed border-[#cfccc4] bg-[#faf9f6] p-7">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      {/* CloudCamp 2026 — Official Documents */}
+      <section className="mt-12 border border-[#e5e2dc] bg-[#faf9f6] p-7">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e5e2dc] pb-4">
           <p className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#e56a17]">
-            Pending Documentation
+            Verified Event Credential · {cc.date}
           </p>
-          <span className="font-mono-tech border border-[#e5e2dc] bg-white px-2.5 py-0.5 text-[11px] text-[#706e67]">
-            Unpublished
+          <span className="font-mono-tech border border-[#cfe6d6] bg-[#eef7f1] px-2.5 py-0.5 text-[11px] text-[#1f5c37]">
+            Document Attached
           </span>
         </div>
-        <h2 className="mt-3 text-[20px] font-semibold text-[#111110]">
-          CloudCamp 2026
+
+        <h2 className="mt-5 text-[24px] font-semibold tracking-[-0.02em] text-[#111110]">
+          {cc.title}
         </h2>
-        <p className="mt-2 max-w-2xl text-[14.5px] leading-[1.65] text-[#5e5c56]">
-          Reserved section for the official CloudCamp 2026 certificate, issuing details, date, and verification link. Nothing is published here until the supporting documents are provided.
+        <p className="mt-1.5 text-[15px] text-[#4a4945]">
+          {cc.event} · {cc.organizer}
         </p>
+        <p className="font-mono-tech mt-2 text-[12px] text-[#706e67]">
+          Showcased: {cc.projectShowcased} · {cc.tableLocation}
+        </p>
+
+        <div className="mt-6 grid gap-6 md:grid-cols-12">
+          <figure className="md:col-span-8">
+            <div className="overflow-hidden border border-[#cfccc4] bg-white">
+              <img
+                src={cc.certificateImage}
+                alt="Certificate of Participation — Idea to Unicorn, The International AI Builders Congress 2026"
+                className="w-full object-contain"
+              />
+            </div>
+            <figcaption className="font-mono-tech mt-2 text-[11px] text-[#706e67]">
+              Official certificate issued by CloudCamp Bangladesh &amp; Daffodil International University
+            </figcaption>
+          </figure>
+
+          <figure className="md:col-span-4">
+            <div className="overflow-hidden border border-[#cfccc4] bg-white">
+              <img
+                src={cc.tableCardImage}
+                alt="AI Builders Congress 2026 table card for MediGuard AI"
+                className="w-full object-contain"
+              />
+            </div>
+            <figcaption className="font-mono-tech mt-2 text-[11px] text-[#706e67]">
+              Event table card · {cc.tableLocation}
+            </figcaption>
+          </figure>
+        </div>
+
+        <div className="mt-6 border-t border-[#e5e2dc] pt-4 text-[13px] text-[#5e5c56]">
+          <p className="font-mono-tech text-[11px] uppercase tracking-wider text-[#706e67]">
+            Signatories
+          </p>
+          <ul className="mt-2 space-y-1">
+            {cc.signatories.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       {/* Formal Education */}

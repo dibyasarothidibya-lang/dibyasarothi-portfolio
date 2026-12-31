@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" fill="none">
+  <rect width="1200" height="800" fill="#141416"/>
+  <!-- Architectural side-scroller silhouette & state machine rings -->
+  <g fill="#222328">
+    <rect x="0" y="592" width="1200" height="208"/>
+    <rect x="160" y="476" width="240" height="116"/>
+    <rect x="780" y="424" width="280" height="168"/>
+  </g>
+  <!-- Crisp atmospheric horizon moon / crown ring -->
+  <circle cx="600" cy="336" r="154" stroke="#E56A17" stroke-width="4"/>
+  <circle cx="600" cy="336" r="118" stroke="#F5F4F0" stroke-width="1.5" stroke-opacity="0.35" stroke-dasharray="8 10"/>
+  <!-- Geometric crown emblem -->
+  <polygon points="528,376 544,296 600,336 656,296 672,376" fill="#F5F4F0"/>
+  <rect x="528" y="388" width="144" height="12" fill="#E56A17"/>
+  <!-- Vertical structural pillars -->
+  <rect x="120" y="96" width="16" height="496" fill="#32343C"/>
+  <rect x="1064" y="96" width="16" height="496" fill="#32343C"/>
+  <line x1="0" y1="592" x2="1200" y2="592" stroke="#E56A17" stroke-width="3"/>
+</svg>
