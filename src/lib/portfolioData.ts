@@ -65,20 +65,20 @@ export interface WorkItem {
 }
 
 export const SITE_PROFILE = {
-  name: "Dibya Sarothi",
-  shortName: "Dibya",
+  name: "Dibya Sarothi Simanta",
+  shortName: "Dibya Sarothi",
   location: "Dhaka, Bangladesh",
-  portrait: "/images/dibya-portrait.jpg",
-  roleLine: "Software Developer · Backend Engineering · Full-Stack Systems · Applied AI",
-  heroHeadline: "Building reliable backend systems and practical software.",
+  portrait: "/images/dibya-hero.jpg",
+  roleLine: "Backend Systems · Full-Stack Engineering · Applied AI",
+  heroHeadline: "I build software that stays reliable when things get complicated.",
   heroSummary:
-    "I design and implement multi-tenant web backends, data pipelines, Rust and Python services, and evidence-grounded AI tools. My work spans public open-source projects and substantial private engineering systems.",
+    "Developer based in Dhaka working across Python, TypeScript, and Rust—designing multi-tenant backends, data pipelines, and verification-first AI systems.",
   email: "dibyasarothidibya@gmail.com",
   whatsapp: "01704909232",
   whatsappUrl: "https://wa.me/8801704909232",
   website: "https://dibyasarothi.is-a.dev",
   github: "https://github.com/dibyasarothidibya-lang",
-  linkedin: "https://linkedin.com/in/dibyasarothidibya",
+  linkedin: "https://www.linkedin.com/in/dibya-sarothi-simanta-b1a82235a/",
   x: "https://x.com/Dibyasarothi",
 };
 

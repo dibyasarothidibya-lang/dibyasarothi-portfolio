@@ -28,7 +28,7 @@ const LINKS = [
   },
   {
     label: "LinkedIn",
-    value: "linkedin.com/in/dibyasarothidibya",
+    value: "linkedin.com/in/dibya-sarothi-simanta-b1a82235a",
     href: SITE_PROFILE.linkedin,
     note: "Professional profile and background",
   },
