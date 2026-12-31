@@ -273,75 +273,161 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div
-            className="mt-14 grid gap-10 border-t pt-10 md:grid-cols-2"
-            style={{ borderColor: "var(--color-border)" }}
-          >
-            <div>
-              <p className="technical-label" style={{ color: "var(--color-muted)" }}>
-                Academics &amp; Coursework
-              </p>
-              <ul className="mt-4">
-                {VERIFIED_CREDENTIALS.education.map((e) => (
-                  <li
-                    key={e.title}
-                    className="flex justify-between gap-4 border-b py-3.5 text-[14px]"
-                    style={{ borderColor: "var(--color-border)" }}
-                  >
-                    <span style={{ color: "var(--color-ink)" }}>{e.title}</span>
-                    <span className="technical-label shrink-0" style={{ color: "var(--color-muted)" }}>
-                      {e.detail} · {e.period}
-                    </span>
-                  </li>
-                ))}
-                <li
-                  className="flex justify-between gap-4 border-b py-3.5 text-[14px]"
-                  style={{ borderColor: "var(--color-border)" }}
+          {/* Key Verified Credentials — Scannable Visual Grid (Not Buried Text Lists) */}
+          <div className="mt-14 border-t pt-10" style={{ borderColor: "var(--color-border)" }}>
+            <p className="technical-label" style={{ color: "var(--color-muted)" }}>
+              Academics &amp; Language Proficiency
+            </p>
+            <div className="mt-5 grid gap-5 sm:grid-cols-3">
+              <div
+                className="border p-6"
+                style={{
+                  background: "var(--color-surface)",
+                  borderColor: "var(--color-border)",
+                  borderRadius: "var(--radius-medium)",
+                }}
+              >
+                <p className="technical-label" style={{ color: "var(--color-accent)" }}>
+                  IELTS Academic · 2025
+                </p>
+                <p
+                  className="mt-3 text-[40px] leading-none font-semibold"
+                  style={{
+                    fontFamily: "var(--font-inter-tight), sans-serif",
+                    color: "var(--color-ink)",
+                    fontVariantNumeric: "tabular-nums",
+                    letterSpacing: "-0.03em",
+                  }}
                 >
-                  <span style={{ color: "var(--color-ink)" }}>{VERIFIED_CREDENTIALS.language.title}</span>
-                  <span className="technical-label shrink-0" style={{ color: "var(--color-muted)" }}>
-                    {VERIFIED_CREDENTIALS.language.detail}
-                  </span>
-                </li>
-                {VERIFIED_CREDENTIALS.coursework.map((c) => (
-                  <li
-                    key={c.title}
-                    className="flex justify-between gap-4 border-b py-3.5 text-[14px]"
-                    style={{ borderColor: "var(--color-border)" }}
-                  >
-                    <span style={{ color: "var(--color-body)" }}>{c.title}</span>
-                    <span className="technical-label shrink-0" style={{ color: "var(--color-muted)" }}>
+                  7.0
+                </p>
+                <p className="type-support mt-2" style={{ color: "var(--color-muted)" }}>
+                  Overall Band Score · IDP / British Council
+                </p>
+              </div>
+
+              <div
+                className="border p-6"
+                style={{
+                  background: "var(--color-surface)",
+                  borderColor: "var(--color-border)",
+                  borderRadius: "var(--radius-medium)",
+                }}
+              >
+                <p className="technical-label" style={{ color: "var(--color-accent)" }}>
+                  HSC Science · 2025
+                </p>
+                <p
+                  className="mt-3 text-[40px] leading-none font-semibold"
+                  style={{
+                    fontFamily: "var(--font-inter-tight), sans-serif",
+                    color: "var(--color-ink)",
+                    fontVariantNumeric: "tabular-nums",
+                    letterSpacing: "-0.03em",
+                  }}
+                >
+                  5.00
+                </p>
+                <p className="type-support mt-2" style={{ color: "var(--color-muted)" }}>
+                  GPA 5.00 / 5.00 · Education Board, Bangladesh
+                </p>
+              </div>
+
+              <div
+                className="border p-6"
+                style={{
+                  background: "var(--color-surface)",
+                  borderColor: "var(--color-border)",
+                  borderRadius: "var(--radius-medium)",
+                }}
+              >
+                <p className="technical-label" style={{ color: "var(--color-accent)" }}>
+                  SSC Science · 2023
+                </p>
+                <p
+                  className="mt-3 text-[40px] leading-none font-semibold"
+                  style={{
+                    fontFamily: "var(--font-inter-tight), sans-serif",
+                    color: "var(--color-ink)",
+                    fontVariantNumeric: "tabular-nums",
+                    letterSpacing: "-0.03em",
+                  }}
+                >
+                  5.00
+                </p>
+                <p className="type-support mt-2" style={{ color: "var(--color-muted)" }}>
+                  Golden GPA 5.00 / 5.00 · Education Board, Bangladesh
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Coursework & Leadership — Clean 2x2 Visual Cards */}
+          <div className="mt-12 border-t pt-10" style={{ borderColor: "var(--color-border)" }}>
+            <p className="technical-label" style={{ color: "var(--color-muted)" }}>
+              Certifications, Leadership &amp; Recognition
+            </p>
+            <div className="mt-5 grid gap-5 sm:grid-cols-2">
+              {VERIFIED_CREDENTIALS.coursework.map((c) => (
+                <div
+                  key={c.title}
+                  className="border p-6"
+                  style={{
+                    background: "var(--color-background)",
+                    borderColor: "var(--color-border)",
+                    borderRadius: "var(--radius-medium)",
+                  }}
+                >
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="technical-label" style={{ color: "var(--color-accent)" }}>
+                      Coursework
+                    </span>
+                    <span className="technical-label" style={{ color: "var(--color-muted)" }}>
                       {c.year}
                     </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="technical-label" style={{ color: "var(--color-muted)" }}>
-                Leadership &amp; Recognition
-              </p>
-              <ul className="mt-4">
-                {VERIFIED_CREDENTIALS.recognition.map((r) => (
-                  <li
-                    key={r.title}
-                    className="border-b py-3.5"
-                    style={{ borderColor: "var(--color-border)" }}
+                  </div>
+                  <h4
+                    className="mt-3 text-[18px] font-semibold leading-snug"
+                    style={{ color: "var(--color-ink)" }}
                   >
-                    <div className="flex justify-between gap-4 text-[14px]">
-                      <span className="font-semibold" style={{ color: "var(--color-ink)" }}>
-                        {r.title}
-                      </span>
-                      <span className="technical-label shrink-0" style={{ color: "var(--color-muted)" }}>
-                        {r.period}
-                      </span>
-                    </div>
-                    <p className="type-support mt-1" style={{ color: "var(--color-muted)" }}>
-                      {r.detail}
-                    </p>
-                  </li>
-                ))}
-              </ul>
+                    {c.title}
+                  </h4>
+                  <p className="type-support mt-1.5" style={{ color: "var(--color-muted)" }}>
+                    {c.issuer}
+                  </p>
+                </div>
+              ))}
+
+              {VERIFIED_CREDENTIALS.recognition.map((r) => (
+                <div
+                  key={r.title}
+                  className="border p-6"
+                  style={{
+                    background: "var(--color-background)",
+                    borderColor: "var(--color-border)",
+                    borderRadius: "var(--radius-medium)",
+                  }}
+                >
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="technical-label" style={{ color: "var(--color-accent)" }}>
+                      Leadership &amp; Recognition
+                    </span>
+                    <span className="technical-label" style={{ color: "var(--color-muted)" }}>
+                      {r.period}
+                    </span>
+                  </div>
+                  <h4
+                    className="mt-3 text-[18px] font-semibold leading-snug"
+                    style={{ color: "var(--color-ink)" }}
+                  >
+                    {r.title}
+                  </h4>
+                  <p className="type-support mt-1" style={{ color: "var(--color-muted)" }}>
+                    {r.organization}
+                  </p>
+                  <p className="type-support mt-2">{r.detail}</p>
+                </div>
+              ))}
             </div>
           </div>
 

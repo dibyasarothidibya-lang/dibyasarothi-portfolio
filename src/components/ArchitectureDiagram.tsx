@@ -54,8 +54,8 @@ function Box({
           y={y + h / 2 + 14}
           textAnchor="middle"
           fill={subInk}
-          fontSize="10.5"
-          fontFamily="var(--font-ibm-plex-mono), monospace"
+          fontSize="11"
+          fontFamily="var(--font-inter), sans-serif"
         >
           {sub}
         </text>
@@ -111,9 +111,10 @@ export function ArchitectureDiagram({
         x="24"
         y="21"
         fill="#777777"
-        fontSize="10.5"
-        letterSpacing="1"
-        fontFamily="var(--font-ibm-plex-mono), monospace"
+        fontSize="11"
+        fontWeight="600"
+        letterSpacing="0.8"
+        fontFamily="var(--font-inter), sans-serif"
       >
         ARCHITECTURE / {diagramKey.toUpperCase()}
       </text>
