@@ -76,91 +76,96 @@ export default function HomePage() {
   ];
 
   return (
-    <div id="top">
-      {/* 01 — HERO */}
-      <section className="overflow-x-hidden border-b border-[#e5e2dc] bg-[#faf9f6]">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-16 lg:py-24">
+    <div id="top" style={{ background: "var(--color-background)" }}>
+      {/* 01 — HERO (WHITE PRIMARY CANVAS) */}
+      <section className="ds-section border-b" style={{ borderColor: "var(--color-border)" }}>
+        <div className="ds-container grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="min-w-0 lg:col-span-7">
-            <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#706e67] sm:text-[11.5px]">
+            <p className="technical-label" style={{ color: "var(--color-muted)" }}>
               {SITE_PROFILE.name} · {SITE_PROFILE.location}
             </p>
-            <h1 className="mt-5 max-w-[18ch] text-[34px] leading-[1.08] font-semibold tracking-[-0.03em] text-[#111110] sm:text-[48px] lg:text-[56px]">
+            <h1 className="type-hero mt-5 max-w-[16ch]">
               {SITE_PROFILE.heroHeadline}
             </h1>
-            <p className="mt-5 max-w-xl text-[16px] leading-[1.65] text-[#4a4945] sm:text-[17.5px]">
-              {SITE_PROFILE.heroSummary}
-            </p>
+            <p className="type-lead mt-6">{SITE_PROFILE.heroSummary}</p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-6">
-              <a
-                href="#work"
-                className="inline-flex items-center gap-2 bg-[#111110] px-5 py-3 text-[14px] font-medium text-white transition-colors hover:bg-[#e56a17]"
-              >
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <a href="#work" className="btn-primary">
                 Explore engineering work
               </a>
-              <a
-                href="#contact"
-                className="text-[14px] font-medium text-[#111110] underline underline-offset-4 hover:text-[#e56a17]"
-              >
+              <a href="#contact" className="btn-secondary">
                 Contact
               </a>
               <a
                 href={SITE_PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[14px] font-medium text-[#5e5c56] hover:text-[#111110]"
+                className="btn-text ml-2"
               >
-                GitHub <ArrowUpRight className="h-3.5 w-3.5" />
+                GitHub <ArrowUpRight className="btn-arrow h-3.5 w-3.5" />
               </a>
               <a
                 href={SITE_PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[14px] font-medium text-[#5e5c56] hover:text-[#111110]"
+                className="btn-text"
               >
-                LinkedIn <ArrowUpRight className="h-3.5 w-3.5" />
+                LinkedIn <ArrowUpRight className="btn-arrow h-3.5 w-3.5" />
               </a>
             </div>
           </div>
 
           <div className="lg:col-span-5 lg:flex lg:justify-end">
-            <img
-              src={SITE_PROFILE.portrait}
-              alt="Dibya Sarothi Simanta"
-              className="aspect-[4/5] w-full max-w-[360px] object-cover object-[50%_20%]"
-            />
+            <div className="ds-media w-full max-w-[360px]">
+              <img
+                src={SITE_PROFILE.portrait}
+                alt="Dibya Sarothi Simanta"
+                className="aspect-[4/5] w-full object-cover object-[50%_20%]"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 02 — SELECTED WORK + INLINE CASE STUDIES + FULL 16-PROJECT ARCHIVE */}
-      <section id="work" className="scroll-mt-20 mx-auto max-w-6xl px-6 py-24">
-        <ExpandableProjectSection
-          mediguard={mediguard}
-          pair={[admind, voiceops]}
-          allItems={WORK_ITEMS}
-        />
+      {/* 02 — SELECTED WORK + INLINE CASE STUDIES + FULL 16-PROJECT ARCHIVE (WHITE CANVAS) */}
+      <section id="work" className="ds-section scroll-mt-20">
+        <div className="ds-container">
+          <ExpandableProjectSection
+            mediguard={mediguard}
+            pair={[admind, voiceops]}
+            allItems={WORK_ITEMS}
+          />
+        </div>
       </section>
 
-      {/* 03 — ENGINEERING EXPERTISE */}
-      <section id="expertise" className="scroll-mt-20 border-y border-[#e5e2dc] bg-[#faf9f6]">
-        <div className="mx-auto max-w-6xl px-6 py-20">
-          <div className="border-b border-[#e5e2dc] pb-5">
-            <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#e56a17]">
+      {/* 03 — ENGINEERING EXPERTISE (OCCASIONAL #F7F6F3 SURFACE) */}
+      <section
+        id="expertise"
+        className="ds-section scroll-mt-20 border-y"
+        style={{
+          background: "var(--color-surface)",
+          borderColor: "var(--color-border)",
+        }}
+      >
+        <div className="ds-container">
+          <div className="border-b pb-5" style={{ borderColor: "var(--color-border)" }}>
+            <p className="technical-label" style={{ color: "var(--color-accent)" }}>
               Engineering Expertise
             </p>
-            <h2 className="mt-2 text-[28px] font-semibold tracking-[-0.02em] text-[#111110]">
-              Core Technical Areas
-            </h2>
+            <h2 className="type-section mt-2">Core Technical Areas</h2>
           </div>
 
-          <div className="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {EXPERTISE_GROUPS.map((g) => (
-              <div key={g.index} className="border-t border-[#111110] pt-4">
-                <p className="font-mono-tech text-[11px] text-[#e56a17]">
-                  {g.index} / {g.title.toUpperCase()}
+              <div
+                key={g.index}
+                className="border-t pt-4"
+                style={{ borderColor: "var(--color-ink)" }}
+              >
+                <p className="technical-label" style={{ color: "var(--color-accent)" }}>
+                  {g.index} / {g.title}
                 </p>
-                <ul className="mt-4 space-y-1.5 text-[14.5px] text-[#2c2b28]">
+                <ul className="type-support mt-4 space-y-1.5" style={{ color: "var(--color-ink)" }}>
                   {g.built.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -169,23 +174,18 @@ export default function HomePage() {
             ))}
           </div>
 
-          {/* Compact Engineering Approach */}
-          <div className="mt-16 border-t border-[#e5e2dc] pt-12">
-            <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#706e67]">
+          <div className="mt-16 border-t pt-12" style={{ borderColor: "var(--color-border)" }}>
+            <p className="technical-label" style={{ color: "var(--color-muted)" }}>
               Engineering Approach
             </p>
             <div className="mt-6 grid gap-10 md:grid-cols-3">
               {APPROACH_ITEMS.map((item) => (
                 <div key={item.title}>
-                  <h3 className="text-[16px] font-semibold text-[#111110]">
-                    {item.title}
-                  </h3>
-                  <p className="font-mono-tech mt-1 text-[11px] text-[#e56a17]">
+                  <h3 className="type-subheading">{item.title}</h3>
+                  <p className="technical-label mt-1.5" style={{ color: "var(--color-accent)" }}>
                     {item.example}
                   </p>
-                  <p className="mt-2.5 text-[14.5px] leading-[1.65] text-[#4a4945]">
-                    {item.body}
-                  </p>
+                  <p className="type-support mt-3">{item.body}</p>
                 </div>
               ))}
             </div>
@@ -193,57 +193,58 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 04 — ABOUT */}
-      <section id="about" className="scroll-mt-20 mx-auto max-w-6xl px-6 py-20">
-        <div className="grid gap-10 lg:grid-cols-12">
+      {/* 04 — ABOUT (WHITE CANVAS) */}
+      <section
+        id="about"
+        className="ds-section scroll-mt-20 border-b"
+        style={{ borderColor: "var(--color-border)" }}
+      >
+        <div className="ds-container grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#e56a17]">
+            <p className="technical-label" style={{ color: "var(--color-accent)" }}>
               About
             </p>
-            <h2 className="mt-2 text-[28px] font-semibold tracking-[-0.02em] text-[#111110]">
-              {SITE_PROFILE.name}
-            </h2>
-            <p className="font-mono-tech mt-2 text-[12px] text-[#706e67]">
+            <h2 className="type-section mt-2">{SITE_PROFILE.name}</h2>
+            <p className="technical-label mt-3" style={{ color: "var(--color-muted)" }}>
               {SITE_PROFILE.location}
             </p>
           </div>
-          <div className="space-y-4 text-[16px] leading-[1.75] text-[#2c2b28] lg:col-span-8">
+          <div className="type-body space-y-4 lg:col-span-8">
             <p>
               I&apos;m a software developer in Dhaka focused on backend engineering, full-stack web systems, and computer science fundamentals including data structures and algorithms.
             </p>
             <p>
               Most of my work involves taking messy, real-world problems—medicine verification, multi-tenant operations, web extraction, and voice workflows—and turning them into structured software with clear boundaries and explicit failure handling.
             </p>
-            <p className="font-mono-tech pt-2 text-[12.5px] text-[#5e5c56]">
+            <p className="technical-label pt-2" style={{ color: "var(--color-muted)" }}>
               HSC (Science, 2025) GPA 5.00 / 5.00 · SSC (Science, 2023) Golden GPA 5.00 / 5.00 · IELTS Academic 7.0
             </p>
           </div>
         </div>
       </section>
 
-      {/* 05 — RECOGNITION & CREDENTIALS (WITH INLINE DOCUMENT LIGHTBOX) */}
-      <section id="recognition" className="scroll-mt-20 border-t border-[#e5e2dc] bg-[#faf9f6]">
-        <div className="mx-auto max-w-6xl px-6 py-20">
-          <div className="border-b border-[#e5e2dc] pb-5">
-            <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#e56a17]">
+      {/* 05 — RECOGNITION & CREDENTIALS (WHITE CANVAS) */}
+      <section
+        id="recognition"
+        className="ds-section scroll-mt-20 border-b"
+        style={{ borderColor: "var(--color-border)" }}
+      >
+        <div className="ds-container">
+          <div className="border-b pb-5" style={{ borderColor: "var(--color-border)" }}>
+            <p className="technical-label" style={{ color: "var(--color-accent)" }}>
               Recognition &amp; Credentials
             </p>
-            <h2 className="mt-2 text-[28px] font-semibold tracking-[-0.02em] text-[#111110]">
-              Verified Certificates &amp; Milestones
-            </h2>
+            <h2 className="type-section mt-2">Verified Certificates &amp; Milestones</h2>
           </div>
 
-          {/* Official CloudCamp 2026 Documents with inline click-to-enlarge viewer */}
           <div className="mt-10">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-[20px] font-semibold text-[#111110]">
-                {cc.title}
-              </h3>
-              <span className="font-mono-tech text-[12px] text-[#706e67]">
+              <h3 className="type-subheading">{cc.title}</h3>
+              <span className="technical-label" style={{ color: "var(--color-muted)" }}>
                 {cc.date}
               </span>
             </div>
-            <p className="mt-1 text-[14.5px] text-[#4a4945]">
+            <p className="type-support mt-1">
               {cc.event} · {cc.organizer} · Showcased {cc.projectShowcased} ({cc.tableLocation})
             </p>
 
@@ -251,63 +252,85 @@ export default function HomePage() {
               <InlineDocumentViewer docs={docs} />
             </div>
 
-            <p className="mt-4 text-[12.5px] text-[#706e67]">
+            <p className="type-support mt-4" style={{ color: "var(--color-muted)" }}>
               Signatories: {cc.signatories.join(" · ")}
             </p>
           </div>
 
-          {/* Separate: Potential University Grant Interest (not awarded) */}
-          <div className="mt-12 border-t border-[#e5e2dc] pt-10">
+          <div className="mt-14 border-t pt-10" style={{ borderColor: "var(--color-border)" }}>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-[19px] font-semibold text-[#111110]">
+              <h3 className="type-subheading">
                 MediGuard AI — Potential University Grant Interest ({cc.grantInterest.totalPotential})
               </h3>
-              <span className="font-mono-tech border border-[#f5cfb4] bg-[#fff4ec] px-2 py-0.5 text-[11px] text-[#a8490b]">
+              <span
+                className="technical-label border px-2 py-0.5"
+                style={{
+                  background: "var(--color-accent-tint)",
+                  color: "var(--color-accent-hover)",
+                  borderColor: "var(--color-accent)",
+                  borderRadius: "var(--radius-small)",
+                }}
+              >
                 Not Awarded · Follow-Up Stage
               </span>
             </div>
-            <div className="mt-5 grid gap-6 md:grid-cols-2">
+            <div className="mt-6 grid gap-8 md:grid-cols-2">
               {cc.grantInterest.items.map((g) => (
-                <div key={g.source} className="border-l-2 border-[#e56a17] pl-5">
-                  <p className="font-mono-tech text-[12px] font-semibold text-[#e56a17]">
+                <div
+                  key={g.source}
+                  className="border-l-2 pl-5"
+                  style={{ borderColor: "var(--color-accent)" }}
+                >
+                  <p className="technical-label" style={{ color: "var(--color-accent)" }}>
                     {g.amount} (potential)
                   </p>
-                  <p className="mt-1 text-[15px] font-semibold text-[#111110]">
+                  <p className="mt-1 text-[16px] font-semibold" style={{ color: "var(--color-ink)" }}>
                     {g.source}
                   </p>
-                  <p className="mt-1.5 text-[14px] leading-[1.6] text-[#4a4945]">
-                    {g.detail}
-                  </p>
+                  <p className="type-support mt-1.5">{g.detail}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Academics, Coursework & Leadership */}
-          <div className="mt-12 grid gap-10 border-t border-[#e5e2dc] pt-10 md:grid-cols-2">
+          <div
+            className="mt-14 grid gap-10 border-t pt-10 md:grid-cols-2"
+            style={{ borderColor: "var(--color-border)" }}
+          >
             <div>
-              <p className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#706e67]">
+              <p className="technical-label" style={{ color: "var(--color-muted)" }}>
                 Academics &amp; Coursework
               </p>
-              <ul className="mt-4 divide-y divide-[#e5e2dc]">
+              <ul className="mt-4">
                 {VERIFIED_CREDENTIALS.education.map((e) => (
-                  <li key={e.title} className="flex justify-between gap-4 py-3 text-[14.5px]">
-                    <span className="text-[#111110]">{e.title}</span>
-                    <span className="font-mono-tech shrink-0 text-[12.5px] text-[#5e5c56]">
+                  <li
+                    key={e.title}
+                    className="flex justify-between gap-4 border-b py-3.5 text-[14px]"
+                    style={{ borderColor: "var(--color-border)" }}
+                  >
+                    <span style={{ color: "var(--color-ink)" }}>{e.title}</span>
+                    <span className="technical-label shrink-0" style={{ color: "var(--color-muted)" }}>
                       {e.detail} · {e.period}
                     </span>
                   </li>
                 ))}
-                <li className="flex justify-between gap-4 py-3 text-[14.5px]">
-                  <span className="text-[#111110]">{VERIFIED_CREDENTIALS.language.title}</span>
-                  <span className="font-mono-tech shrink-0 text-[12.5px] text-[#5e5c56]">
+                <li
+                  className="flex justify-between gap-4 border-b py-3.5 text-[14px]"
+                  style={{ borderColor: "var(--color-border)" }}
+                >
+                  <span style={{ color: "var(--color-ink)" }}>{VERIFIED_CREDENTIALS.language.title}</span>
+                  <span className="technical-label shrink-0" style={{ color: "var(--color-muted)" }}>
                     {VERIFIED_CREDENTIALS.language.detail}
                   </span>
                 </li>
                 {VERIFIED_CREDENTIALS.coursework.map((c) => (
-                  <li key={c.title} className="flex justify-between gap-4 py-3 text-[14px]">
-                    <span className="text-[#4a4945]">{c.title}</span>
-                    <span className="font-mono-tech shrink-0 text-[12px] text-[#706e67]">
+                  <li
+                    key={c.title}
+                    className="flex justify-between gap-4 border-b py-3.5 text-[14px]"
+                    style={{ borderColor: "var(--color-border)" }}
+                  >
+                    <span style={{ color: "var(--color-body)" }}>{c.title}</span>
+                    <span className="technical-label shrink-0" style={{ color: "var(--color-muted)" }}>
                       {c.year}
                     </span>
                   </li>
@@ -315,40 +338,53 @@ export default function HomePage() {
               </ul>
             </div>
             <div>
-              <p className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#706e67]">
+              <p className="technical-label" style={{ color: "var(--color-muted)" }}>
                 Leadership &amp; Recognition
               </p>
-              <ul className="mt-4 divide-y divide-[#e5e2dc]">
+              <ul className="mt-4">
                 {VERIFIED_CREDENTIALS.recognition.map((r) => (
-                  <li key={r.title} className="py-3">
-                    <div className="flex justify-between gap-4 text-[14.5px]">
-                      <span className="font-medium text-[#111110]">{r.title}</span>
-                      <span className="font-mono-tech shrink-0 text-[12px] text-[#706e67]">
+                  <li
+                    key={r.title}
+                    className="border-b py-3.5"
+                    style={{ borderColor: "var(--color-border)" }}
+                  >
+                    <div className="flex justify-between gap-4 text-[14px]">
+                      <span className="font-semibold" style={{ color: "var(--color-ink)" }}>
+                        {r.title}
+                      </span>
+                      <span className="technical-label shrink-0" style={{ color: "var(--color-muted)" }}>
                         {r.period}
                       </span>
                     </div>
-                    <p className="mt-1 text-[13.5px] text-[#5e5c56]">{r.detail}</p>
+                    <p className="type-support mt-1" style={{ color: "var(--color-muted)" }}>
+                      {r.detail}
+                    </p>
                   </li>
                 ))}
               </ul>
             </div>
           </div>
 
-          {/* Real Project Photos Archive (Inline Collapsible) */}
-          <details className="mt-12 border-t border-[#e5e2dc] pt-8">
-            <summary className="font-mono-tech cursor-pointer text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#111110] hover:text-[#e56a17]">
+          <details className="mt-14 border-t pt-8" style={{ borderColor: "var(--color-border)" }}>
+            <summary
+              className="technical-label cursor-pointer transition-colors hover:text-[var(--color-accent)]"
+              style={{ color: "var(--color-ink)" }}
+            >
               Project Screenshots &amp; Brand Archive ({VERIFIED_CREDENTIALS.projectArchivePhotos.length} items) +
             </summary>
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {VERIFIED_CREDENTIALS.projectArchivePhotos.map((photo) => (
-                <figure key={photo.image} className="bg-white border border-[#e5e2dc]">
+                <figure key={photo.image} className="ds-media" style={{ background: "var(--color-background)" }}>
                   <img
                     src={photo.image}
                     alt={photo.title}
-                    className="aspect-[16/10] w-full object-cover border-b border-[#e5e2dc]"
+                    className="aspect-[16/10] w-full border-b object-cover"
+                    style={{ borderColor: "var(--color-border)" }}
                   />
                   <figcaption className="p-3">
-                    <p className="text-[13px] font-medium text-[#111110]">{photo.title}</p>
+                    <p className="text-[13px] font-medium" style={{ color: "var(--color-ink)" }}>
+                      {photo.title}
+                    </p>
                   </figcaption>
                 </figure>
               ))}
@@ -357,55 +393,73 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 06 — CONTACT */}
-      <section id="contact" className="scroll-mt-20 border-t border-[#e5e2dc] bg-white">
-        <div className="mx-auto max-w-6xl px-6 py-20">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-6">
-              <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#e56a17]">
-                Contact
-              </p>
-              <h2 className="mt-2 text-[32px] font-semibold tracking-[-0.025em] text-[#111110]">
-                Let&apos;s talk about building something solid.
-              </h2>
-            </div>
-            <div className="lg:col-span-6">
-              <div className="divide-y divide-[#e5e2dc] border-y border-[#e5e2dc]">
-                <a
-                  href={`mailto:${SITE_PROFILE.email}`}
-                  className="flex items-center justify-between py-3.5 text-[15px] font-medium text-[#111110] hover:text-[#e56a17]"
-                >
-                  <span>{SITE_PROFILE.email}</span>
-                  <Mail className="h-4 w-4 text-[#706e67]" />
-                </a>
-                <a
-                  href={SITE_PROFILE.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between py-3.5 text-[15px] font-medium text-[#111110] hover:text-[#e56a17]"
-                >
-                  <span>WhatsApp · {SITE_PROFILE.whatsapp}</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#706e67]" />
-                </a>
-                <a
-                  href={SITE_PROFILE.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between py-3.5 text-[15px] font-medium text-[#111110] hover:text-[#e56a17]"
-                >
-                  <span>LinkedIn</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#706e67]" />
-                </a>
-                <a
-                  href={SITE_PROFILE.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between py-3.5 text-[15px] font-medium text-[#111110] hover:text-[#e56a17]"
-                >
-                  <span>GitHub</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#706e67]" />
-                </a>
-              </div>
+      {/* 06 — CONTACT (SUBTLE #F7F6F3 CLOSING SECTION) */}
+      <section
+        id="contact"
+        className="ds-section scroll-mt-20"
+        style={{ background: "var(--color-surface)" }}
+      >
+        <div className="ds-container grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-6">
+            <p className="technical-label" style={{ color: "var(--color-accent)" }}>
+              Contact
+            </p>
+            <h2 className="type-section mt-2">
+              Let&apos;s talk about building something solid.
+            </h2>
+          </div>
+          <div className="lg:col-span-6">
+            <div className="border-t" style={{ borderColor: "var(--color-border-strong)" }}>
+              <a
+                href={`mailto:${SITE_PROFILE.email}`}
+                className="flex items-center justify-between border-b py-4 text-[15px] font-medium transition-colors hover:text-[var(--color-accent)]"
+                style={{
+                  borderColor: "var(--color-border-strong)",
+                  color: "var(--color-ink)",
+                }}
+              >
+                <span>{SITE_PROFILE.email}</span>
+                <Mail className="h-4 w-4" style={{ color: "var(--color-accent)" }} />
+              </a>
+              <a
+                href={SITE_PROFILE.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between border-b py-4 text-[15px] font-medium transition-colors hover:text-[var(--color-accent)]"
+                style={{
+                  borderColor: "var(--color-border-strong)",
+                  color: "var(--color-ink)",
+                }}
+              >
+                <span>WhatsApp · {SITE_PROFILE.whatsapp}</span>
+                <ArrowUpRight className="h-4 w-4" style={{ color: "var(--color-accent)" }} />
+              </a>
+              <a
+                href={SITE_PROFILE.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between border-b py-4 text-[15px] font-medium transition-colors hover:text-[var(--color-accent)]"
+                style={{
+                  borderColor: "var(--color-border-strong)",
+                  color: "var(--color-ink)",
+                }}
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRight className="h-4 w-4" style={{ color: "var(--color-accent)" }} />
+              </a>
+              <a
+                href={SITE_PROFILE.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between border-b py-4 text-[15px] font-medium transition-colors hover:text-[var(--color-accent)]"
+                style={{
+                  borderColor: "var(--color-border-strong)",
+                  color: "var(--color-ink)",
+                }}
+              >
+                <span>GitHub</span>
+                <ArrowUpRight className="h-4 w-4" style={{ color: "var(--color-accent)" }} />
+              </a>
             </div>
           </div>
         </div>

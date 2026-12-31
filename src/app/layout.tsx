@@ -1,36 +1,43 @@
 import type { Metadata } from "next";
-import { Inter, IBM_Plex_Mono } from "next/font/google";
+import { Inter, Inter_Tight, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
-const inter = Inter({
+export const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
+export const interTight = Inter_Tight({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-inter-tight",
+  display: "swap",
+});
+
+export const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-mono",
+  variable: "--font-ibm-plex-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Dibya Sarothi — Software Developer & Backend Systems Engineer",
-    template: "%s — Dibya Sarothi",
+    default: "Dibya Sarothi Simanta — Software Developer & Backend Systems Engineer",
+    template: "%s — Dibya Sarothi Simanta",
   },
   description:
-    "Engineering portfolio of Dibya Sarothi (Dhaka, Bangladesh). Backend systems, full-stack web applications, data pipelines, and applied AI.",
+    "Single-page engineering portfolio of Dibya Sarothi Simanta (Dhaka, Bangladesh). Backend systems, full-stack web applications, data pipelines, and applied AI.",
   metadataBase: new URL("https://dibyasarothi.is-a.dev"),
   openGraph: {
-    title: "Dibya Sarothi — Software Developer",
+    title: "Dibya Sarothi Simanta — Software Developer",
     description:
       "Backend engineering, full-stack systems, and practical AI applications.",
     url: "https://dibyasarothi.is-a.dev",
-    siteName: "Dibya Sarothi",
+    siteName: "Dibya Sarothi Simanta",
     locale: "en_US",
     type: "website",
   },
@@ -46,8 +53,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${ibmPlexMono.variable}`}>
-      <body className="min-h-screen flex flex-col bg-white text-[#111110]">
+    <html
+      lang="en"
+      className={`${inter.variable} ${interTight.variable} ${ibmPlexMono.variable}`}
+    >
+      <body className="min-h-screen flex flex-col">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

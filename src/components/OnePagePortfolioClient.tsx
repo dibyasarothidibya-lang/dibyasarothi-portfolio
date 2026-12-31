@@ -10,34 +10,35 @@ function InlineCaseStudyPanel({ item }: { item: WorkItem }) {
   const cs = item.caseStudy;
   if (!cs) {
     return (
-      <div className="mt-6 border-t border-[#e5e2dc] bg-[#faf9f6] p-6">
-        <p className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#e56a17]">
+      <div
+        className="mt-6 border-t p-6"
+        style={{
+          borderColor: "var(--color-border)",
+          background: "var(--color-surface)",
+          borderRadius: "var(--radius-medium)",
+        }}
+      >
+        <p className="technical-label" style={{ color: "var(--color-accent)" }}>
           Project Summary
         </p>
-        <p className="mt-3 text-[15px] leading-[1.7] text-[#2c2b28]">
-          {item.shortDescription}
-        </p>
+        <p className="type-body mt-3">{item.shortDescription}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {item.technologies.map((tech) => (
-            <span
-              key={tech}
-              className="font-mono-tech bg-white px-2 py-0.5 text-[11.5px] text-[#4a4945] border border-[#e5e2dc]"
-            >
+            <span key={tech} className="ds-tag">
               {tech}
             </span>
           ))}
         </div>
         {(item.liveUrl || item.repoUrl) && (
-          <div className="mt-5 flex flex-wrap gap-5 text-[13.5px] font-medium">
+          <div className="mt-5 flex flex-wrap gap-6">
             {item.liveUrl && (
               <a
                 href={item.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[#111110] hover:text-[#e56a17]"
+                className="btn-text"
               >
-                Live Demo
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                Live Demo <ArrowUpRight className="btn-arrow h-3.5 w-3.5" />
               </a>
             )}
             {item.repoUrl && (
@@ -45,10 +46,9 @@ function InlineCaseStudyPanel({ item }: { item: WorkItem }) {
                 href={item.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[#5e5c56] hover:text-[#111110]"
+                className="btn-text"
               >
-                Public Repository
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                Repository <ArrowUpRight className="btn-arrow h-3.5 w-3.5" />
               </a>
             )}
           </div>
@@ -58,24 +58,31 @@ function InlineCaseStudyPanel({ item }: { item: WorkItem }) {
   }
 
   return (
-    <div className="mt-6 border-t-2 border-[#111110] bg-[#faf9f6] p-6 sm:p-8 space-y-8">
-      {/* 01 Overview & 02 Problem */}
+    <div
+      className="mt-8 border border-t-2 p-6 sm:p-8 space-y-8"
+      style={{
+        background: "var(--color-background)",
+        borderColor: "var(--color-border)",
+        borderTopColor: "var(--color-ink)",
+        borderRadius: "var(--radius-medium)",
+      }}
+    >
       <div className="grid gap-8 md:grid-cols-2">
         <div>
-          <p className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#e56a17]">
+          <p className="technical-label" style={{ color: "var(--color-accent)" }}>
             01 — Overview
           </p>
-          <div className="mt-3 space-y-3 text-[15px] leading-[1.7] text-[#2c2b28]">
+          <div className="type-body mt-3 space-y-3">
             {cs.overview.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
           </div>
         </div>
         <div>
-          <p className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#e56a17]">
+          <p className="technical-label" style={{ color: "var(--color-accent)" }}>
             02 — Problem &amp; Motivation
           </p>
-          <div className="mt-3 space-y-3 text-[15px] leading-[1.7] text-[#2c2b28]">
+          <div className="type-body mt-3 space-y-3">
             {cs.problem.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
@@ -83,46 +90,64 @@ function InlineCaseStudyPanel({ item }: { item: WorkItem }) {
         </div>
       </div>
 
-      {/* 03 Architecture */}
-      <div className="border-t border-[#e5e2dc] pt-7">
-        <p className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#e56a17]">
+      <div className="border-t pt-8" style={{ borderColor: "var(--color-border)" }}>
+        <p className="technical-label" style={{ color: "var(--color-accent)" }}>
           03 — System Architecture
         </p>
         <div className="mt-4">
           <ArchitectureDiagram diagramKey={cs.architecture.diagramKey} />
         </div>
-        <p className="font-mono-tech mt-2.5 text-[11.5px] text-[#706e67]">
+        <p
+          className="technical-label mt-3 normal-case tracking-normal"
+          style={{ color: "var(--color-muted)" }}
+        >
           {cs.architecture.caption}
         </p>
-        <p className="mt-3 text-[15px] leading-[1.7] text-[#2c2b28]">
-          {cs.architecture.explanation}
-        </p>
+        <p className="type-body mt-3">{cs.architecture.explanation}</p>
       </div>
 
-      {/* 04 Engineering Decisions */}
-      <div className="border-t border-[#e5e2dc] pt-7">
-        <p className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#e56a17]">
+      <div className="border-t pt-8" style={{ borderColor: "var(--color-border)" }}>
+        <p className="technical-label" style={{ color: "var(--color-accent)" }}>
           04 — Engineering Decisions
         </p>
-        <div className="mt-4 overflow-x-auto border border-[#e5e2dc] bg-white">
-          <table className="w-full border-collapse text-left text-[13.5px]">
+        <div
+          className="mt-4 overflow-x-auto border"
+          style={{
+            borderColor: "var(--color-border)",
+            borderRadius: "var(--radius-medium)",
+          }}
+        >
+          <table className="w-full border-collapse text-left text-[14px]">
             <thead>
-              <tr className="border-b border-[#e5e2dc] bg-[#f3f2ee] text-[11.5px] text-[#5e5c56]">
-                <th className="p-3.5 font-medium">Decision</th>
-                <th className="p-3.5 font-medium">Alternative</th>
-                <th className="p-3.5 font-medium">Rationale</th>
+              <tr
+                className="border-b"
+                style={{
+                  background: "var(--color-surface)",
+                  borderColor: "var(--color-border)",
+                  color: "var(--color-muted)",
+                }}
+              >
+                <th className="p-3.5 font-semibold">Decision</th>
+                <th className="p-3.5 font-semibold">Alternative</th>
+                <th className="p-3.5 font-semibold">Rationale</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e5e2dc]">
+            <tbody>
               {cs.decisions.map((d) => (
-                <tr key={d.decision}>
-                  <td className="p-3.5 align-top font-medium text-[#111110]">
+                <tr
+                  key={d.decision}
+                  className="border-b last:border-b-0"
+                  style={{ borderColor: "var(--color-border)" }}
+                >
+                  <td className="p-3.5 align-top font-medium" style={{ color: "var(--color-ink)" }}>
                     {d.decision}
                   </td>
-                  <td className="p-3.5 align-top text-[#5e5c56]">
+                  <td className="p-3.5 align-top" style={{ color: "var(--color-muted)" }}>
                     {d.alternatives}
                   </td>
-                  <td className="p-3.5 align-top text-[#2c2b28]">{d.rationale}</td>
+                  <td className="p-3.5 align-top" style={{ color: "var(--color-body)" }}>
+                    {d.rationale}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -130,19 +155,21 @@ function InlineCaseStudyPanel({ item }: { item: WorkItem }) {
         </div>
       </div>
 
-      {/* 05 Implementation & 06 Challenges */}
-      <div className="grid gap-8 border-t border-[#e5e2dc] pt-7 md:grid-cols-2">
+      <div
+        className="grid gap-8 border-t pt-8 md:grid-cols-2"
+        style={{ borderColor: "var(--color-border)" }}
+      >
         <div>
-          <p className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#e56a17]">
+          <p className="technical-label" style={{ color: "var(--color-accent)" }}>
             05 — Implementation Details
           </p>
           <div className="mt-3 space-y-5">
             {cs.implementation.map((block) => (
               <div key={block.area}>
-                <h4 className="text-[14.5px] font-semibold text-[#111110]">
+                <h4 className="text-[15px] font-semibold" style={{ color: "var(--color-ink)" }}>
                   {block.area}
                 </h4>
-                <ul className="mt-2 list-disc space-y-1.5 pl-4 text-[14px] leading-[1.6] text-[#4a4945]">
+                <ul className="type-support mt-2 list-disc space-y-1.5 pl-4">
                   {block.details.map((d) => (
                     <li key={d}>{d}</li>
                   ))}
@@ -152,22 +179,24 @@ function InlineCaseStudyPanel({ item }: { item: WorkItem }) {
           </div>
         </div>
         <div>
-          <p className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#e56a17]">
+          <p className="technical-label" style={{ color: "var(--color-accent)" }}>
             06 — Challenges &amp; Trade-offs
           </p>
           <div className="mt-3 space-y-4">
             {cs.challenges.map((c) => (
-              <div key={c.challenge} className="border-b border-[#e5e2dc] pb-3">
-                <p className="text-[14.5px] font-medium text-[#111110]">
+              <div
+                key={c.challenge}
+                className="border-b pb-3"
+                style={{ borderColor: "var(--color-border)" }}
+              >
+                <p className="text-[14px] font-semibold" style={{ color: "var(--color-ink)" }}>
                   {c.challenge}
                 </p>
-                <p className="mt-1 text-[14px] leading-[1.6] text-[#4a4945]">
-                  {c.resolution}
-                </p>
+                <p className="type-support mt-1">{c.resolution}</p>
               </div>
             ))}
             {cs.tradeoffs.length > 0 && (
-              <ul className="list-disc space-y-1.5 pl-4 text-[13.5px] leading-[1.55] text-[#5e5c56]">
+              <ul className="type-support list-disc space-y-1.5 pl-4" style={{ color: "var(--color-muted)" }}>
                 {cs.tradeoffs.map((t) => (
                   <li key={t}>{t}</li>
                 ))}
@@ -177,24 +206,25 @@ function InlineCaseStudyPanel({ item }: { item: WorkItem }) {
         </div>
       </div>
 
-      {/* 07 Status & Links */}
-      <div className="flex flex-col justify-between gap-4 border-t border-[#e5e2dc] pt-6 sm:flex-row sm:items-center">
-        <p className="max-w-2xl text-[13.5px] leading-[1.6] text-[#4a4945]">
-          <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#706e67]">
+      <div
+        className="flex flex-col justify-between gap-4 border-t pt-6 sm:flex-row sm:items-center"
+        style={{ borderColor: "var(--color-border)" }}
+      >
+        <p className="type-support max-w-2xl">
+          <span className="technical-label" style={{ color: "var(--color-muted)" }}>
             Status:{" "}
           </span>
           {cs.statusNote}
         </p>
-        <div className="flex shrink-0 flex-wrap items-center gap-5 text-[13.5px] font-medium">
+        <div className="flex shrink-0 flex-wrap items-center gap-6">
           {item.liveUrl && (
             <a
               href={item.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[#111110] hover:text-[#e56a17]"
+              className="btn-text"
             >
-              Live Demo
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              Live Demo <ArrowUpRight className="btn-arrow h-3.5 w-3.5" />
             </a>
           )}
           {item.repoUrl && (
@@ -202,10 +232,9 @@ function InlineCaseStudyPanel({ item }: { item: WorkItem }) {
               href={item.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[#5e5c56] hover:text-[#111110]"
+              className="btn-text"
             >
-              Repository
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              Repository <ArrowUpRight className="btn-arrow h-3.5 w-3.5" />
             </a>
           )}
         </div>
@@ -250,51 +279,58 @@ export function ExpandableProjectSection({
     <div className="space-y-24">
       {/* FLAGSHIP FEATURE — MediGuard AI */}
       <div>
-        <div className="flex flex-col justify-between gap-2 border-b border-[#111110] pb-4 sm:flex-row sm:items-end">
-          <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#e56a17]">
+        <div
+          className="flex flex-col justify-between gap-2 border-b pb-4 sm:flex-row sm:items-end"
+          style={{ borderColor: "var(--color-ink)" }}
+        >
+          <p className="technical-label" style={{ color: "var(--color-accent)" }}>
             Flagship System
           </p>
-          <p className="font-mono-tech text-[11px] tracking-[0.08em] uppercase text-[#706e67]">
+          <p className="technical-label" style={{ color: "var(--color-muted)" }}>
             Public · Live Deployment · CloudCamp 2026 Showcase
           </p>
         </div>
 
-        <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:items-start">
+        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-7">
-            <img
-              src={mediguard.artwork}
-              alt="MediGuard AI editorial illustration"
-              className="aspect-[3/2] w-full bg-[#faf9f6] object-cover"
-            />
+            <div className="ds-media">
+              <img
+                src={mediguard.artwork}
+                alt="MediGuard AI editorial illustration"
+                className="aspect-[3/2] w-full object-cover"
+              />
+            </div>
           </div>
           <div className="lg:col-span-5">
-            <h2 className="text-[36px] leading-[1.1] font-semibold tracking-[-0.03em] text-[#111110]">
-              {mediguard.name}
-            </h2>
-            <p className="mt-4 text-[16.5px] leading-[1.65] text-[#2c2b28]">
+            <h2 className="type-project">{mediguard.name}</h2>
+            <p className="type-body mt-4">
               Post-visit healthcare infrastructure built to eliminate guesswork after a doctor&apos;s consultation. Verifies nearly 50,000 official DGDA and live openFDA records in PostgreSQL + pgvector before AI ever speaks.
             </p>
-            <p className="mt-4 text-[15px] leading-[1.65] text-[#5e5c56]">
+            <p className="type-support mt-4" style={{ color: "var(--color-muted)" }}>
               Combines 5 custom FastMCP servers, Corrective RAG, tiered Gemini models on Azure, and a 2-step phone-bound QR anti-counterfeit flow.
             </p>
-            <p className="font-mono-tech mt-6 text-[12px] text-[#706e67]">
-              Django · Next.js · PostgreSQL + pgvector · FastMCP · Azure
-            </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {mediguard.technologies.map((tech) => (
+                <span key={tech} className="ds-tag">
+                  {tech}
+                </span>
+              ))}
+            </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-6">
               <button
                 type="button"
                 aria-expanded={expandedSlug === mediguard.slug}
                 onClick={() => toggle(mediguard.slug)}
-                className="font-mono-tech inline-flex items-center gap-2 border-b-2 border-[#e56a17] pb-1 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#111110] hover:text-[#e56a17]"
+                className="btn-text"
               >
                 {expandedSlug === mediguard.slug ? (
                   <>
-                    Hide engineering details <Minus className="h-3.5 w-3.5" />
+                    Hide engineering details <Minus className="btn-arrow h-4 w-4" />
                   </>
                 ) : (
                   <>
-                    Explore engineering details <Plus className="h-3.5 w-3.5" />
+                    Explore engineering details <Plus className="btn-arrow h-4 w-4" />
                   </>
                 )}
               </button>
@@ -303,10 +339,9 @@ export function ExpandableProjectSection({
                   href={mediguard.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[14px] font-medium text-[#5e5c56] hover:text-[#111110]"
+                  className="btn-text"
                 >
-                  mediguard.us.ci
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  mediguard.us.ci <ArrowUpRight className="btn-arrow h-3.5 w-3.5" />
                 </a>
               )}
               {mediguard.repoUrl && (
@@ -314,10 +349,9 @@ export function ExpandableProjectSection({
                   href={mediguard.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[14px] font-medium text-[#5e5c56] hover:text-[#111110]"
+                  className="btn-text"
                 >
-                  GitHub
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  GitHub <ArrowUpRight className="btn-arrow h-3.5 w-3.5" />
                 </a>
               )}
             </div>
@@ -329,43 +363,45 @@ export function ExpandableProjectSection({
 
       {/* SECONDARY FLAGSHIP PAIR — AdMind & VoiceOPS */}
       <div>
-        <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#e56a17]">
+        <p className="technical-label" style={{ color: "var(--color-accent)" }}>
           Selected Private Systems
         </p>
-        <div className="mt-8 grid gap-14 lg:grid-cols-2">
+        <div className="mt-8 grid gap-10 lg:grid-cols-2">
           {pair.map((item) => (
-            <article key={item.slug} className="border-t border-[#111110] pt-6">
+            <article
+              key={item.slug}
+              className="border-t pt-6"
+              style={{ borderColor: "var(--color-ink)" }}
+            >
               {item.artwork && (
-                <img
-                  src={item.artwork}
-                  alt={`${item.name} editorial artwork`}
-                  className="aspect-[3/2] w-full bg-[#faf9f6] object-cover"
-                />
+                <div className="ds-media">
+                  <img
+                    src={item.artwork}
+                    alt={`${item.name} editorial artwork`}
+                    className="aspect-[3/2] w-full object-cover"
+                  />
+                </div>
               )}
               <div className="mt-6 flex items-baseline justify-between gap-4">
-                <h3 className="text-[26px] font-semibold tracking-[-0.025em] text-[#111110]">
-                  {item.name}
-                </h3>
-                <span className="font-mono-tech text-[11px] uppercase tracking-[0.08em] text-[#706e67]">
+                <h3 className="type-project">{item.name}</h3>
+                <span className="technical-label" style={{ color: "var(--color-muted)" }}>
                   Private · Active
                 </span>
               </div>
-              <p className="mt-3 text-[15.5px] leading-[1.65] text-[#4a4945]">
-                {item.shortDescription}
-              </p>
+              <p className="type-body mt-3">{item.shortDescription}</p>
               <button
                 type="button"
                 aria-expanded={expandedSlug === item.slug}
                 onClick={() => toggle(item.slug)}
-                className="font-mono-tech mt-5 inline-flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#111110] hover:text-[#e56a17]"
+                className="btn-text mt-5"
               >
                 {expandedSlug === item.slug ? (
                   <>
-                    Hide details <Minus className="h-3.5 w-3.5" />
+                    Hide details <Minus className="btn-arrow h-4 w-4" />
                   </>
                 ) : (
                   <>
-                    Explore engineering details <Plus className="h-3.5 w-3.5" />
+                    Explore engineering details <Plus className="btn-arrow h-4 w-4" />
                   </>
                 )}
               </button>
@@ -377,12 +413,15 @@ export function ExpandableProjectSection({
 
       {/* COMPLETE 16-PROJECT INDEX */}
       <div>
-        <div className="flex flex-col justify-between gap-4 border-b border-[#e5e2dc] pb-6 md:flex-row md:items-end">
+        <div
+          className="flex flex-col justify-between gap-5 border-b pb-6 md:flex-row md:items-end"
+          style={{ borderColor: "var(--color-border)" }}
+        >
           <div>
-            <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#e56a17]">
+            <p className="technical-label" style={{ color: "var(--color-accent)" }}>
               Complete Archive
             </p>
-            <h3 className="mt-1.5 text-[24px] font-semibold tracking-[-0.02em] text-[#111110]">
+            <h3 className="type-subheading mt-2">
               All Engineering Systems &amp; Tools
             </h3>
           </div>
@@ -397,11 +436,13 @@ export function ExpandableProjectSection({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`border px-3 py-1 text-[12px] transition-colors ${
-                    active
-                      ? "border-[#111110] bg-[#111110] font-medium text-white"
-                      : "border-[#e5e2dc] bg-white text-[#5e5c56] hover:border-[#cfccc4] hover:text-[#111110]"
-                  }`}
+                  className="border px-3 py-1.5 text-[12.5px] font-medium transition-colors"
+                  style={{
+                    borderRadius: "var(--radius-small)",
+                    background: active ? "var(--color-ink)" : "var(--color-background)",
+                    color: active ? "#FFFFFF" : "var(--color-body)",
+                    borderColor: active ? "var(--color-ink)" : "var(--color-border)",
+                  }}
                 >
                   {cat}
                 </button>
@@ -410,51 +451,53 @@ export function ExpandableProjectSection({
           </div>
         </div>
 
-        <div className="divide-y divide-[#e5e2dc]">
+        <div>
           {filtered.map((item) => {
             const isOpen = expandedSlug === item.slug;
             return (
-              <div key={item.slug} className="py-6">
+              <div
+                key={item.slug}
+                className="border-b py-6"
+                style={{ borderColor: "var(--color-border)" }}
+              >
                 <div className="grid gap-4 sm:grid-cols-12 sm:items-center">
                   <div className="sm:col-span-2">
                     {item.artwork && (
-                      <img
-                        src={item.artwork}
-                        alt={`${item.name} illustration`}
-                        className="aspect-[3/2] w-full bg-[#faf9f6] object-cover"
-                      />
+                      <div className="ds-media">
+                        <img
+                          src={item.artwork}
+                          alt={`${item.name} illustration`}
+                          className="aspect-[3/2] w-full object-cover"
+                        />
+                      </div>
                     )}
                   </div>
                   <div className="sm:col-span-3">
-                    <h4 className="text-[18px] font-semibold text-[#111110]">
+                    <h4 className="text-[18px] font-semibold" style={{ color: "var(--color-ink)" }}>
                       {item.name}
                     </h4>
                     <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                       <StatusBadge status={item.status} />
                       {item.visibility === "Private" && (
-                        <span className="font-mono-tech border border-[#e5e2dc] px-1.5 py-0.5 text-[10.5px] text-[#5e5c56]">
-                          Private
-                        </span>
+                        <span className="ds-tag">Private</span>
                       )}
                     </div>
                   </div>
-                  <p className="text-[14px] leading-[1.6] text-[#4a4945] sm:col-span-5">
-                    {item.shortDescription}
-                  </p>
+                  <p className="type-support sm:col-span-5">{item.shortDescription}</p>
                   <div className="sm:col-span-2 sm:text-right">
                     <button
                       type="button"
                       aria-expanded={isOpen}
                       onClick={() => toggle(item.slug)}
-                      className="font-mono-tech inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#111110] hover:text-[#e56a17]"
+                      className="btn-text"
                     >
                       {isOpen ? (
                         <>
-                          Close <Minus className="h-3.5 w-3.5" />
+                          Close <Minus className="btn-arrow h-3.5 w-3.5" />
                         </>
                       ) : (
                         <>
-                          Details <Plus className="h-3.5 w-3.5" />
+                          Details <Plus className="btn-arrow h-3.5 w-3.5" />
                         </>
                       )}
                     </button>
@@ -479,7 +522,7 @@ export function InlineDocumentViewer({
 
   return (
     <>
-      <div className="grid gap-5 sm:grid-cols-3">
+      <div className="grid gap-6 sm:grid-cols-3">
         {docs.map((doc) => (
           <button
             key={doc.src}
@@ -487,15 +530,18 @@ export function InlineDocumentViewer({
             onClick={() => setActive(doc)}
             className="group text-left"
           >
-            <div className="overflow-hidden border border-[#cfccc4] bg-white transition-colors group-hover:border-[#e56a17]">
+            <div
+              className="ds-media transition-colors group-hover:border-[var(--color-accent)]"
+              style={{ background: "var(--color-background)" }}
+            >
               <img
                 src={doc.src}
                 alt={doc.alt}
-                className="aspect-[4/3] w-full object-contain bg-white p-1"
+                className="aspect-[4/3] w-full object-contain p-1"
               />
             </div>
-            <p className="font-mono-tech mt-2 text-[11px] text-[#5e5c56] group-hover:text-[#111110]">
-              {doc.caption} — Click to enlarge
+            <p className="technical-label mt-2" style={{ color: "var(--color-muted)" }}>
+              {doc.caption} · Enlarge
             </p>
           </button>
         ))}
@@ -510,19 +556,33 @@ export function InlineDocumentViewer({
           onClick={() => setActive(null)}
         >
           <div
-            className="relative max-h-[92vh] max-w-4xl overflow-auto bg-white p-4"
+            className="relative max-h-[92vh] max-w-4xl overflow-auto p-4"
+            style={{
+              background: "var(--color-background)",
+              borderRadius: "var(--radius-medium)",
+            }}
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setActive(null)}
               aria-label="Close document preview"
-              className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center border border-[#e5e2dc] bg-white text-[#111110] hover:border-[#111110]"
+              className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center border"
+              style={{
+                background: "var(--color-background)",
+                borderColor: "var(--color-border-strong)",
+                borderRadius: "var(--radius-small)",
+                color: "var(--color-ink)",
+              }}
             >
               <X className="h-4 w-4" />
             </button>
-            <img src={active.src} alt={active.alt} className="max-h-[82vh] w-auto object-contain mx-auto" />
-            <p className="font-mono-tech mt-3 text-center text-[11.5px] text-[#5e5c56]">
+            <img
+              src={active.src}
+              alt={active.alt}
+              className="mx-auto max-h-[82vh] w-auto object-contain"
+            />
+            <p className="technical-label mt-3 text-center" style={{ color: "var(--color-muted)" }}>
               {active.caption}
             </p>
           </div>

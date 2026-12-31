@@ -15,25 +15,38 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#e5e2dc] bg-white/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+    <header
+      className="sticky top-0 z-40 border-b"
+      style={{
+        height: "var(--header-height)",
+        background: "var(--color-background)",
+        borderColor: "var(--color-border)",
+      }}
+    >
+      <div className="ds-container flex h-full items-center justify-between">
         <a
           href="#top"
-          className="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-[#111110]"
+          className="flex items-center gap-2.5 text-[15px] font-semibold"
+          style={{ color: "var(--color-ink)", letterSpacing: "-0.02em" }}
         >
           <span
-            className="inline-block h-2.5 w-2.5 bg-[#e56a17]"
+            className="inline-block h-2.5 w-2.5"
+            style={{
+              background: "var(--color-accent)",
+              borderRadius: "var(--radius-small)",
+            }}
             aria-hidden="true"
           />
           <span>Dibya Sarothi</span>
         </a>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
           {ANCHORS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="font-mono-tech text-[11.5px] uppercase tracking-[0.12em] text-[#5e5c56] transition-colors hover:text-[#111110]"
+              className="technical-label transition-colors hover:text-[var(--color-accent)]"
+              style={{ color: "var(--color-body)" }}
             >
               {item.label}
             </a>
@@ -42,7 +55,12 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="inline-flex h-9 w-9 items-center justify-center border border-[#e5e2dc] text-[#111110] md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center border md:hidden"
+          style={{
+            borderColor: "var(--color-border-strong)",
+            borderRadius: "var(--radius-medium)",
+            color: "var(--color-ink)",
+          }}
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
@@ -53,7 +71,11 @@ export function SiteHeader() {
 
       {open && (
         <nav
-          className="border-t border-[#e5e2dc] bg-white px-6 py-4 md:hidden"
+          className="border-t px-5 py-4 md:hidden"
+          style={{
+            background: "var(--color-background)",
+            borderColor: "var(--color-border)",
+          }}
           aria-label="Mobile"
         >
           <ul className="flex flex-col gap-3">
@@ -62,7 +84,8 @@ export function SiteHeader() {
                 <a
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="font-mono-tech block py-1 text-[12.5px] uppercase tracking-[0.12em] text-[#4a4945] hover:text-[#e56a17]"
+                  className="technical-label block py-1"
+                  style={{ color: "var(--color-ink)" }}
                 >
                   {item.label}
                 </a>

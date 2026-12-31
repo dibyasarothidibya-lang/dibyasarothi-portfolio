@@ -2,20 +2,28 @@ import { SITE_PROFILE } from "@/lib/portfolioData";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-[#e5e2dc] bg-[#faf9f6]">
-      <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-6 py-8 sm:flex-row sm:items-center">
-        <p className="text-[13.5px] text-[#5e5c56]">
-          <span className="font-medium text-[#111110]">{SITE_PROFILE.name}</span>
+    <footer
+      className="border-t"
+      style={{
+        background: "var(--color-background)",
+        borderColor: "var(--color-border)",
+      }}
+    >
+      <div className="ds-container flex flex-col justify-between gap-4 py-8 sm:flex-row sm:items-center">
+        <p className="type-support" style={{ color: "var(--color-muted)" }}>
+          <span className="font-medium" style={{ color: "var(--color-ink)" }}>
+            {SITE_PROFILE.name}
+          </span>
           {" · "}
           {SITE_PROFILE.location}
         </p>
 
-        <div className="flex flex-wrap items-center gap-6 text-[13px] text-[#5e5c56]">
+        <div className="flex flex-wrap items-center gap-6 text-[14px]" style={{ color: "var(--color-body)" }}>
           <a
             href={SITE_PROFILE.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#111110]"
+            className="transition-colors hover:text-[var(--color-accent)]"
           >
             GitHub
           </a>
@@ -23,7 +31,7 @@ export function SiteFooter() {
             href={SITE_PROFILE.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#111110]"
+            className="transition-colors hover:text-[var(--color-accent)]"
           >
             LinkedIn
           </a>
@@ -31,13 +39,13 @@ export function SiteFooter() {
             href={SITE_PROFILE.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#111110]"
+            className="transition-colors hover:text-[var(--color-accent)]"
           >
             WhatsApp
           </a>
           <a
             href={`mailto:${SITE_PROFILE.email}`}
-            className="hover:text-[#111110]"
+            className="transition-colors hover:text-[var(--color-accent)]"
           >
             Email
           </a>

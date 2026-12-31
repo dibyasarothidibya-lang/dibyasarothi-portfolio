@@ -1,16 +1,36 @@
 import type { ProjectStatus } from "@/lib/portfolioData";
 
-const STYLES: Record<ProjectStatus, string> = {
-  Shipped: "bg-[#eef7f1] text-[#1f5c37] border-[#cfe6d6]",
-  Functional: "bg-[#f1f5f9] text-[#2c4a63] border-[#d3dfe9]",
-  "Active Development": "bg-[#fff4ec] text-[#a8490b] border-[#f5cfb4]",
-  "Architecture Concept": "bg-[#f4f3ef] text-[#57554e] border-[#e2dfd7]",
-};
-
 export function StatusBadge({ status }: { status: ProjectStatus }) {
+  const styles: Record<ProjectStatus, React.CSSProperties> = {
+    Shipped: {
+      background: "#FFFFFF",
+      color: "var(--color-success)",
+      borderColor: "var(--color-success)",
+    },
+    Functional: {
+      background: "var(--color-surface)",
+      color: "var(--color-body)",
+      borderColor: "var(--color-border-strong)",
+    },
+    "Active Development": {
+      background: "var(--color-accent-tint)",
+      color: "var(--color-accent-hover)",
+      borderColor: "var(--color-accent)",
+    },
+    "Architecture Concept": {
+      background: "var(--color-surface-alt)",
+      color: "var(--color-muted)",
+      borderColor: "var(--color-border-strong)",
+    },
+  };
+
   return (
     <span
-      className={`font-mono-tech inline-flex items-center border px-2 py-0.5 text-[11px] font-medium ${STYLES[status]}`}
+      className="technical-label inline-flex items-center border px-2 py-0.5"
+      style={{
+        ...styles[status],
+        borderRadius: "var(--radius-small)",
+      }}
     >
       {status}
     </span>
