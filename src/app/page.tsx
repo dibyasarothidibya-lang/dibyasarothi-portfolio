@@ -73,6 +73,21 @@ export default function HomePage() {
       alt: "MediGuard AI 3-Minute Live Pitch Script",
       caption: "3-Minute Live Pitch Script",
     },
+    {
+      src: "/credentials/bncc-cadetship-certificate.png",
+      alt: "BNCC Cadetship Certificate — Senior Sergeant, Dhaka Collegiate School",
+      caption: "BNCC Senior Sergeant Certificate",
+    },
+    {
+      src: "/credentials/udemy-100-days-python.png",
+      alt: "Udemy Certificate — 100 Days of Code: The Complete Python Pro Bootcamp",
+      caption: "Udemy · 100 Days of Code",
+    },
+    {
+      src: "/credentials/coursera-supervised-ml.png",
+      alt: "Coursera Certificate — Supervised Machine Learning: Regression and Classification",
+      caption: "Coursera · Supervised ML",
+    },
   ];
 
   return (
@@ -395,6 +410,16 @@ export default function HomePage() {
                   <p className="type-support mt-1.5" style={{ color: "var(--color-muted)" }}>
                     {c.issuer}
                   </p>
+                  {c.verifyUrl && (
+                    <a
+                      href={c.verifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-text mt-4"
+                    >
+                      Verify certificate <ArrowUpRight className="btn-arrow h-3.5 w-3.5" />
+                    </a>
+                  )}
                 </div>
               ))}
 

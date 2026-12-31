@@ -893,22 +893,27 @@ export const VERIFIED_CREDENTIALS = {
   },
   coursework: [
     {
-      title: "100 Days of Code: Complete Python Pro Bootcamp",
-      issuer: "Udemy / London App Brewery",
-      year: "2024"
+      title: "100 Days of Code™: The Complete Python Pro Bootcamp",
+      issuer: "Udemy · Dr. Angela Yu (57 hours)",
+      year: "Sept. 20, 2026",
+      verifyUrl: "https://ude.my/UC-a3d9f21e-f0e8-4f65-9d04-b278c718238a",
+      image: "/credentials/udemy-100-days-python.png"
     },
     {
-      title: "Machine Learning Specialization",
-      issuer: "DeepLearning.AI / Stanford Online",
-      year: "2024–2025"
+      title: "Supervised Machine Learning: Regression and Classification",
+      issuer: "DeepLearning.AI & Stanford Online (Coursera) · Andrew Ng",
+      year: "Oct 1, 2026",
+      verifyUrl: "https://coursera.org/verify/YKQAQ6FPWEB7",
+      image: "/credentials/coursera-supervised-ml.png"
     }
   ],
   recognition: [
     {
-      title: "Sergeant, Bangladesh National Cadet Corps (BNCC)",
-      organization: "Ministry of Defence, Bangladesh",
-      period: "2023–2025",
-      detail: "Led cadet squads in drills, discipline, and operational coordination."
+      title: "Senior Sergeant, Bangladesh National Cadet Corps (BNCC)",
+      organization: "Dhaka Collegiate School · Mohasthan Regiment",
+      period: "Oct 2020 – Dec 2023",
+      detail: "Completed BNCC cadet training as Senior Sergeant (Cadet No. 18237677). Official certificate issued 24 May 2026 by Kazi Golam Shabir, Headmaster (Incharge).",
+      image: "/credentials/bncc-cadetship-certificate.png"
     },
     {
       title: "Documentary Scriptwriting Recognition",
