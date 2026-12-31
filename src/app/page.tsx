@@ -63,7 +63,7 @@ export default function HomePage() {
                 <img
                   src={SITE_PROFILE.portrait}
                   alt="Portrait of Dibya Sarothi"
-                  className="aspect-[4/5] w-full object-cover object-top"
+                  className="aspect-[4/5] w-full object-cover object-[50%_20%]"
                 />
               </div>
               <figcaption className="font-mono-tech mt-2.5 flex items-center justify-between text-[11px] text-[#706e67]">

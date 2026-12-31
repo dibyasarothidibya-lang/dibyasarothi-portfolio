@@ -30,6 +30,14 @@ export function SiteFooter() {
             GitHub
           </a>
           <a
+            href={SITE_PROFILE.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#111110]"
+          >
+            WhatsApp
+          </a>
+          <a
             href={`mailto:${SITE_PROFILE.email}`}
             className="hover:text-[#111110]"
           >

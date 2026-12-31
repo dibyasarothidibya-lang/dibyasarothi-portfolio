@@ -15,6 +15,12 @@ const LINKS = [
     note: "Direct engineering inquiries and collaborations",
   },
   {
+    label: "WhatsApp",
+    value: `+880 ${SITE_PROFILE.whatsapp.slice(1)} (${SITE_PROFILE.whatsapp})`,
+    href: SITE_PROFILE.whatsappUrl,
+    note: "Direct message on WhatsApp",
+  },
+  {
     label: "GitHub",
     value: "github.com/dibyasarothidibya-lang",
     href: SITE_PROFILE.github,

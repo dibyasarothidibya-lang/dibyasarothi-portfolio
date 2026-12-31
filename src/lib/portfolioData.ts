@@ -74,6 +74,8 @@ export const SITE_PROFILE = {
   heroSummary:
     "I design and implement multi-tenant web backends, data pipelines, Rust and Python services, and evidence-grounded AI tools. My work spans public open-source projects and substantial private engineering systems.",
   email: "dibyasarothidibya@gmail.com",
+  whatsapp: "01704909232",
+  whatsappUrl: "https://wa.me/8801704909232",
   website: "https://dibyasarothi.is-a.dev",
   github: "https://github.com/dibyasarothidibya-lang",
   linkedin: "https://linkedin.com/in/dibyasarothidibya",
