@@ -1,37 +1,82 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fbfbf9;
-  --foreground: #1c1917;
+  --bg: #ffffff;
+  --bg-subtle: #faf9f6;
+  --bg-muted: #f3f2ee;
   --surface: #ffffff;
-  --surface-muted: #f4f4f0;
-  --border: #e7e5e4;
-  --border-strong: #d6d3d1;
-  --accent: #0f766e;
-  --accent-light: #f0fdfa;
-  --accent-hover: #115e59;
-  --accent-secondary: #c2410c;
-  --muted: #78716c;
+  --ink: #111110;
+  --ink-secondary: #4a4945;
+  --ink-muted: #706e67;
+  --border: #e5e2dc;
+  --border-strong: #cfccc4;
+  --accent: #e56a17;
+  --accent-hover: #c9580e;
+  --accent-soft: #fff4ec;
+  --accent-border: #f5cfb4;
+  --status-shipped-bg: #eef7f1;
+  --status-shipped-ink: #1f5c37;
+  --status-active-bg: #fff4ec;
+  --status-active-ink: #a8490b;
+  --status-func-bg: #f1f5f9;
+  --status-func-ink: #2c4a63;
+  --status-concept-bg: #f4f3ef;
+  --status-concept-ink: #57554e;
 }
 
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background: #fde4d0;
+    color: #111110;
+  }
 }
 
-/* Custom editorial aesthetics */
-::selection {
-  background-color: #ccfbf1;
-  color: #0f766e;
+.font-mono-tech {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-.editorial-serif {
-  font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+.editorial-grid {
+  background-image: linear-gradient(to right, rgba(17, 17, 16, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 16, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+.hairline-card {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.hairline-card:hover {
+  border-color: var(--border-strong);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.75rem 1.25rem;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
 }

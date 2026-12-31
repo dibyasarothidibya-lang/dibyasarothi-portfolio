@@ -1,40 +1,18 @@
-import { Metadata } from "next";
+import type { MetadataRoute } from "next";
+import { WORK_ITEMS } from "@/lib/portfolioData";
 
-export function generateSitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://dibyasarothi.is-a.dev";
-  const currentDate = new Date().toISOString();
-
-  const staticRoutes = [
-    "",
-    "/profile/",
-    "/about/",
-    "/education/",
-    "/experience/",
-    "/projects/",
-    "/projects/clientforge/",
-    "/projects/mediguard/",
-    "/projects/bhara-koto/",
-    "/projects/ashenfall/",
-    "/research/",
-    "/research/evidence-first-ai-architecture/",
-    "/research/multi-tenant-data-isolation-django/",
-    "/research/deterministic-game-state-machines/",
-    "/labs/",
-    "/achievements/",
-    "/gallery/",
-    "/links/",
-    "/contact/",
-  ];
-
-  return staticRoutes.map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: currentDate,
-    changeFrequency: "weekly" as const,
-    priority: route === "" ? 1.0 : route.startsWith("/projects/") ? 0.9 : 0.8,
-  }));
-}
-
-import { MetadataRoute } from "next";
 export default function sitemap(): MetadataRoute.Sitemap {
-  return generateSitemap();
+  const base = "https://dibyasarothi.is-a.dev";
+  const staticRoutes = ["", "/work", "/about", "/credentials", "/contact"].map(
+    (route) => ({
+      url: `${base}${route}`,
+      lastModified: new Date(),
+    })
+  );
+  const caseStudies = WORK_ITEMS.filter((i) => i.hasCaseStudy).map((i) => ({
+    url: `${base}/work/${i.slug}`,
+    lastModified: new Date(),
+  }));
+
+  return [...staticRoutes, ...caseStudies];
 }

@@ -1,462 +1,359 @@
 import Link from "next/link";
-import Image from "next/image";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
 import {
-  ArrowRight,
-  ArrowUpRight,
-  CheckCircle2,
-  Code2,
-  Cpu,
-  Database,
-  Layers,
-  MapPin,
-  Shield,
-} from "lucide-react";
-import { PROJECTS } from "@/lib/projectsData";
-import { PROFILE_DATA } from "@/lib/profileData";
-import { RESEARCH_ARTICLES } from "@/lib/researchData";
+  SITE_PROFILE,
+  CAPABILITY_GROUPS,
+  VERIFIED_CREDENTIALS,
+  getFeaturedHomeWork,
+} from "@/lib/portfolioData";
+import { StatusBadge } from "@/components/StatusBadge";
 
 export default function HomePage() {
-  const featuredProjects = PROJECTS.filter((p) => p.featured);
+  const featured = getFeaturedHomeWork();
 
   return (
-    <div className="space-y-24 pb-20">
-      {/* 1. HERO SECTION */}
-      <section className="pt-16 pb-12 border-b border-[#e7e5e4] bg-gradient-to-b from-[#fbfbf9] to-[#f4f4f0]/40">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Left Headline & Intro */}
-            <div className="lg:col-span-8 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f0fdfa] border border-[#ccfbf1] text-xs font-semibold text-[#0f766e]">
-                <span className="w-2 h-2 rounded-full bg-[#0f766e] animate-pulse"></span>
-                <span>Available for Engineering Opportunities & International Research</span>
-              </div>
+    <div>
+      {/* 1. HERO */}
+      <section className="border-b border-[#e5e2dc] bg-[#faf9f6] editorial-grid">
+        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 lg:grid-cols-12 lg:items-end lg:py-24">
+          <div className="lg:col-span-8">
+            <p className="font-mono-tech text-[12px] tracking-[0.12em] uppercase text-[#706e67]">
+              {SITE_PROFILE.location}
+            </p>
+            <h1 className="mt-4 max-w-3xl text-[40px] leading-[1.08] font-semibold tracking-[-0.03em] text-[#111110] sm:text-[52px]">
+              {SITE_PROFILE.heroHeadline}
+            </h1>
+            <p className="mt-5 max-w-2xl text-[17px] leading-[1.65] text-[#4a4945]">
+              {SITE_PROFILE.heroSummary}
+            </p>
+            <p className="font-mono-tech mt-4 text-[12px] text-[#706e67]">
+              {SITE_PROFILE.roleLine}
+            </p>
 
-              <div className="space-y-3">
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#1c1917] leading-[1.1]">
-                  Engineering systems that{" "}
-                  <span className="underline decoration-[#0f766e]/40 decoration-wavy underline-offset-8">
-                    solve real problems
-                  </span>
-                  .
-                </h1>
-                <p className="text-lg sm:text-xl text-[#57534e] font-normal max-w-2xl leading-relaxed">
-                  Full-stack software engineer focused on reliable backend architecture, intelligent applications, and production-ready digital products.
-                </p>
-              </div>
-
-              {/* Bio & Philosophy Banner */}
-              <div className="p-4 rounded-lg bg-[#ffffff] border border-[#e7e5e4] shadow-xs flex items-start gap-4">
-                <div className="p-2 rounded bg-[#f4f4f0] text-[#0f766e] shrink-0 mt-0.5">
-                  <Shield className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#78716c]">
-                    Guiding Architectural Principle
-                  </div>
-                  <div className="text-base font-semibold text-[#1c1917]">
-                    &ldquo;Evidence first. AI second.&rdquo;
-                  </div>
-                  <p className="text-xs text-[#57534e] mt-1 leading-normal">
-                    Probabilistic AI must never bypass deterministic validation boundaries, relational constraints, or financial audit trails.
-                  </p>
-                </div>
-              </div>
-
-              {/* Meta & Location */}
-              <div className="flex flex-wrap items-center gap-6 text-xs text-[#78716c] pt-1">
-                <div className="flex items-center gap-1.5 font-medium text-[#1c1917]">
-                  <MapPin className="w-4 h-4 text-[#0f766e]" />
-                  <span>Bangladesh</span>
-                </div>
-                <div className="flex items-center gap-1.5 font-medium text-[#1c1917]">
-                  <CheckCircle2 className="w-4 h-4 text-[#0f766e]" />
-                  <span>HSC GPA 5.00/5.00 • IELTS 7.0</span>
-                </div>
-                <div className="flex items-center gap-1.5 font-medium text-[#1c1917]">
-                  <Code2 className="w-4 h-4 text-[#0f766e]" />
-                  <span>Python • TypeScript • Django • Next.js • C#</span>
-                </div>
-              </div>
-
-              {/* CTAs */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <Link
-                  href="/projects/"
-                  className="px-5 py-2.5 rounded-md bg-[#1c1917] text-[#fbfbf9] text-sm font-semibold hover:bg-[#0f766e] transition-colors shadow-xs flex items-center gap-2 group"
-                >
-                  <span>Explore Engineering Projects</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                </Link>
-                <Link
-                  href="/profile/"
-                  className="px-5 py-2.5 rounded-md bg-[#ffffff] border border-[#d6d3d1] text-[#1c1917] text-sm font-medium hover:bg-[#f4f4f0] transition-colors"
-                >
-                  Personal Identity & Profile
-                </Link>
-                <Link
-                  href="/contact/"
-                  className="px-4 py-2.5 rounded-md text-sm font-medium text-[#57534e] hover:text-[#1c1917] hover:bg-[#f4f4f0] transition-colors"
-                >
-                  Get in Touch
-                </Link>
-              </div>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link
+                href="/work"
+                className="inline-flex items-center gap-2 bg-[#111110] px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-[#e56a17]"
+              >
+                Engineering Work
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <a
+                href={SITE_PROFILE.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 border border-[#cfccc4] bg-white px-5 py-2.5 text-[14px] font-medium text-[#111110] transition-colors hover:border-[#111110]"
+              >
+                GitHub
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <Link
+                href="/contact"
+                className="px-2 py-2.5 text-[14px] font-medium text-[#5e5c56] underline-offset-4 hover:text-[#111110] hover:underline"
+              >
+                Contact
+              </Link>
             </div>
+          </div>
 
-            {/* Right Card / Verified Portrait */}
-            <div className="lg:col-span-4">
-              <div className="p-4 bg-[#ffffff] rounded-xl border border-[#e7e5e4] shadow-xs space-y-4">
-                <div className="relative aspect-4/5 w-full rounded-lg overflow-hidden bg-[#f4f4f0] border border-[#e7e5e4]">
-                  <Image
-                    src="/images/dibya.png"
-                    alt="Dibya Sarothi - Full-Stack AI Systems & Product Engineer"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 350px"
-                    priority
-                    className="object-cover object-top"
-                  />
-                  <div className="absolute bottom-2 left-2 right-2 bg-[#1c1917]/85 backdrop-blur-xs text-[#fbfbf9] px-3 py-1.5 rounded text-xs flex items-center justify-between">
-                    <span className="font-medium">Dibya Sarothi</span>
-                    <span className="text-[#99f6e4] text-[11px] font-mono">Verified Identity</span>
-                  </div>
-                </div>
-
-                <div className="space-y-2 pt-1 text-xs">
-                  <div className="flex justify-between py-1 border-b border-[#f4f4f0]">
-                    <span className="text-[#78716c]">Positioning</span>
-                    <span className="font-semibold text-[#1c1917] text-right">AI Systems & Full-Stack</span>
-                  </div>
-                  <div className="flex justify-between py-1 border-b border-[#f4f4f0]">
-                    <span className="text-[#78716c]">Focus</span>
-                    <span className="font-semibold text-[#1c1917] text-right">Backend Architecture & SaaS</span>
-                  </div>
-                  <div className="flex justify-between py-1">
-                    <span className="text-[#78716c]">Repositories</span>
-                    <a
-                      href="https://github.com/dibyasarothidibya-lang"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-semibold text-[#0f766e] flex items-center gap-1 hover:underline"
-                    >
-                      <span>dibyasarothidibya-lang</span>
-                      <ArrowUpRight className="w-3 h-3" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
+          {/* Restrained architectural schematic accent */}
+          <div className="hidden lg:col-span-4 lg:block">
+            <svg
+              viewBox="0 0 320 200"
+              className="w-full border border-[#e5e2dc] bg-white"
+              role="img"
+              aria-label="Backend request flow diagram"
+            >
+              <line x1="0" y1="30" x2="320" y2="30" stroke="#ebe8e1" strokeWidth="1" />
+              <rect x="0" y="0" width="48" height="3" fill="#e56a17" />
+              <text
+                x="16"
+                y="20"
+                fill="#706e67"
+                fontSize="9.5"
+                letterSpacing="1.2"
+                fontFamily="var(--font-mono), monospace"
+              >
+                SYSTEM_OVERVIEW
+              </text>
+              <rect x="24" y="84" width="66" height="44" fill="#faf9f6" stroke="#cfccc4" strokeWidth="1" />
+              <text x="57" y="110" textAnchor="middle" fill="#111110" fontSize="11" fontWeight="600">Client</text>
+              <rect x="126" y="72" width="76" height="68" fill="#111110" />
+              <text x="164" y="103" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="600">API</text>
+              <text x="164" y="119" textAnchor="middle" fill="#f38020" fontSize="9.5" fontFamily="var(--font-mono), monospace">Validate</text>
+              <rect x="234" y="58" width="64" height="38" fill="#fff4ec" stroke="#e56a17" strokeWidth="1" />
+              <text x="266" y="81" textAnchor="middle" fill="#111110" fontSize="10.5" fontWeight="600">Data</text>
+              <rect x="234" y="114" width="64" height="38" fill="#faf9f6" stroke="#cfccc4" strokeWidth="1" />
+              <text x="266" y="137" textAnchor="middle" fill="#111110" fontSize="10.5" fontWeight="600">AI / Jobs</text>
+              <line x1="90" y1="106" x2="126" y2="106" stroke="#706e67" strokeWidth="1.2" />
+              <path d="M 202 96 H 218 V 77 H 234" stroke="#e56a17" strokeWidth="1.4" fill="none" />
+              <path d="M 202 116 H 218 V 133 H 234" stroke="#706e67" strokeWidth="1.2" fill="none" />
+              <text x="24" y="178" fill="#8a8880" fontSize="9" fontFamily="var(--font-mono), monospace">
+                DETERMINISTIC CORE · OBSERVABLE EDGES
+              </text>
+            </svg>
           </div>
         </div>
       </section>
 
-      {/* 2. SELECTED WORK (FEATURED PROJECTS) */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-4 border-b border-[#e7e5e4] gap-4">
+      {/* 2. SELECTED ENGINEERING WORK */}
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <div className="flex flex-col justify-between gap-4 border-b border-[#e5e2dc] pb-6 sm:flex-row sm:items-end">
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-[#0f766e] mb-1">
-              Engineered Deployments
-            </div>
-            <h2 className="text-3xl font-bold text-[#1c1917] tracking-tight">
-              Featured Software Systems
+            <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#e56a17]">
+              01 / Selected Work
+            </p>
+            <h2 className="mt-2 text-[28px] font-semibold tracking-[-0.02em] text-[#111110]">
+              Featured Engineering Systems
             </h2>
           </div>
           <Link
-            href="/projects/"
-            className="text-sm font-semibold text-[#0f766e] hover:text-[#115e59] flex items-center gap-1 group"
+            href="/work"
+            className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#111110] hover:text-[#e56a17]"
           >
-            <span>View All Engineering Projects ({PROJECTS.length})</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            View full engineering index
+            <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {featuredProjects.map((project) => (
-            <div
-              key={project.slug}
-              className="group bg-[#ffffff] border border-[#e7e5e4] rounded-xl overflow-hidden hover:border-[#d6d3d1] hover:shadow-md transition-all flex flex-col justify-between"
-            >
-              <div>
-                {/* Visual Header / Thumbnail */}
-                <div className="relative h-56 w-full bg-[#f4f4f0] border-b border-[#e7e5e4] overflow-hidden">
-                  <Image
-                    src={project.thumbnail}
-                    alt={project.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 550px"
-                    className="object-cover group-hover:scale-[1.02] transition-transform duration-300"
+        <div className="mt-10 grid gap-8 md:grid-cols-2">
+          {featured.map((item) => (
+            <article key={item.slug} className="hairline-card flex flex-col">
+              {item.artwork && (
+                <Link
+                  href={`/work/${item.slug}`}
+                  className="block overflow-hidden border-b border-[#e5e2dc] bg-[#faf9f6]"
+                >
+                  <img
+                    src={item.artwork}
+                    alt={`${item.name} conceptual illustration`}
+                    className="aspect-[3/2] w-full object-cover"
                   />
-                  <div className="absolute top-3 left-3 bg-[#1c1917]/85 backdrop-blur-xs text-[#fbfbf9] text-xs font-semibold px-2.5 py-1 rounded">
-                    {project.category}
-                  </div>
-                  <div className="absolute top-3 right-3 bg-[#ffffff]/90 backdrop-blur-xs text-[#1c1917] text-xs font-medium px-2.5 py-1 rounded border border-[#e7e5e4]">
-                    {project.status}
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="p-6 space-y-4">
-                  <div>
-                    <h3 className="text-xl font-bold text-[#1c1917] tracking-tight group-hover:text-[#0f766e] transition-colors">
-                      <Link href={`/projects/${project.slug}/`}>
-                        {project.title}
-                      </Link>
-                    </h3>
-                    <p className="text-xs font-medium text-[#78716c] mt-0.5">
-                      {project.subtitle}
-                    </p>
-                  </div>
-
-                  <p className="text-sm text-[#57534e] leading-relaxed line-clamp-3">
-                    {project.problem}
-                  </p>
-
-                  {/* Highlights Bullet */}
-                  <div className="space-y-1.5 pt-2">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-[#78716c]">
-                      Architectural Highlights:
-                    </div>
-                    {project.architectureHighlights.slice(0, 2).map((hi, i) => (
-                      <div key={i} className="text-xs text-[#57534e] flex items-start gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#0f766e] mt-1.5 shrink-0" />
-                        <span>
-                          <strong className="text-[#1c1917]">{hi.title}:</strong> {hi.description}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Tech Badges */}
-                  <div className="flex flex-wrap gap-1.5 pt-2">
-                    {project.techStack.slice(0, 5).map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-0.5 bg-[#f4f4f0] text-[#57534e] rounded text-[11px] font-mono"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                    {project.techStack.length > 5 && (
-                      <span className="px-2 py-0.5 text-[#78716c] text-[11px]">
-                        +{project.techStack.length - 5} more
+                </Link>
+              )}
+              <div className="flex flex-1 flex-col p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono-tech text-[11px] uppercase tracking-[0.08em] text-[#706e67]">
+                    {item.category}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <StatusBadge status={item.status} />
+                    {item.visibility === "Private" && (
+                      <span className="font-mono-tech border border-[#e5e2dc] px-2 py-0.5 text-[11px] text-[#5e5c56]">
+                        Private
                       </span>
                     )}
                   </div>
                 </div>
-              </div>
 
-              {/* Card Footer Actions */}
-              <div className="p-6 pt-0 border-t border-[#f4f4f0] mt-4 flex items-center justify-between text-xs">
-                <Link
-                  href={`/projects/${project.slug}/`}
-                  className="font-semibold text-[#0f766e] hover:text-[#115e59] flex items-center gap-1"
-                >
-                  <span>Read Full Case Study</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#78716c] hover:text-[#1c1917] flex items-center gap-1 font-mono"
+                <h3 className="mt-3 text-[22px] font-semibold tracking-[-0.02em] text-[#111110]">
+                  <Link href={`/work/${item.slug}`} className="hover:text-[#e56a17]">
+                    {item.name}
+                  </Link>
+                </h3>
+                <p className="mt-2 flex-1 text-[14.5px] leading-[1.6] text-[#4a4945]">
+                  {item.shortDescription}
+                </p>
+
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {item.technologies.slice(0, 4).map((tech) => (
+                    <span
+                      key={tech}
+                      className="font-mono-tech bg-[#f3f2ee] px-2 py-0.5 text-[11.5px] text-[#4a4945]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-6 flex flex-wrap items-center gap-5 border-t border-[#ece9e2] pt-4 text-[13.5px] font-medium">
+                  <Link
+                    href={`/work/${item.slug}`}
+                    className="inline-flex items-center gap-1 text-[#111110] hover:text-[#e56a17]"
                   >
-                    <span>Source Code</span>
-                    <ArrowUpRight className="w-3 h-3" />
-                  </a>
-                )}
+                    View Case Study
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                  {item.liveUrl && (
+                    <a
+                      href={item.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[#5e5c56] hover:text-[#111110]"
+                    >
+                      Live Demo
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                  {item.repoUrl && (
+                    <a
+                      href={item.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[#5e5c56] hover:text-[#111110]"
+                    >
+                      Repository
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </section>
 
-      {/* 3. ENGINEERING PHILOSOPHY DEEP DIVE */}
-      <section className="bg-[#f4f4f0] border-y border-[#e7e5e4] py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="max-w-3xl mb-12">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#0f766e] mb-1">
-              Core Philosophy
-            </div>
-            <h2 className="text-3xl font-bold text-[#1c1917] tracking-tight">
-              &ldquo;Evidence first. AI second.&rdquo;
+      {/* 3. ENGINEERING CAPABILITIES */}
+      <section className="border-y border-[#e5e2dc] bg-[#faf9f6]">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <div className="border-b border-[#e5e2dc] pb-6">
+            <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#e56a17]">
+              02 / Capabilities
+            </p>
+            <h2 className="mt-2 text-[28px] font-semibold tracking-[-0.02em] text-[#111110]">
+              Technical Capabilities
             </h2>
-            <p className="text-base text-[#57534e] mt-3 leading-relaxed">
-              We live in an era where probabilistic AI models are frequently entrusted with tasks requiring mathematical precision and absolute data integrity. True production software must invert this paradigm.
+            <p className="mt-2 max-w-2xl text-[14.5px] text-[#5e5c56]">
+              Technologies grouped by practical use—separating what I have built production or functional systems with from what I am actively exploring.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="p-6 bg-[#ffffff] rounded-lg border border-[#e7e5e4] space-y-3">
-              <div className="w-10 h-10 rounded bg-[#f0fdfa] text-[#0f766e] flex items-center justify-center font-bold">
-                <Database className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-[#1c1917] text-base">
-                Deterministic Truth
-              </h3>
-              <p className="text-xs text-[#57534e] leading-relaxed">
-                Relational databases, ACID transactions, and foreign key cascades govern critical state—never an LLM&apos;s latent weights.
-              </p>
-            </div>
-
-            <div className="p-6 bg-[#ffffff] rounded-lg border border-[#e7e5e4] space-y-3">
-              <div className="w-10 h-10 rounded bg-[#f0fdfa] text-[#0f766e] flex items-center justify-center font-bold">
-                <Shield className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-[#1c1917] text-base">
-                Zero-Trust Validation
-              </h3>
-              <p className="text-xs text-[#57534e] leading-relaxed">
-                Every AI prompt input and JSON output is sanitized and verified by Pydantic schemas before reaching the client or database.
-              </p>
-            </div>
-
-            <div className="p-6 bg-[#ffffff] rounded-lg border border-[#e7e5e4] space-y-3">
-              <div className="w-10 h-10 rounded bg-[#f0fdfa] text-[#0f766e] flex items-center justify-center font-bold">
-                <Layers className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-[#1c1917] text-base">
-                Tenant Isolation
-              </h3>
-              <p className="text-xs text-[#57534e] leading-relaxed">
-                Security by design. Thread-local context and ORM managers scope all database queries automatically, preventing IDOR leaks.
-              </p>
-            </div>
-
-            <div className="p-6 bg-[#ffffff] rounded-lg border border-[#e7e5e4] space-y-3">
-              <div className="w-10 h-10 rounded bg-[#f0fdfa] text-[#0f766e] flex items-center justify-center font-bold">
-                <Cpu className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-[#1c1917] text-base">
-                Explain, Don&apos;t Invent
-              </h3>
-              <p className="text-xs text-[#57534e] leading-relaxed">
-                AI is employed to translate, synthesize, and explain verified ground-truth data—never to fabricate critical answers out of thin air.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. TECHNICAL DISCIPLINES */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="mb-8 pb-4 border-b border-[#e7e5e4]">
-          <div className="text-xs font-bold uppercase tracking-wider text-[#0f766e] mb-1">
-            Core Competencies
-          </div>
-          <h2 className="text-3xl font-bold text-[#1c1917] tracking-tight">
-            Technical Focus & Disciplines
-          </h2>
-          <p className="text-sm text-[#57534e] mt-1">
-            Honest representation of actual production experience across systems, full-stack, and intelligent tools.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {PROFILE_DATA.technicalDisciplines.slice(0, 3).map((disc) => (
-            <div
-              key={disc.category}
-              className="p-6 bg-[#ffffff] rounded-lg border border-[#e7e5e4] space-y-4"
-            >
-              <div className="flex items-center justify-between">
-                <h3 className="font-bold text-base text-[#1c1917]">{disc.category}</h3>
-                <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#f0fdfa] text-[#0f766e] border border-[#ccfbf1]">
-                  {disc.proficiency}
-                </span>
-              </div>
-              <p className="text-xs text-[#57534e] leading-relaxed">
-                {disc.description}
-              </p>
-              <div className="flex flex-wrap gap-1.5 pt-2">
-                {disc.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="px-2 py-0.5 bg-[#f4f4f0] text-[#1c1917] rounded text-[11px] font-mono"
-                  >
-                    {skill}
+          <div className="mt-8 grid gap-px bg-[#e5e2dc] md:grid-cols-2 lg:grid-cols-3">
+            {CAPABILITY_GROUPS.map((group) => (
+              <div key={group.index} className="bg-white p-6">
+                <p className="font-mono-tech text-[11px] text-[#e56a17]">
+                  {group.index} / {group.title.toUpperCase()}
+                </p>
+                <ul className="mt-4 space-y-1.5 text-[14px] text-[#111110]">
+                  {group.builtWith.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <p className="mt-5 border-t border-[#ece9e2] pt-3 text-[12.5px] text-[#706e67]">
+                  <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#8a8880]">
+                    Exploring:{" "}
                   </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 5. RESEARCH & TECHNICAL WRITING PREVIEW */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-4 border-b border-[#e7e5e4] gap-4">
-          <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-[#0f766e] mb-1">
-              Technical Writing & Exploration
-            </div>
-            <h2 className="text-3xl font-bold text-[#1c1917] tracking-tight">
-              Systems Architecture & Research
-            </h2>
-          </div>
-          <Link
-            href="/research/"
-            className="text-sm font-semibold text-[#0f766e] hover:text-[#115e59] flex items-center gap-1 group"
-          >
-            <span>Browse All Articles</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {RESEARCH_ARTICLES.map((article) => (
-            <Link
-              key={article.slug}
-              href={`/research/${article.slug}/`}
-              className="p-6 bg-[#ffffff] rounded-lg border border-[#e7e5e4] hover:border-[#d6d3d1] hover:shadow-xs transition-all flex flex-col justify-between group"
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between text-xs text-[#78716c]">
-                  <span className="font-semibold text-[#0f766e] uppercase tracking-wider text-[11px]">
-                    {article.topic}
-                  </span>
-                  <span>{article.readTime}</span>
-                </div>
-                <h3 className="font-bold text-base text-[#1c1917] group-hover:text-[#0f766e] transition-colors leading-snug">
-                  {article.title}
-                </h3>
-                <p className="text-xs text-[#57534e] leading-relaxed line-clamp-3">
-                  {article.abstract}
+                  {group.exploring.join(" · ")}
                 </p>
               </div>
-              <div className="pt-4 mt-4 border-t border-[#f4f4f0] text-xs font-semibold text-[#0f766e] flex items-center gap-1">
-                <span>Read Technical Article</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-              </div>
-            </Link>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 6. CALL TO ACTION / PROFILE SUMMARY */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="p-8 sm:p-12 rounded-2xl bg-[#1c1917] text-[#fbfbf9] flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="space-y-3 max-w-xl">
-            <div className="text-xs font-mono uppercase tracking-widest text-[#99f6e4]">
-              Independent Engineering Identity
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-              Looking for an engineer who ships complete, reliable products?
-            </h2>
-            <p className="text-sm text-[#d6d3d1] leading-relaxed">
-              Explore the complete project case studies, test the interactive engineering labs, or get in touch regarding software opportunities, international university evaluations, or technical collaborations.
+      {/* 4. TECHNICAL APPROACH & INTERESTS */}
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#e56a17]">
+              03 / Approach
             </p>
+            <h2 className="mt-2 text-[28px] font-semibold tracking-[-0.02em] text-[#111110]">
+              How I approach software
+            </h2>
           </div>
-          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+          <div className="grid gap-8 sm:grid-cols-2 lg:col-span-8">
+            <div className="border-t border-[#e5e2dc] pt-4">
+              <h3 className="text-[16px] font-semibold text-[#111110]">
+                Deterministic foundations first
+              </h3>
+              <p className="mt-2 text-[14.5px] leading-[1.6] text-[#4a4945]">
+                Core rules belong in relational schemas, explicit constraints, and validated APIs—not buried inside prompts.
+              </p>
+            </div>
+            <div className="border-t border-[#e5e2dc] pt-4">
+              <h3 className="text-[16px] font-semibold text-[#111110]">
+                Clear system boundaries
+              </h3>
+              <p className="mt-2 text-[14.5px] leading-[1.6] text-[#4a4945]">
+                Adapters around external providers (telephony, scraping targets, payments) keep business logic readable and testable.
+              </p>
+            </div>
+            <div className="border-t border-[#e5e2dc] pt-4">
+              <h3 className="text-[16px] font-semibold text-[#111110]">
+                Isolation by default
+              </h3>
+              <p className="mt-2 text-[14.5px] leading-[1.6] text-[#4a4945]">
+                In multi-tenant systems, organization context is checked at middleware and reinforced at the database layer wherever practical.
+              </p>
+            </div>
+            <div className="border-t border-[#e5e2dc] pt-4">
+              <h3 className="text-[16px] font-semibold text-[#111110]">
+                Honest scope and status
+              </h3>
+              <p className="mt-2 text-[14.5px] leading-[1.6] text-[#4a4945]">
+                Prototypes, active private builds, and shipped products are labeled clearly so visitors know what is operational today.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. SELECTED CREDENTIALS & BACKGROUND */}
+      <section className="border-t border-[#e5e2dc] bg-[#faf9f6]">
+        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#e56a17]">
+              04 / Credentials
+            </p>
+            <h2 className="mt-2 text-[24px] font-semibold tracking-[-0.02em] text-[#111110]">
+              Academic &amp; Verified Recognition
+            </h2>
+            <ul className="mt-6 divide-y divide-[#e5e2dc] border-y border-[#e5e2dc] bg-white px-5">
+              <li className="flex items-baseline justify-between gap-4 py-4">
+                <span className="text-[14.5px] font-medium text-[#111110]">
+                  HSC (Science) · GPA 5.00 / 5.00
+                </span>
+                <span className="font-mono-tech text-[12px] text-[#706e67]">2025</span>
+              </li>
+              <li className="flex items-baseline justify-between gap-4 py-4">
+                <span className="text-[14.5px] font-medium text-[#111110]">
+                  {VERIFIED_CREDENTIALS.language.title} · {VERIFIED_CREDENTIALS.language.detail}
+                </span>
+                <span className="font-mono-tech text-[12px] text-[#706e67]">2025</span>
+              </li>
+              <li className="flex items-baseline justify-between gap-4 py-4">
+                <span className="text-[14.5px] font-medium text-[#111110]">
+                  Sergeant, Bangladesh National Cadet Corps
+                </span>
+                <span className="font-mono-tech text-[12px] text-[#706e67]">2023–2025</span>
+              </li>
+            </ul>
             <Link
-              href="/profile/"
-              className="px-6 py-3 rounded-md bg-[#0f766e] text-[#fbfbf9] text-sm font-semibold hover:bg-[#115e59] transition-colors text-center"
+              href="/credentials"
+              className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#111110] hover:text-[#e56a17]"
             >
-              Read Full Profile
+              View credentials &amp; documents
+              <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link
-              href="/contact/"
-              className="px-6 py-3 rounded-md bg-[#292524] text-[#fbfbf9] text-sm font-medium hover:bg-[#44403c] transition-colors text-center border border-[#44403c]"
-            >
-              Initiate Contact
-            </Link>
+          </div>
+
+          <div className="lg:col-span-6">
+            <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#e56a17]">
+              05 / Background
+            </p>
+            <h2 className="mt-2 text-[24px] font-semibold tracking-[-0.02em] text-[#111110]">
+              About
+            </h2>
+            <p className="mt-6 text-[15px] leading-[1.7] text-[#4a4945]">
+              I&apos;m a developer based in Dhaka, Bangladesh, focused on backend engineering, full-stack web systems, and computer science fundamentals including data structures and algorithms. Most of my recent work sits around multi-tenant web applications, data extraction pipelines, and verification-first uses of AI.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-6 text-[14px] font-medium">
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-1.5 text-[#111110] hover:text-[#e56a17]"
+              >
+                Read more
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-1.5 text-[#e56a17] hover:text-[#c9580e]"
+              >
+                Get in touch
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
