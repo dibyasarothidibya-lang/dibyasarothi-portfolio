@@ -257,40 +257,20 @@ export default function HomePage() {
             </p>
           </div>
 
+          {/* Separate Subsection: Research & Solution Discussions (NOT a personal award or MediGuard funding) */}
           <div className="mt-14 border-t pt-10" style={{ borderColor: "var(--color-border)" }}>
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="type-subheading">
-                MediGuard AI — Potential University Grant Interest ({cc.grantInterest.totalPotential})
-              </h3>
-              <span
-                className="technical-label border px-2 py-0.5"
-                style={{
-                  background: "var(--color-accent-tint)",
-                  color: "var(--color-accent-hover)",
-                  borderColor: "var(--color-accent)",
-                  borderRadius: "var(--radius-small)",
-                }}
-              >
-                Not Awarded · Follow-Up Stage
+            <h3 className="type-subheading">
+              {cc.researchDiscussions.title}
+            </h3>
+            <p className="type-body mt-3">
+              {cc.researchDiscussions.body}
+            </p>
+            <p className="type-support mt-3" style={{ color: "var(--color-muted)" }}>
+              <span className="font-medium" style={{ color: "var(--color-ink)" }}>
+                Context:{" "}
               </span>
-            </div>
-            <div className="mt-6 grid gap-8 md:grid-cols-2">
-              {cc.grantInterest.items.map((g) => (
-                <div
-                  key={g.source}
-                  className="border-l-2 pl-5"
-                  style={{ borderColor: "var(--color-accent)" }}
-                >
-                  <p className="technical-label" style={{ color: "var(--color-accent)" }}>
-                    {g.amount} (potential)
-                  </p>
-                  <p className="mt-1 text-[16px] font-semibold" style={{ color: "var(--color-ink)" }}>
-                    {g.source}
-                  </p>
-                  <p className="type-support mt-1.5">{g.detail}</p>
-                </div>
-              ))}
-            </div>
+              {cc.researchDiscussions.context}
+            </p>
           </div>
 
           <div

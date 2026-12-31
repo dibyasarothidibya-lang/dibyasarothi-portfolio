@@ -87,7 +87,7 @@ export const WORK_ITEMS: WorkItem[] = [
     slug: "mediguard-ai",
     name: "MediGuard AI",
     shortDescription:
-      "Post-visit healthcare infrastructure built on Django, Next.js, PostgreSQL + pgvector, and Azure—verifying nearly 50,000 official DGDA and live openFDA drug records through 5 custom FastMCP servers, Corrective RAG, and a 2-step phone-bound QR anti-counterfeit flow. Drew $350K in expressed university grant interest at CloudCamp 2026.",
+      "Post-visit healthcare infrastructure built on Django, Next.js, PostgreSQL + pgvector, and Azure—verifying nearly 50,000 official DGDA and live openFDA drug records through 5 custom FastMCP servers, Corrective RAG, and a 2-step phone-bound QR anti-counterfeit flow.",
     category: "Featured Systems",
     status: "Shipped",
     visibility: "Public",
@@ -102,7 +102,7 @@ export const WORK_ITEMS: WorkItem[] = [
     caseStudy: {
       overview: [
         "MediGuard AI is production post-visit healthcare infrastructure connecting patients, doctors, and hospitals—not a prompt wrapper. Live today on web and mobile (and architected to run as a voice-enabled hospital kiosk), it turns paper prescriptions, lab reports, and medicine packaging into an active, verified care loop.",
-        "Pitched live at The International AI Builders Congress 2026 (CloudCamp Bangladesh & Daffodil International University, Table 1-M-02-07), where two DIU professors expressed interest from potential university grant budgets totaling $350,000 USD ($150K anti-counterfeit grant discussion + $200K university grant budget discussion)."
+        "Showcased live at The International AI Builders Congress 2026 (CloudCamp Bangladesh & Daffodil International University, Table 1-M-02-07)."
       ],
       problem: [
         "In Dhaka, patients wait hours for a five-minute consultation and leave with prescriptions and lab slips they barely understand. At home, families guess—swapping old medicines, misreading lab reports, or buying counterfeit drugs locally—while hospitals lose pharmacy, lab, and follow-up retention every single day.",
@@ -165,11 +165,10 @@ export const WORK_ITEMS: WorkItem[] = [
         }
       ],
       tradeoffs: [
-        "Strict refusal logic means fewer conversational guesses—a deliberate clinical safety trade-off.",
-        "Expressed university grant interest ($350K combined) is currently at follow-up discussion stage and is not yet awarded funding."
+        "Strict refusal logic means fewer conversational guesses—a deliberate clinical safety trade-off."
       ],
       statusNote:
-        "Live and publicly deployed at mediguard.us.ci with public source code on GitHub. Following the CloudCamp 2026 live pitch, follow-up discussions are underway around potential DIU university grant support ($150K + $200K).",
+        "Live and publicly deployed at mediguard.us.ci with public source code on GitHub.",
       futureDirection: [
         "Pilot voice-enabled hospital kiosks and expand batch-level anti-counterfeit API partnerships.",
         "Scale from Dhaka clinics to hospital networks across South Asia and MENA."
@@ -828,26 +827,11 @@ export const VERIFIED_CREDENTIALS = {
     certificateImage: "/credentials/cloudcamp-2026-certificate.jpg",
     tableCardImage: "/credentials/cloudcamp-2026-mediguard-card.jpg",
     pitchScriptImage: "/credentials/mediguard-pitch-script.jpg",
-    grantInterest: {
-      totalPotential: "$350,000 USD",
-      statusLabel: "Expressed Interest · Follow-Up Stage",
-      note: "Following the 3-minute live pitch at The International AI Builders Congress 2026, two Daffodil International University professors expressed potential university grant interest totaling $350,000 USD. These are active follow-up discussions, not awarded funding.",
-      items: [
-        {
-          source: "Daffodil International University Professor #1",
-          amount: "$150,000 USD",
-          focus: "Stopping counterfeit medicine production in Bangladesh",
-          detail:
-            "Asked how MediGuard AI prevents counterfeits. After walking through the 2-step, phone-number-bound QR scanning flow—binding the buyer's phone number to a unique package batch and serial number before displaying verification data, flagging forged or reused scans as fake—he responded positively and said he would explore it further and follow up."
-        },
-        {
-          source: "Daffodil International University Professor #2",
-          amount: "$200,000 USD",
-          focus: "University grant budget interest",
-          detail:
-            "Requested an overview of the full MediGuard AI architecture and platform, responded strongly to the live pitch, and expressed interest from a $200,000 USD university grant budget."
-        }
-      ]
+    researchDiscussions: {
+      title: "Research & Solution Discussions",
+      body: "Participated in discussions with professors who had received a USD 350,000 research grant, exploring the problems addressed by their work and the solutions they presented. The discussions provided an opportunity to exchange ideas, understand their approaches and engage with research-backed problem-solving.",
+      context:
+        "The grant belonged to the professors and their research initiative. It was not awarded to me or MediGuard AI."
     }
   },
   projectArchivePhotos: [
