@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" fill="none">
+  <rect width="1200" height="800" fill="#FAF7F2"/>
+  <!-- Stacked French flashcard editorial geometry -->
+  <g transform="translate(332, 162) rotate(-6)">
+    <rect width="520" height="360" fill="#E8E3D9" stroke="#18222B" stroke-width="2.5"/>
+  </g>
+  <g transform="translate(356, 206) rotate(2)">
+    <rect width="520" height="360" fill="#FFFFFF" stroke="#18222B" stroke-width="2.5"/>
+    <!-- Subtle French tricolor edge band -->
+    <rect x="0" y="0" width="174" height="18" fill="#2A4D7A"/>
+    <rect x="174" y="0" width="172" height="18" fill="#FAF9F6"/>
+    <rect x="346" y="0" width="174" height="18" fill="#E56A17"/>
+    <!-- Abstract word / translation bars -->
+    <rect x="132" y="138" width="256" height="28" fill="#18222B"/>
+    <rect x="192" y="190" width="136" height="12" fill="#B9C4CC"/>
+    <!-- Progress bar at bottom -->
+    <rect x="74" y="294" width="372" height="12" fill="#E8E3D9"/>
+    <rect x="74" y="294" width="248" height="12" fill="#2A4D7A"/>
+    <!-- Auto-flip circular indicator -->
+    <circle cx="468" cy="300" r="18" stroke="#E56A17" stroke-width="4" stroke-dasharray="60 22" fill="none"/>
+  </g>
+</svg>

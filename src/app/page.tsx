@@ -237,7 +237,7 @@ export default function HomePage() {
                     {VERIFIED_CREDENTIALS.cloudcamp2026.title}
                   </p>
                   <p className="text-[13.5px] text-[#5e5c56]">
-                    {VERIFIED_CREDENTIALS.cloudcamp2026.event} · CloudCamp Bangladesh
+                    {VERIFIED_CREDENTIALS.cloudcamp2026.event} · $350,000 USD potential university grant interest (follow-up stage)
                   </p>
                 </div>
                 <span className="font-mono-tech text-[12px] text-[#706e67]">Dec 2026</span>

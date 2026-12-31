@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" fill="none">
+  <rect width="1200" height="800" fill="#F8F7F2"/>
+  <rect x="0" y="0" width="1200" height="24" fill="#18222B"/>
+  <!-- Left: Web listing sheet extracted by BeautifulSoup -->
+  <g transform="translate(116, 178)">
+    <rect width="340" height="444" fill="#FFFFFF" stroke="#18222B" stroke-width="2.5"/>
+    <rect width="340" height="28" fill="#2D5F7E"/>
+    <rect x="32" y="64" width="220" height="18" fill="#18222B"/>
+    <rect x="32" y="102" width="276" height="12" fill="#B9C4CC"/>
+    <rect x="32" y="134" width="240" height="12" fill="#B9C4CC"/>
+    <rect x="32" y="178" width="276" height="96" fill="#EDF2F5" stroke="#2D5F7E" stroke-width="1.5"/>
+    <rect x="32" y="302" width="220" height="12" fill="#B9C4CC"/>
+    <rect x="32" y="334" width="180" height="12" fill="#B9C4CC"/>
+    <rect x="32" y="378" width="126" height="26" fill="#E56A17"/>
+  </g>
+  <!-- Center automated pipeline arrow -->
+  <g stroke="#18222B" stroke-width="3">
+    <line x1="486" y1="400" x2="674" y2="400"/>
+    <polygon points="674,386 704,400 674,414" fill="#E56A17" stroke="#E56A17"/>
+  </g>
+  <!-- Right: Structured spreadsheet / Google Form target -->
+  <g transform="translate(734, 178)">
+    <rect width="350" height="444" fill="#FFFFFF" stroke="#18222B" stroke-width="2.5"/>
+    <rect width="350" height="32" fill="#18222B"/>
+    <g stroke="#18222B" stroke-width="1.8">
+      <line x1="0" y1="112" x2="350" y2="112"/>
+      <line x1="0" y1="194" x2="350" y2="194"/>
+      <line x1="0" y1="276" x2="350" y2="276"/>
+      <line x1="0" y1="358" x2="350" y2="358"/>
+      <line x1="126" y1="32" x2="126" y2="444"/>
+    </g>
+    <rect x="24" y="60" width="76" height="24" fill="#2D5F7E"/>
+    <rect x="150" y="64" width="152" height="16" fill="#18222B"/>
+    <rect x="24" y="142" width="76" height="24" fill="#E56A17"/>
+    <rect x="150" y="146" width="134" height="16" fill="#B9C4CC"/>
+    <rect x="24" y="224" width="76" height="24" fill="#18222B"/>
+    <rect x="150" y="228" width="164" height="16" fill="#18222B"/>
+    <rect x="24" y="306" width="76" height="24" fill="#2D5F7E"/>
+    <rect x="150" y="310" width="120" height="16" fill="#B9C4CC"/>
+    <rect x="24" y="388" width="76" height="24" fill="#18222B"/>
+    <rect x="150" y="392" width="150" height="16" fill="#E56A17"/>
+  </g>
+</svg>

@@ -85,12 +85,12 @@ export const WORK_ITEMS: WorkItem[] = [
     slug: "mediguard-ai",
     name: "MediGuard AI",
     shortDescription:
-      "Medicine verification platform for Bangladesh combining GS1 DataMatrix barcode scanning, a DGDA-aligned local drug catalogue, and structured openFDA safety lookups behind schema-gated AI explanations.",
+      "Post-visit healthcare infrastructure built on Django, Next.js, PostgreSQL + pgvector, and Azure—verifying nearly 50,000 official DGDA and live openFDA drug records through 5 custom FastMCP servers, Corrective RAG, and a 2-step phone-bound QR anti-counterfeit flow. Drew $350K in expressed university grant interest at CloudCamp 2026.",
     category: "Featured Systems",
     status: "Shipped",
     visibility: "Public",
     year: "2026",
-    technologies: ["Django REST", "PostgreSQL", "Next.js", "TypeScript", "Firebase"],
+    technologies: ["Django REST", "PostgreSQL + pgvector", "Next.js", "FastMCP", "Azure"],
     artwork: "/artwork/mediguard.svg",
     featuredOnHome: true,
     homeOrder: 1,
@@ -99,78 +99,78 @@ export const WORK_ITEMS: WorkItem[] = [
     repoUrl: "https://github.com/dibyasarothidibya-lang/Mediguard-AI",
     caseStudy: {
       overview: [
-        "MediGuard AI is a full-stack medicine verification and pharmaceutical safety assistant built for users in Bangladesh. It combines browser-based GS1 DataMatrix/QR decoding, a normalized local drug catalogue, and openFDA retrieval so people can verify medication records quickly.",
-        "Showcased at The International AI Builders Congress 2026 (CloudCamp Bangladesh & Daffodil International University, Table 1-M-02-07). Its core design principle is simple: deterministic registry data is the source of truth, and AI is used solely to explain retrieved facts."
+        "MediGuard AI is production post-visit healthcare infrastructure connecting patients, doctors, and hospitals—not a prompt wrapper. Live today on web and mobile (and architected to run as a voice-enabled hospital kiosk), it turns paper prescriptions, lab reports, and medicine packaging into an active, verified care loop.",
+        "Pitched live at The International AI Builders Congress 2026 (CloudCamp Bangladesh & Daffodil International University, Table 1-M-02-07), where two DIU professors expressed interest from potential university grant budgets totaling $350,000 USD ($150K anti-counterfeit grant discussion + $200K university grant budget discussion)."
       ],
       problem: [
-        "Counterfeit, expired, and mislabeled medicines pose serious health risks when consumers have no fast way to check packaging codes, generic equivalents, or official manufacturer data.",
-        "Unconstrained chatbots introduce hallucination risks in medical contexts. A trustworthy tool must resolve authoritative database records first and refuse to fabricate facts when a medicine cannot be verified."
+        "In Dhaka, patients wait hours for a five-minute consultation and leave with prescriptions and lab slips they barely understand. At home, families guess—swapping old medicines, misreading lab reports, or buying counterfeit drugs locally—while hospitals lose pharmacy, lab, and follow-up retention every single day.",
+        "General-purpose LLMs hallucinate medical claims. MediGuard AI enforces a strict engineering mandate: verify nearly 50,000 official DGDA records and live openFDA data in PostgreSQL before the AI ever speaks."
       ],
       architecture: {
-        caption: "Dual-tier verification flow: deterministic registry lookup gates every AI explanation.",
+        caption: "Deterministic backend verification (DGDA + openFDA + pgvector) + 5 FastMCP servers + Corrective RAG.",
         diagramKey: "mediguard",
         explanation:
-          "The Next.js frontend performs camera-based QR/DataMatrix decoding client-side and authenticates users via Firebase. Requests hit the Django REST API, which queries normalized PostgreSQL tables and openFDA before passing retrieved records into a schema-validated explanation layer."
+          "Client requests enter Next.js (with browser-based QR/DataMatrix decoding) and authenticate via Firebase. The Django REST backend on Azure resolves the 2-step phone-bound QR scan and queries nearly 50,000 official DGDA and live openFDA records in PostgreSQL + pgvector. Five custom FastMCP servers, Corrective RAG, and tiered Gemini models generate constrained, clinical-guardrail-enforced explanations."
       },
       decisions: [
         {
-          decision: "Normalized PostgreSQL catalogue as primary truth",
-          alternatives: "Vector-only semantic retrieval",
+          decision: "2-step phone-number-bound QR anti-counterfeit flow",
+          alternatives: "Static unauthenticated QR lookups",
           rationale:
-            "Exact medicine identification requires relational integrity across generic molecules, commercial brands, strengths, and manufacturers where vector drift is unacceptable."
+            "Each package QR binds the buyer's phone number to the specific batch and serial number before revealing verification data, immediately flagging forged, duplicated, or reused serial scans as suspected counterfeits."
         },
         {
-          decision: "Schema-gated AI explanation layer",
-          alternatives: "Unconstrained streaming chat completions",
+          decision: "PostgreSQL + pgvector with ~50,000 DGDA & live openFDA records",
+          alternatives: "Vector-only retrieval or bare LLM prompts",
           rationale:
-            "Outputs are checked against expected structured fields; unsupported claims fall back to raw retrieved registry data."
+            "Combines exact relational integrity across generics, brands, and manufacturers with semantic search while guaranteeing zero invented drug records."
         },
         {
-          decision: "Firebase Auth verified server-side",
-          alternatives: "Custom password auth MVP",
+          decision: "Five custom FastMCP servers + Corrective RAG + tiered Gemini models",
+          alternatives: "Single monolithic prompt call",
           rationale:
-            "Offloads credential security while keeping authorization and revocation enforcement inside Django endpoints."
+            "Separates verification tools cleanly, reduces hallucination risk, and balances inference latency and cost across clinical queries."
         }
       ],
       implementation: [
         {
-          area: "Backend API & Catalogue",
+          area: "Post-Visit Care & Anti-Counterfeit Engine",
           details: [
-            "Django REST backend organized into dedicated accounts and medicines apps.",
-            "Relational database modeling DGDA-aligned local drug records and manufacturer metadata.",
-            "openFDA integration for complementary safety and labeling context."
+            "Django + Next.js production stack deployed on Azure with PostgreSQL + pgvector.",
+            "2-step, phone-number-bound QR verification flagging forged or reused batch/serial scans.",
+            "Doctor-signed QR prescription scanning, lab report uploads, emergency ambulance access, and nearby specialist discovery."
           ]
         },
         {
-          area: "Frontend & Verification Flow",
+          area: "Business Model Pitched at CloudCamp 2026",
           details: [
-            "Next.js App Router application in strict TypeScript with Tailwind CSS.",
-            "Client-side GS1 DataMatrix/QR camera decoding via html5-qrcode.",
-            "Mobile-first interface designed for readable, low-friction verification."
+            "Hospital kiosk & post-visit subscriptions designed to improve patient retention, follow-ups, and in-house lab/pharmacy conversion.",
+            "Anti-counterfeit APIs for pharma companies and insurers, plus NRB family subscriptions for diaspora care tracking.",
+            "Clearly labeled, contextual ads using zero sensitive medical data for targeting, plus opt-in partner referrals."
           ]
         }
       ],
       challenges: [
         {
-          challenge: "Handling unrecognized or misspelled brand queries safely.",
+          challenge: "Stopping counterfeit packaging from simply copying a valid QR code.",
           resolution:
-            "Enforced explicit not-found states on unverified brands so downstream explanations never invent non-existent medications."
+            "Designed the 2-step phone-bound QR verification binding buyer phone number to batch and serial numbers before displaying data—flagging duplicate or reused scans as fake."
         },
         {
-          challenge: "Maintaining responsive lookups over mobile networks.",
+          challenge: "Preventing LLM hallucinations on high-stakes medication questions.",
           resolution:
-            "Decoded barcodes in the browser and sent lightweight JSON lookups to the API."
+            "Placed deterministic PostgreSQL/openFDA verification, 5 FastMCP servers, and Corrective RAG strictly ahead of tiered Gemini generation."
         }
       ],
       tradeoffs: [
-        "Strict refusal logic means fewer conversational guesses, which is an intentional safety trade-off for healthcare.",
-        "Maintaining local registry parity requires periodic catalogue ingestion rather than relying on live web search."
+        "Strict refusal logic means fewer conversational guesses—a deliberate clinical safety trade-off.",
+        "Expressed university grant interest ($350K combined) is currently at follow-up discussion stage and is not yet awarded funding."
       ],
       statusNote:
-        "Live and publicly deployed at mediguard.us.ci with public source code on GitHub.",
+        "Live and publicly deployed at mediguard.us.ci with public source code on GitHub. Following the CloudCamp 2026 live pitch, follow-up discussions are underway around potential DIU university grant support ($150K + $200K).",
       futureDirection: [
-        "Expand verified barcode dataset coverage and batch-level recall notices.",
-        "Add structured offline caching for frequently checked generic profiles."
+        "Pilot voice-enabled hospital kiosks and expand batch-level anti-counterfeit API partnerships.",
+        "Scale from Dhaka clinics to hospital networks across South Asia and MENA."
       ]
     }
   },
@@ -735,12 +735,13 @@ export const WORK_ITEMS: WorkItem[] = [
     slug: "data-entry-automation",
     name: "Data Entry Automation Bot",
     shortDescription:
-      "Python web scraping and automated form-submission pipeline using BeautifulSoup and Selenium WebDriver.",
+      "Resilient Python web scraping and automated form-submission pipeline turning dynamic web listings into structured spreadsheet records via BeautifulSoup and Selenium WebDriver.",
     category: "Backend & Infrastructure",
     status: "Functional",
     visibility: "Public",
     year: "2026",
     technologies: ["Python", "Selenium", "BeautifulSoup"],
+    artwork: "/artwork/data-entry-automation.svg",
     featuredOnHome: false,
     hasCaseStudy: false,
     repoUrl: "https://github.com/dibyasarothidibya-lang/Data-Entry-Automation-Bot"
@@ -749,12 +750,13 @@ export const WORK_ITEMS: WorkItem[] = [
     slug: "gym-booking-bot",
     name: "Gym Class Booking Bot",
     shortDescription:
-      "Selenium WebDriver automation featuring persistent browser profiles, retry resilience, and booking verification.",
+      "Automated Selenium WebDriver reservation engine with persistent Chrome profiles, network retry resilience, and post-submission booking verification.",
     category: "Tools & Experiments",
     status: "Functional",
     visibility: "Public",
     year: "2026",
     technologies: ["Python", "Selenium"],
+    artwork: "/artwork/gym-booking-bot.svg",
     featuredOnHome: false,
     hasCaseStudy: false,
     repoUrl: "https://github.com/dibyasarothidibya-lang/Gym-Class-Booking-Bot"
@@ -763,12 +765,13 @@ export const WORK_ITEMS: WorkItem[] = [
     slug: "french-cards",
     name: "Language Learning French Cards",
     shortDescription:
-      "Interactive Tkinter flashcard desktop application with auto-flip timers and Pandas-backed vocabulary progress tracking.",
+      "Interactive Tkinter flashcard desktop trainer featuring auto-flip timers, manual recall controls, and Pandas-backed vocabulary progress persistence.",
     category: "Tools & Experiments",
     status: "Functional",
     visibility: "Public",
     year: "2026",
     technologies: ["Python", "Tkinter", "Pandas"],
+    artwork: "/artwork/french-cards.svg",
     featuredOnHome: false,
     hasCaseStudy: false,
     repoUrl: "https://github.com/dibyasarothidibya-lang/Language-Learning-FRENCH-CARDS"
@@ -821,8 +824,67 @@ export const VERIFIED_CREDENTIALS = {
       "Professor Dr. Md. Fokhray Hossain — Dean, Faculty of Science and Information Technology; Convener, International AI Builders Congress 2026, Daffodil International University"
     ],
     certificateImage: "/credentials/cloudcamp-2026-certificate.jpg",
-    tableCardImage: "/credentials/cloudcamp-2026-mediguard-card.jpg"
+    tableCardImage: "/credentials/cloudcamp-2026-mediguard-card.jpg",
+    pitchScriptImage: "/credentials/mediguard-pitch-script.jpg",
+    grantInterest: {
+      totalPotential: "$350,000 USD",
+      statusLabel: "Expressed Interest · Follow-Up Stage",
+      note: "Following the 3-minute live pitch at The International AI Builders Congress 2026, two Daffodil International University professors expressed potential university grant interest totaling $350,000 USD. These are active follow-up discussions, not awarded funding.",
+      items: [
+        {
+          source: "Daffodil International University Professor #1",
+          amount: "$150,000 USD",
+          focus: "Stopping counterfeit medicine production in Bangladesh",
+          detail:
+            "Asked how MediGuard AI prevents counterfeits. After walking through the 2-step, phone-number-bound QR scanning flow—binding the buyer's phone number to a unique package batch and serial number before displaying verification data, flagging forged or reused scans as fake—he responded positively and said he would explore it further and follow up."
+        },
+        {
+          source: "Daffodil International University Professor #2",
+          amount: "$200,000 USD",
+          focus: "University grant budget interest",
+          detail:
+            "Requested an overview of the full MediGuard AI architecture and platform, responded strongly to the live pitch, and expressed interest from a $200,000 USD university grant budget."
+        }
+      ]
+    }
   },
+  projectArchivePhotos: [
+    {
+      title: "MediGuard AI — Multi-Device Ecosystem",
+      image: "/images/projects/mediguard-ecosystem.png",
+      caption: "Desktop, tablet, and mobile responsive verification interface."
+    },
+    {
+      title: "MediGuard AI — Brand Identity",
+      image: "/images/projects/mediguard-logo.png",
+      caption: "Official platform mark representing pharmaceutical safety and verification."
+    },
+    {
+      title: "ClientForge — Platform Identity",
+      image: "/images/projects/clientforge-logo.jpg",
+      caption: "Multi-tenant B2B client operations and billing platform identity."
+    },
+    {
+      title: "Bhara Koto — Platform Identity",
+      image: "/images/projects/bhara-koto-logo.png",
+      caption: "Public transit fare transparency platform for Bangladesh commuters."
+    },
+    {
+      title: "Bhara Koto — Dhaka Metro Rail Matrix",
+      image: "/images/projects/bhara-koto-metro.jpg",
+      caption: "Reference matrix modeling Dhaka Metro Rail stations and fare stages."
+    },
+    {
+      title: "Ashenfall — Boss Combat Encounter",
+      image: "/images/projects/ashenfall-boss.png",
+      caption: "In-engine playmode frame driven by hierarchical finite state machines and URP lighting."
+    },
+    {
+      title: "Ashenfall — Combat & Traversal Loop",
+      image: "/images/projects/ashenfall-gameplay.png",
+      caption: "Kinematic 2D character controller testing slope navigation and frame-buffered attacks."
+    }
+  ],
   education: [
     {
       title: "Higher Secondary Certificate (HSC) — Science",
