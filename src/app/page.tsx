@@ -344,7 +344,7 @@ export default function HomePage() {
                   5.00
                 </p>
                 <p className="type-support mt-2" style={{ color: "var(--color-muted)" }}>
-                  GPA 5.00 / 5.00 · Education Board, Bangladesh
+                  GPA 5.00 / 5.00 · Dhaka Board
                 </p>
               </div>
 
@@ -371,7 +371,7 @@ export default function HomePage() {
                   5.00
                 </p>
                 <p className="type-support mt-2" style={{ color: "var(--color-muted)" }}>
-                  Golden GPA 5.00 / 5.00 · Education Board, Bangladesh
+                  Golden GPA 5.00 / 5.00 · Dhaka Board
                 </p>
               </div>
             </div>

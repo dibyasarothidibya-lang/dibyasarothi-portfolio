@@ -874,13 +874,13 @@ export const VERIFIED_CREDENTIALS = {
   education: [
     {
       title: "Higher Secondary Certificate (HSC) — Science",
-      organization: "Board of Intermediate and Secondary Education, Bangladesh",
+      organization: "Dhaka Board",
       period: "2025",
       detail: "GPA 5.00 / 5.00"
     },
     {
       title: "Secondary School Certificate (SSC) — Science",
-      organization: "Board of Intermediate and Secondary Education, Bangladesh",
+      organization: "Dhaka Board",
       period: "2023",
       detail: "Golden GPA 5.00 / 5.00"
     }
