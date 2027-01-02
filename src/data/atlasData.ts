@@ -121,7 +121,7 @@ export const VISITOR_JOURNEYS = [
   {
     id: "explorer",
     label: "Curious Explorer",
-    hint: "Pull a few drawers in The Curiosity Cabinet, try Present a Curiosity, and run The Verification Machine.",
+    hint: "Turn Vegapunk's Drawers through Stella, Shaka, Lilith & Pythagoras, try Present a Curiosity, and run The Verification Machine.",
     target: "#atlas",
   },
   {

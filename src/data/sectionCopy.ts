@@ -1,9 +1,9 @@
 export const SECTION_COPY = {
   atlas: {
     eyebrow: "Interactive Exhibition · Plate I",
-    heading: "The Revolving Almirah",
+    heading: "Vegapunk's Drawers",
     intro:
-      "Turn the almirah to explore all four sides of the collection—flagship systems, infrastructure, field tools, and the complete archive ledger—all under one carved roof.",
+      "Four faces, one collection; turn the cabinet and discover a different department of the workshop — Stella, Shaka, Lilith, and Pythagoras.",
   },
   cabinet: {
     eyebrow: "Portfolio Catalogue",
