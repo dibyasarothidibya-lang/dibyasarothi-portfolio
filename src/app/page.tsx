@@ -139,9 +139,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 02 — THE REVOLVING ALMIRAH (ALL PROJECTS UNIFIED) */}
+      {/* 02 — THE GRAND CURIOSITY CABINET (WIDE GALLERY BREAKOUT — ZERO OVERLAP) */}
       <section id="atlas" className="ds-section scroll-mt-20 pb-0">
-        <div id="work" className="ds-container scroll-mt-20 space-y-6">
+        <div id="work" className="mx-auto w-full max-w-[1380px] scroll-mt-20 space-y-6 px-5 md:px-7 lg:px-10">
           <div className="max-w-2xl">
             <p className="technical-label" style={{ color: "var(--color-accent)" }}>
               {SECTION_COPY.atlas.eyebrow}

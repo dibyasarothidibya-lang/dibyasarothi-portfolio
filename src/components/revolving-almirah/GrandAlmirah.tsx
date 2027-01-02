@@ -263,31 +263,31 @@ export function GrandAlmirah() {
         {statusMessage}
       </p>
 
-      {/* MUSEUM GALLERY EXHIBITION STAGE: White-Marble Shiva (Left) + Revolving Ivory-Gold Almirah (Center) + White-Marble Vishnu (Right) */}
+      {/* MUSEUM GALLERY EXHIBITION STAGE: Strict 3-Column Grid — Zero Overlap Guarantee */}
       <div
-        className="relative overflow-hidden border px-3 pt-8 pb-6 sm:px-6 sm:pt-10"
+        className="relative overflow-hidden border px-3 pt-8 pb-6 sm:px-6 sm:pt-10 lg:px-8"
         style={{
           background: "linear-gradient(180deg, #FFFFFF 0%, #FAFAF8 74%, #F2F0EB 74.5%, #FFFFFF 100%)",
           borderColor: "#E8E6E1",
           borderRadius: "4px",
         }}
       >
-        {/* Mobile compact respectful sculpture header */}
-        <div className="mb-5 flex items-end justify-center gap-6 lg:hidden">
+        {/* Mobile / Small Tablet compact respectful sculpture pair above cabinet */}
+        <div className="mb-5 flex items-end justify-center gap-8 lg:hidden">
           <figure className="flex flex-col items-center">
             <img
-              src="/images/sculptures/shiva-marble.jpg"
-              alt="White marble sculpture of Lord Shiva"
+              src="/images/sculptures/shiva-marble.jpg?v=2"
+              alt="White marble Nataraja sculpture of Lord Shiva"
               className="h-28 w-auto object-contain mix-blend-multiply"
             />
             <figcaption className="mt-1 font-serif text-[11px] italic" style={{ color: "#967542" }}>
-              Lord Shiva
+              Nataraja · Lord Shiva
             </figcaption>
           </figure>
           <figure className="flex flex-col items-center">
             <img
-              src="/images/sculptures/vishnu-marble.jpg"
-              alt="White marble sculpture of Lord Vishnu"
+              src="/images/sculptures/vishnu-marble.jpg?v=2"
+              alt="White marble seated sculpture of Lord Vishnu"
               className="h-28 w-auto object-contain mix-blend-multiply"
             />
             <figcaption className="mt-1 font-serif text-[11px] italic" style={{ color: "#967542" }}>
@@ -296,24 +296,24 @@ export function GrandAlmirah() {
           </figure>
         </div>
 
-        <div className="mx-auto flex items-end justify-center gap-3 xl:gap-6">
-          {/* LEFT GUARDIAN: Stationary White-Marble Sculpture of Lord Shiva */}
-          <figure className="pointer-events-none hidden w-[150px] shrink-0 flex-col items-center pb-2 lg:flex xl:w-[172px]">
+        <div className="mx-auto flex flex-col items-center lg:grid lg:grid-cols-[155px_minmax(0,1fr)_155px] lg:items-end lg:gap-5 xl:grid-cols-[185px_minmax(0,1fr)_185px] xl:gap-8">
+          {/* LEFT GUARDIAN: Stationary White-Marble Nataraja (Lord Shiva) */}
+          <figure className="pointer-events-none hidden w-full flex-col items-center justify-end pb-3 lg:flex">
             <img
-              src="/images/sculptures/shiva-marble.jpg"
-              alt="White marble sculpture of Lord Shiva standing on a carved pedestal"
-              className="h-[460px] w-full object-contain object-bottom mix-blend-multiply"
+              src="/images/sculptures/shiva-marble.jpg?v=2"
+              alt="White marble Nataraja sculpture of Lord Shiva"
+              className="h-[340px] w-full object-contain object-bottom mix-blend-multiply xl:h-[390px]"
             />
             <figcaption
-              className="mt-2 border-t pt-1.5 font-serif text-[12px] italic tracking-[0.02em]"
+              className="mt-2 border-t pt-1.5 text-center font-serif text-[12px] italic tracking-[0.02em]"
               style={{ borderColor: "#D6C19A", color: "#967542" }}
             >
-              Lord Shiva
+              Nataraja · Lord Shiva
             </figcaption>
           </figure>
 
-          {/* CENTERPIECE: Revolving Ivory-and-Gold Grand Victorian Almirah */}
-          <div className="min-w-0 flex-1 max-w-[850px]">
+          {/* CENTERPIECE: Revolving Ivory-and-Gold Grand Victorian Almirah (isolated column — never overlaps!) */}
+          <div className="w-full min-w-0 overflow-hidden px-1">
             <AlmirahCrown
               activeFaceName={`${activeFace.numeral} — ${activeFace.title}`}
               activeFaceSubtitle={activeFace.satellite}
@@ -557,15 +557,15 @@ export function GrandAlmirah() {
             />
           </div>
 
-          {/* RIGHT GUARDIAN: Stationary White-Marble Sculpture of Lord Vishnu */}
-          <figure className="pointer-events-none hidden w-[150px] shrink-0 flex-col items-center pb-2 lg:flex xl:w-[172px]">
+          {/* RIGHT GUARDIAN: Stationary White-Marble Seated Lord Vishnu */}
+          <figure className="pointer-events-none hidden w-full flex-col items-center justify-end pb-3 lg:flex">
             <img
-              src="/images/sculptures/vishnu-marble.jpg"
-              alt="White marble sculpture of Lord Vishnu standing on a carved pedestal"
-              className="h-[460px] w-full object-contain object-bottom mix-blend-multiply"
+              src="/images/sculptures/vishnu-marble.jpg?v=2"
+              alt="White marble seated sculpture of Lord Vishnu"
+              className="h-[340px] w-full object-contain object-bottom mix-blend-multiply xl:h-[390px]"
             />
             <figcaption
-              className="mt-2 border-t pt-1.5 font-serif text-[12px] italic tracking-[0.02em]"
+              className="mt-2 border-t pt-1.5 text-center font-serif text-[12px] italic tracking-[0.02em]"
               style={{ borderColor: "#D6C19A", color: "#967542" }}
             >
               Lord Vishnu

@@ -428,27 +428,35 @@
   transform-origin: center;
 }
 
-/* True 3D Revolving Ivory-and-Gold Grand Victorian Almirah */
+/* True 3D Revolving Ivory-and-Gold Grand Victorian Almirah — non-overlapping proportions */
 .almirah-stage {
-  --almirah-w: 320px;
-  --almirah-z: 160px;
-  --almirah-h: 640px;
+  --almirah-w: 310px;
+  --almirah-z: 155px;
+  --almirah-h: 620px;
   perspective: 1900px;
   perspective-origin: 50% 42%;
 }
 @media (min-width: 640px) {
   .almirah-stage {
-    --almirah-w: 580px;
-    --almirah-z: 290px;
-    --almirah-h: 560px;
+    --almirah-w: 540px;
+    --almirah-z: 270px;
+    --almirah-h: 530px;
     perspective: 2400px;
   }
 }
 @media (min-width: 1024px) {
   .almirah-stage {
-    --almirah-w: 820px;
-    --almirah-z: 410px;
-    --almirah-h: 530px;
+    --almirah-w: 620px;
+    --almirah-z: 310px;
+    --almirah-h: 510px;
+    perspective: 2600px;
+  }
+}
+@media (min-width: 1280px) {
+  .almirah-stage {
+    --almirah-w: 720px;
+    --almirah-z: 360px;
+    --almirah-h: 520px;
     perspective: 2800px;
   }
 }
