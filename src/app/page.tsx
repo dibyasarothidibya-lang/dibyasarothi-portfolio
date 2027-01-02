@@ -3,13 +3,11 @@ import {
   SITE_PROFILE,
   VERIFIED_CREDENTIALS,
 } from "@/lib/portfolioData";
-import {
-  InlineDocumentViewer,
-} from "@/components/OnePagePortfolioClient";
 import { VerificationMachine } from "@/components/interactions/VerificationMachine";
 import { ScraperFreeContact } from "@/components/ScraperFreeContact";
 import { GrandAlmirah } from "@/components/revolving-almirah/GrandAlmirah";
 import { SurpriseMe } from "@/components/interactions/SurpriseMe";
+import { ProtectedDataProvider, TurnstileVerificationCard } from "@/components/TurnstileGate";
 import { SECTION_COPY } from "@/data/sectionCopy";
 
 const EXPERTISE_GROUPS = [
@@ -56,39 +54,6 @@ const APPROACH_ITEMS = [
 export default function HomePage() {
   const cc = VERIFIED_CREDENTIALS.cloudcamp2026;
 
-  const docs = [
-    {
-      src: cc.certificateImage,
-      alt: "Certificate of Participation — Idea to Unicorn, The International AI Builders Congress 2026",
-      caption: "CloudCamp 2026 Certificate",
-    },
-    {
-      src: cc.tableCardImage,
-      alt: "AI Builders Congress 2026 table card for MediGuard AI",
-      caption: "Table Card · 1-M-02-07",
-    },
-    {
-      src: cc.pitchScriptImage,
-      alt: "MediGuard AI 3-Minute Live Pitch Script",
-      caption: "3-Minute Live Pitch Script",
-    },
-    {
-      src: "/credentials/bncc-cadetship-certificate.png",
-      alt: "BNCC Cadetship Certificate — Senior Sergeant, Dhaka Collegiate School",
-      caption: "BNCC Senior Sergeant Certificate",
-    },
-    {
-      src: "/credentials/udemy-100-days-python.png",
-      alt: "Udemy Certificate — 100 Days of Code: The Complete Python Pro Bootcamp",
-      caption: "Udemy · 100 Days of Code",
-    },
-    {
-      src: "/credentials/coursera-supervised-ml.png",
-      alt: "Coursera Certificate — Supervised Machine Learning: Regression and Classification",
-      caption: "Coursera · Supervised ML",
-    },
-  ];
-
   return (
     <div id="top" style={{ background: "var(--color-background)" }}>
       {/* 01 — HERO (PHOTO LEFT + ORGANIZED BIOGRAPHY & RESUME RIGHT) */}
@@ -129,9 +94,7 @@ export default function HomePage() {
                 See the work
               </a>
               <a
-                href="/Dibya-Sarothi-Simanta-Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#verification-gate"
                 className="btn-secondary"
               >
                 Resume (PDF) <ArrowUpRight className="h-4 w-4" style={{ color: "var(--color-accent)" }} />
@@ -252,7 +215,9 @@ export default function HomePage() {
             </p>
 
             <div className="mt-6">
-              <InlineDocumentViewer docs={docs} />
+              <ProtectedDataProvider>
+                <TurnstileVerificationCard />
+              </ProtectedDataProvider>
             </div>
 
             <p className="type-support mt-4" style={{ color: "var(--color-muted)" }}>
@@ -274,95 +239,6 @@ export default function HomePage() {
               </span>
               {cc.researchDiscussions.context}
             </p>
-          </div>
-
-          {/* Key Verified Credentials — Scannable Visual Grid (Not Buried Text Lists) */}
-          <div className="mt-14 border-t pt-10" style={{ borderColor: "var(--color-border)" }}>
-            <p className="technical-label" style={{ color: "var(--color-muted)" }}>
-              Academics &amp; Language Proficiency
-            </p>
-            <div className="mt-5 grid gap-5 sm:grid-cols-3">
-              <div
-                className="border p-6"
-                style={{
-                  background: "var(--color-surface)",
-                  borderColor: "var(--color-border)",
-                  borderRadius: "var(--radius-medium)",
-                }}
-              >
-                <p className="technical-label" style={{ color: "var(--color-accent)" }}>
-                  IELTS Academic · 2025
-                </p>
-                <p
-                  className="mt-3 text-[40px] leading-none font-semibold"
-                  style={{
-                    fontFamily: "var(--font-inter-tight), sans-serif",
-                    color: "var(--color-ink)",
-                    fontVariantNumeric: "tabular-nums",
-                    letterSpacing: "-0.03em",
-                  }}
-                >
-                  7.0
-                </p>
-                <p className="type-support mt-2" style={{ color: "var(--color-muted)" }}>
-                  Overall Band Score · IDP / British Council
-                </p>
-              </div>
-
-              <div
-                className="border p-6"
-                style={{
-                  background: "var(--color-surface)",
-                  borderColor: "var(--color-border)",
-                  borderRadius: "var(--radius-medium)",
-                }}
-              >
-                <p className="technical-label" style={{ color: "var(--color-accent)" }}>
-                  HSC Science · 2025
-                </p>
-                <p
-                  className="mt-3 text-[40px] leading-none font-semibold"
-                  style={{
-                    fontFamily: "var(--font-inter-tight), sans-serif",
-                    color: "var(--color-ink)",
-                    fontVariantNumeric: "tabular-nums",
-                    letterSpacing: "-0.03em",
-                  }}
-                >
-                  5.00
-                </p>
-                <p className="type-support mt-2" style={{ color: "var(--color-muted)" }}>
-                  GPA 5.00 / 5.00 · Dhaka Board
-                </p>
-              </div>
-
-              <div
-                className="border p-6"
-                style={{
-                  background: "var(--color-surface)",
-                  borderColor: "var(--color-border)",
-                  borderRadius: "var(--radius-medium)",
-                }}
-              >
-                <p className="technical-label" style={{ color: "var(--color-accent)" }}>
-                  SSC Science · 2023
-                </p>
-                <p
-                  className="mt-3 text-[40px] leading-none font-semibold"
-                  style={{
-                    fontFamily: "var(--font-inter-tight), sans-serif",
-                    color: "var(--color-ink)",
-                    fontVariantNumeric: "tabular-nums",
-                    letterSpacing: "-0.03em",
-                  }}
-                >
-                  5.00
-                </p>
-                <p className="type-support mt-2" style={{ color: "var(--color-muted)" }}>
-                  Golden GPA 5.00 / 5.00 · Dhaka Board
-                </p>
-              </div>
-            </div>
           </div>
 
           {/* Coursework & Leadership — Clean 2x2 Visual Cards */}
