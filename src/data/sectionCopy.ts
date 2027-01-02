@@ -1,15 +1,15 @@
 export const SECTION_COPY = {
   atlas: {
     eyebrow: "Interactive Workshop · Plate I",
-    heading: "The Curiosity Cabinet",
+    heading: "A Cabinet of Curiosities",
     intro:
-      "A collection of curious contrivances, useful inventions, and experiments presented for the visitor's inspection. Pull any drawer to examine the apparatus within.",
+      "An assortment of curious apparatus, ingenious mechanisms, and useful contrivances. Pray, open a drawer and discover what lies within.",
   },
   cabinet: {
     eyebrow: "Portfolio Catalogue",
-    heading: "A Cabinet of Curiosities",
+    heading: "The Complete Archive",
     intro:
-      "Wherein a number of curious contrivances, useful inventions, and engineering experiments are presented for the visitor's inspection.",
+      "A comprehensive index of every shipped system, private build, and engineering experiment in the collection.",
   },
   principles: {
     eyebrow: "Engineering Notes",

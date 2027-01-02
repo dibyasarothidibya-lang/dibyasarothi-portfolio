@@ -6,10 +6,14 @@ import { CABINET_EXHIBITS } from "@/data/cabinetData";
 import { WORK_ITEMS } from "@/lib/portfolioData";
 import { StatusBadge } from "@/components/StatusBadge";
 import { ExhibitInteractiveDemo } from "@/components/exhibits/ExhibitInteractiveDemo";
+import { CabinetSvg } from "@/components/cabinet/svg/CabinetSvg";
+import { ExhibitArtwork } from "@/components/cabinet/svg/ExhibitArtwork";
+import { MICROCOPY } from "@/data/sectionCopy";
 
 export function CuriosityCabinet() {
   const [openSlug, setOpenSlug] = useState<string | null>(null);
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
+  const [secretFound, setSecretFound] = useState(false);
   const panelRef = useRef<HTMLDivElement | null>(null);
 
   const activeExhibit = openSlug
@@ -19,8 +23,9 @@ export function CuriosityCabinet() {
     ? WORK_ITEMS.find((w) => w.slug === activeExhibit.slug)
     : null;
 
-  const upperExhibits = CABINET_EXHIBITS.filter((e) => e.bay === "upper");
-  const lowerExhibits = CABINET_EXHIBITS.filter((e) => e.bay === "lower");
+  const hoveredExhibit = hoveredSlug
+    ? CABINET_EXHIBITS.find((e) => e.slug === hoveredSlug)
+    : null;
 
   const openExhibit = (slug: string) => {
     setOpenSlug(slug);
@@ -43,110 +48,145 @@ export function CuriosityCabinet() {
     return () => window.removeEventListener("keydown", onKey);
   }, [openSlug]);
 
-  const hoveredExhibit = hoveredSlug
-    ? CABINET_EXHIBITS.find((e) => e.slug === hoveredSlug)
-    : null;
-
   return (
     <div
       className="relative overflow-hidden border"
       style={{
-        background: "#F4EFE5",
+        background: "#F7F6F3",
         borderColor: "#38342F",
         borderRadius: "4px",
-        boxShadow: "inset 0 0 0 5px #F4EFE5, inset 0 0 0 6px rgba(56,52,47,0.22)",
       }}
     >
-      {/* Cabinet Crown / Cornice Header */}
+      {/* Top Status & Literary Caption Strip */}
       <div
-        className="flex flex-wrap items-center justify-between gap-4 border-b px-5 py-4 sm:px-8"
-        style={{
-          background: "#FFFFFF",
-          borderColor: "#38342F",
-        }}
+        className="flex flex-wrap items-center justify-between gap-4 border-b px-5 py-3.5 sm:px-7"
+        style={{ background: "#FFFFFF", borderColor: "#E7E5E1" }}
       >
         <div className="min-w-0">
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <span
               className="inline-block h-2 w-2 rounded-full"
               style={{ background: "#FF5E1F" }}
               aria-hidden="true"
             />
-            <p className="technical-label" style={{ color: "#38342F" }}>
-              The Curiosity Cabinet · Six Glass Display Bays
+            <p className="technical-label" style={{ color: "#242424" }}>
+              {hoveredExhibit
+                ? `Drawer ${hoveredExhibit.numeral} · ${hoveredExhibit.exhibitTitle}`
+                : "Hand-Crafted Interactive SVG · Six Exhibits"}
             </p>
           </div>
-          <p className="mt-1 text-[13.5px]" style={{ color: "var(--color-body)" }}>
+          <p className="mt-0.5 text-[13px]" style={{ color: "var(--color-body)" }}>
             {hoveredExhibit
-              ? `${hoveredExhibit.numeral}. ${hoveredExhibit.exhibitTitle} — ${hoveredExhibit.literaryNote}`
-              : "Pull any brass drawer below to inspect the apparatus, its architecture, and a working demonstration."}
+              ? hoveredExhibit.literaryNote
+              : "Hover any drawer to awaken its mechanism. Click to open its compartment."}
           </p>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
-          <span
-            className="border px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.08em]"
-            style={{
-              background: "#F4EFE5",
-              borderColor: "#D7D4CE",
-              color: "#38342F",
-              borderRadius: "2px",
-            }}
-          >
-            {openSlug ? `Inspecting Bay ${activeExhibit?.numeral}` : "Select an Exhibit"}
-          </span>
-        </div>
+        <span
+          className="shrink-0 border px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.08em]"
+          style={{
+            background: "#F4EFE5",
+            borderColor: "#D7D4CE",
+            color: "#242424",
+            borderRadius: "2px",
+          }}
+        >
+          {openSlug ? `Opened: ${activeExhibit?.name}` : "Cabinet Closed"}
+        </span>
       </div>
 
-      {/* Architectural Cabinet Bays — Upper Tier */}
-      <div className="space-y-4 p-4 sm:space-y-5 sm:p-7">
-        <div className="grid gap-4 md:grid-cols-12 md:gap-5">
-          {upperExhibits.map((exhibit) => (
-            <CabinetBay
-              key={exhibit.slug}
-              exhibit={exhibit}
-              isOpen={openSlug === exhibit.slug}
-              isHovered={hoveredSlug === exhibit.slug}
-              spanClass={exhibit.baySpan === "wide" ? "md:col-span-6" : "md:col-span-3"}
-              onHover={(s) => setHoveredSlug(s)}
-              onOpen={() => openExhibit(exhibit.slug)}
-            />
-          ))}
-        </div>
-
-        {/* Carved Mid-Shelf Brass Moulding Rule */}
-        <div className="relative flex items-center gap-3 py-1" aria-hidden="true">
-          <div className="h-[2px] flex-1" style={{ background: "#38342F", opacity: 0.7 }} />
-          <div
-            className="border px-3 py-0.5 font-serif text-[12px] italic"
-            style={{
-              background: "#F4EFE5",
-              borderColor: "#B58B4C",
-              color: "#38342F",
-            }}
-          >
-            Collection II · Archival &amp; Exchange Apparatus
-          </div>
-          <div className="h-[2px] flex-1" style={{ background: "#38342F", opacity: 0.7 }} />
-        </div>
-
-        {/* Architectural Cabinet Bays — Lower Tier */}
-        <div className="grid gap-4 md:grid-cols-12 md:gap-5">
-          {lowerExhibits.map((exhibit) => (
-            <CabinetBay
-              key={exhibit.slug}
-              exhibit={exhibit}
-              isOpen={openSlug === exhibit.slug}
-              isHovered={hoveredSlug === exhibit.slug}
-              spanClass={exhibit.baySpan === "wide" ? "md:col-span-6" : "md:col-span-3"}
-              onHover={(s) => setHoveredSlug(s)}
-              onOpen={() => openExhibit(exhibit.slug)}
-            />
-          ))}
-        </div>
+      {/* Desktop / Tablet: ONE Cohesive Hand-Coded Victorian SVG Cabinet */}
+      <div className="hidden md:block">
+        <CabinetSvg
+          openSlug={openSlug}
+          hoveredSlug={hoveredSlug}
+          secretFound={secretFound}
+          onSelect={openExhibit}
+          onHover={setHoveredSlug}
+          onToggleSecret={() => setSecretFound((v) => !v)}
+        />
       </div>
 
-      {/* Opened Exhibit Inspection Stage (Seamless Drawer Reveal) */}
+      {/* Mobile: Intentionally Redesigned Touch-Friendly Vector Drawer Stack */}
+      <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 md:hidden">
+        {CABINET_EXHIBITS.map((exhibit, idx) => {
+          const isOpen = openSlug === exhibit.slug;
+          return (
+            <button
+              key={exhibit.slug}
+              type="button"
+              onClick={() => openExhibit(exhibit.slug)}
+              aria-expanded={isOpen}
+              className="flex flex-col overflow-hidden border text-left transition-colors"
+              style={{
+                background: "#FFFFFF",
+                borderColor: isOpen ? "#FF5E1F" : "#38342F",
+                borderRadius: "3px",
+              }}
+            >
+              <div
+                className="w-full border-b p-2"
+                style={{ background: "#F4EFE5", borderColor: "#E7E5E1" }}
+              >
+                <svg
+                  viewBox="0 0 220 136"
+                  className="h-auto w-full"
+                  role="img"
+                  aria-label={exhibit.plateCaption}
+                >
+                  <ExhibitArtwork slug={exhibit.slug} active={isOpen} />
+                </svg>
+              </div>
+              <div
+                className="flex items-center justify-between gap-2 px-3.5 py-3"
+                style={{ background: isOpen ? "#FFF1E9" : "#F7F6F3" }}
+              >
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.06em]" style={{ color: isOpen ? "#FF5E1F" : "#8C8780" }}>
+                    Drawer 0{idx + 1} · {exhibit.numeral}
+                  </span>
+                  <p className="text-[15px] font-semibold" style={{ color: "#242424" }}>
+                    {exhibit.name}
+                  </p>
+                </div>
+                <span
+                  className="inline-flex h-2.5 w-8 shrink-0 rounded-full border"
+                  style={{
+                    borderColor: "#242424",
+                    background: isOpen ? "#FF5E1F" : "#B58B4C",
+                  }}
+                  aria-hidden="true"
+                />
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Secret Plinth Keyhole Discovery Reveal */}
+      {secretFound && (
+        <div
+          className="flex flex-wrap items-center justify-between gap-3 border-t px-5 py-3.5 sm:px-7"
+          style={{ background: "#FFF1E9", borderColor: "#FF5E1F" }}
+        >
+          <p className="font-serif text-[15px] italic" style={{ color: "#242424" }}>
+            <span className="mr-2 font-mono text-[10px] not-italic uppercase tracking-[0.08em]" style={{ color: "#FF5E1F" }}>
+              Hidden Plinth Compartment
+            </span>
+            &ldquo;{MICROCOPY.easterEgg}&rdquo;
+          </p>
+          <button
+            type="button"
+            onClick={() => setSecretFound(false)}
+            className="font-mono text-[11px] uppercase tracking-[0.06em] underline"
+            style={{ color: "#242424" }}
+          >
+            Re-seal
+          </button>
+        </div>
+      )}
+
+      {/* Opened Exhibit Inspection Drawer Panel */}
       {activeExhibit && activeWork && (
         <div
           ref={panelRef}
@@ -155,9 +195,8 @@ export function CuriosityCabinet() {
           role="region"
           aria-label={`Opened exhibit: ${activeExhibit.name}`}
         >
-          {/* Exhibit Drawer Header */}
           <div
-            className="flex flex-wrap items-center justify-between gap-4 border-b px-5 py-4 sm:px-8"
+            className="flex flex-wrap items-center justify-between gap-4 border-b px-5 py-4 sm:px-7"
             style={{ borderColor: "var(--color-border)", background: "#FAF8F4" }}
           >
             <div className="min-w-0">
@@ -183,7 +222,7 @@ export function CuriosityCabinet() {
                 type="button"
                 onClick={() => navigateExhibit(-1)}
                 aria-label="Previous exhibit"
-                className="inline-flex h-9 w-9 items-center justify-center border hover:border-[#38342F]"
+                className="inline-flex h-9 w-9 items-center justify-center border hover:border-[#242424]"
                 style={{
                   borderColor: "var(--color-border-strong)",
                   borderRadius: "var(--radius-small)",
@@ -196,7 +235,7 @@ export function CuriosityCabinet() {
                 type="button"
                 onClick={() => navigateExhibit(1)}
                 aria-label="Next exhibit"
-                className="inline-flex h-9 w-9 items-center justify-center border hover:border-[#38342F]"
+                className="inline-flex h-9 w-9 items-center justify-center border hover:border-[#242424]"
                 style={{
                   borderColor: "var(--color-border-strong)",
                   borderRadius: "var(--radius-small)",
@@ -209,7 +248,7 @@ export function CuriosityCabinet() {
                 type="button"
                 onClick={() => setOpenSlug(null)}
                 aria-label="Close exhibit and return to cabinet"
-                className="inline-flex h-9 items-center gap-1.5 border px-3 text-[12px] font-semibold hover:border-[#38342F]"
+                className="inline-flex h-9 items-center gap-1.5 border px-3 text-[12px] font-semibold hover:border-[#242424]"
                 style={{
                   borderColor: "var(--color-border-strong)",
                   borderRadius: "var(--radius-small)",
@@ -222,19 +261,23 @@ export function CuriosityCabinet() {
             </div>
           </div>
 
-          {/* Exhibit Contents Grid */}
-          <div className="grid gap-8 p-5 sm:p-8 lg:grid-cols-12">
-            {/* Left: Large Museum Plate + Optional Real Screenshot */}
+          <div className="grid gap-8 p-5 sm:p-7 lg:grid-cols-12">
+            {/* Left: Crisp Enlarged Vector Plate + Genuine Product Screenshot Evidence */}
             <div className="space-y-4 lg:col-span-6">
               <figure
                 className="overflow-hidden border"
                 style={{ borderColor: "#D7D4CE", background: "#F4EFE5" }}
               >
-                <img
-                  src={activeExhibit.imagePath}
-                  alt={activeExhibit.plateCaption}
-                  className="aspect-[3/2] w-full object-cover"
-                />
+                <div className="p-4">
+                  <svg
+                    viewBox="0 0 220 136"
+                    className="h-auto w-full"
+                    role="img"
+                    aria-label={activeExhibit.plateCaption}
+                  >
+                    <ExhibitArtwork slug={activeExhibit.slug} active={true} />
+                  </svg>
+                </div>
                 <figcaption
                   className="border-t px-4 py-2.5 font-serif text-[13px] italic"
                   style={{ borderColor: "#D7D4CE", color: "#505050", background: "#FAF8F4" }}
@@ -251,7 +294,7 @@ export function CuriosityCabinet() {
                   <img
                     src={activeExhibit.screenshotPath}
                     alt={activeExhibit.screenshotCaption ?? activeExhibit.name}
-                    className="max-h-[220px] w-full object-contain bg-[#FAF8F4] p-3"
+                    className="max-h-[220px] w-full bg-[#FAF8F4] object-contain p-3"
                   />
                   <figcaption
                     className="border-t px-4 py-2 text-[12px]"
@@ -263,7 +306,7 @@ export function CuriosityCabinet() {
               )}
             </div>
 
-            {/* Right: Literary Note + Interactive Apparatus + Real Technical Specs */}
+            {/* Right: Literary Note + Interactive Demonstration + Verified Technical Details */}
             <div className="flex flex-col justify-between gap-6 lg:col-span-6">
               <div className="space-y-5">
                 <p className="type-editorial-intro !text-[18px]">
@@ -274,18 +317,13 @@ export function CuriosityCabinet() {
                   {activeWork.shortDescription}
                 </p>
 
-                {/* Distinct Interactive Demonstration per Exhibit */}
-                <div
-                  className="border-t pt-4"
-                  style={{ borderColor: "var(--color-border)" }}
-                >
+                <div className="border-t pt-4" style={{ borderColor: "var(--color-border)" }}>
                   <p className="technical-label mb-3" style={{ color: "#FF5E1F" }}>
                     Interactive Demonstration · {activeExhibit.interactiveHint}
                   </p>
                   <ExhibitInteractiveDemo slug={activeExhibit.slug} />
                 </div>
 
-                {/* Key Engineering Decisions */}
                 {activeWork.caseStudy?.decisions?.length ? (
                   <div className="border-t pt-4" style={{ borderColor: "var(--color-border)" }}>
                     <p className="technical-label mb-2" style={{ color: "var(--color-muted)" }}>
@@ -314,12 +352,11 @@ export function CuriosityCabinet() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-6 border-t pt-4" style={{ borderColor: "var(--color-border)" }}>
-                <a
-                  href="#work"
-                  onClick={() => setOpenSlug(null)}
-                  className="btn-text"
-                >
+              <div
+                className="flex flex-wrap items-center gap-6 border-t pt-4"
+                style={{ borderColor: "var(--color-border)" }}
+              >
+                <a href="#work" onClick={() => setOpenSlug(null)} className="btn-text">
                   Full archive dossier <ArrowUpRight className="btn-arrow h-3.5 w-3.5" />
                 </a>
                 {activeWork.liveUrl && (
@@ -348,132 +385,5 @@ export function CuriosityCabinet() {
         </div>
       )}
     </div>
-  );
-}
-
-function CabinetBay({
-  exhibit,
-  isOpen,
-  isHovered,
-  spanClass,
-  onHover,
-  onOpen,
-}: {
-  exhibit: (typeof CABINET_EXHIBITS)[number];
-  isOpen: boolean;
-  isHovered: boolean;
-  spanClass: string;
-  onHover: (slug: string | null) => void;
-  onOpen: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onOpen}
-      onMouseEnter={() => onHover(exhibit.slug)}
-      onMouseLeave={() => onHover(null)}
-      onFocus={() => onHover(exhibit.slug)}
-      onBlur={() => onHover(null)}
-      aria-expanded={isOpen}
-      aria-label={`Open Exhibit ${exhibit.numeral}: ${exhibit.name} — ${exhibit.exhibitTitle}`}
-      className={`group relative flex flex-col overflow-hidden border text-left transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5E1F] ${spanClass}`}
-      style={{
-        background: "#FFFFFF",
-        borderColor: isOpen ? "#FF5E1F" : isHovered ? "#38342F" : "#D7D4CE",
-        borderRadius: "3px",
-        boxShadow: isOpen
-          ? "0 8px 22px -12px rgba(255,94,31,0.35)"
-          : isHovered
-          ? "0 10px 24px -14px rgba(56,52,47,0.32)"
-          : "0 2px 6px -4px rgba(56,52,47,0.12)",
-      }}
-    >
-      {/* Glass Display Window with Engraved Museum Plate */}
-      <div
-        className="relative w-full overflow-hidden border-b"
-        style={{ borderColor: "#D7D4CE", background: "#F4EFE5" }}
-      >
-        {/* Subtle inset vitrine frame corners */}
-        <span
-          className="pointer-events-none absolute top-2 left-2 z-10 h-2.5 w-2.5 border-t border-l"
-          style={{ borderColor: isOpen || isHovered ? "#FF5E1F" : "#38342F", opacity: 0.6 }}
-          aria-hidden="true"
-        />
-        <span
-          className="pointer-events-none absolute top-2 right-2 z-10 h-2.5 w-2.5 border-t border-r"
-          style={{ borderColor: isOpen || isHovered ? "#FF5E1F" : "#38342F", opacity: 0.6 }}
-          aria-hidden="true"
-        />
-        <span
-          className="pointer-events-none absolute bottom-2 left-2 z-10 h-2.5 w-2.5 border-b border-l"
-          style={{ borderColor: isOpen || isHovered ? "#FF5E1F" : "#38342F", opacity: 0.6 }}
-          aria-hidden="true"
-        />
-        <span
-          className="pointer-events-none absolute right-2 bottom-2 z-10 h-2.5 w-2.5 border-r border-b"
-          style={{ borderColor: isOpen || isHovered ? "#FF5E1F" : "#38342F", opacity: 0.6 }}
-          aria-hidden="true"
-        />
-
-        {/* Plate Numeral Tag */}
-        <span
-          className="absolute top-2.5 left-3.5 z-10 border px-1.5 py-0.5 font-serif text-[11px] font-semibold"
-          style={{
-            background: "rgba(255,255,255,0.92)",
-            borderColor: isOpen ? "#FF5E1F" : "#D7D4CE",
-            color: isOpen ? "#FF5E1F" : "#38342F",
-          }}
-        >
-          Exhibit {exhibit.numeral}
-        </span>
-
-        <img
-          src={exhibit.imagePath}
-          alt={exhibit.plateCaption}
-          className="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-        />
-      </div>
-
-      {/* Physical Drawer Front + Brass Label Plate & Pull Handle */}
-      <div
-        className="flex flex-1 flex-col justify-between gap-2.5 px-4 py-3.5 transition-colors"
-        style={{
-          background: isOpen ? "#FFF1E9" : "#FAF8F4",
-        }}
-      >
-        <div>
-          <p
-            className="font-serif text-[12px] italic leading-tight"
-            style={{ color: isOpen ? "#FF5E1F" : "#777777" }}
-          >
-            {exhibit.exhibitTitle}
-          </p>
-          <p
-            className="mt-0.5 text-[16px] font-semibold tracking-[-0.02em]"
-            style={{ fontFamily: "var(--font-inter-tight), sans-serif", color: "#242424" }}
-          >
-            {exhibit.name}
-          </p>
-        </div>
-
-        {/* Drawer Pull Handle (subtle mechanical response on hover/open) */}
-        <div className="flex items-center justify-between pt-1">
-          <span
-            className="font-mono text-[10px] uppercase tracking-[0.06em]"
-            style={{ color: isOpen ? "#FF5E1F" : "#777777" }}
-          >
-            {isOpen ? "Drawer Open" : "Open Drawer"}
-          </span>
-          <span
-            className="inline-flex h-2.5 w-10 items-center justify-center rounded-full border transition-transform duration-200 group-hover:translate-y-[1px]"
-            style={{
-              borderColor: "#38342F",
-              background: isOpen || isHovered ? "#FF5E1F" : "#B58B4C",
-            }}
-            aria-hidden="true"
-          />
-        </div>
-      </div>
-    </button>
   );
 }

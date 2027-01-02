@@ -319,6 +319,78 @@
   top: 16px;
 }
 
+/* Bespoke Curiosity Cabinet SVG motion (meaningful, restrained, reduced-motion safe) */
+@keyframes cabinetLensScan {
+  0%, 100% { transform: translate(0px, 0px); }
+  50% { transform: translate(12px, -4px); }
+}
+@keyframes cabinetWavePulse {
+  0% { opacity: 0.15; transform: scale(0.96); }
+  50% { opacity: 0.85; transform: scale(1); }
+  100% { opacity: 0.15; transform: scale(1.04); }
+}
+@keyframes cabinetTokenSlide {
+  0% { transform: translateX(0px); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateX(52px); opacity: 0; }
+}
+@keyframes cabinetSlowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes cabinetDataDrop {
+  0% { transform: translateY(-6px); opacity: 0; }
+  25% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(14px); opacity: 0; }
+}
+.cab-drawer-group {
+  cursor: pointer;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.cab-drawer-group:hover .cab-drawer-face,
+.cab-drawer-group:focus-visible .cab-drawer-face {
+  transform: translateY(-3px);
+}
+.cab-drawer-face {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cab-drawer-group:hover .cab-handle,
+.cab-drawer-group:focus-visible .cab-handle {
+  transform: translateY(1.5px);
+}
+.cab-handle {
+  transition: transform 200ms ease, fill 200ms ease;
+}
+.cab-active-lens {
+  animation: cabinetLensScan 3.2s ease-in-out infinite;
+  transform-box: fill-box;
+}
+.cab-active-wave {
+  animation: cabinetWavePulse 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.cab-active-token {
+  animation: cabinetTokenSlide 2.6s linear infinite;
+}
+.cab-active-drop {
+  animation: cabinetDataDrop 2.4s ease-in-out infinite;
+}
+.cab-spin-slow {
+  animation: cabinetSlowSpin 28s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.cab-spin-fast {
+  animation: cabinetSlowSpin 4s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
