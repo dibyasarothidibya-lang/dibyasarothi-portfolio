@@ -9,8 +9,10 @@ export function SurpriseMe() {
 
   const nextFact = () => {
     setIdx((prev) => {
-      if (prev === null) return 0;
-      return (prev + 1) % SURPRISE_FACTS.length;
+      if (SURPRISE_FACTS.length <= 1) return 0;
+      let next = Math.floor(Math.random() * SURPRISE_FACTS.length);
+      if (next === prev) next = (next + 1) % SURPRISE_FACTS.length;
+      return next;
     });
   };
 
@@ -27,6 +29,7 @@ export function SurpriseMe() {
 
       {current && (
         <div
+          key={idx}
           className="border-l-2 px-4 py-3 text-[13.5px] leading-[1.6]"
           style={{
             background: "var(--color-accent-tint)",

@@ -13,6 +13,7 @@ import { MediGuardStepper } from "@/components/MediGuardStepper";
 import { ScraperFreeContact } from "@/components/ScraperFreeContact";
 import { SystemsAtlas } from "@/components/atlas/SystemsAtlas";
 import { SurpriseMe } from "@/components/interactions/SurpriseMe";
+import { VisitorJourneys } from "@/components/interactions/VisitorJourneys";
 import { SECTION_COPY } from "@/data/sectionCopy";
 import { OrnamentalDivider } from "@/components/editorial/OrnamentalDivider";
 
@@ -147,6 +148,7 @@ export default function HomePage() {
             <h2 className="type-editorial-heading mt-2">{SECTION_COPY.atlas.heading}</h2>
             <p className="type-editorial-intro mt-2">{SECTION_COPY.atlas.intro}</p>
           </div>
+          <VisitorJourneys />
           <SystemsAtlas />
           <SurpriseMe />
         </div>
