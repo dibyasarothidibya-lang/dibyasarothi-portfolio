@@ -121,7 +121,7 @@ export const VISITOR_JOURNEYS = [
   {
     id: "explorer",
     label: "Curious Explorer",
-    hint: "Start with the Living Systems Atlas, try Surprise Me, and step through MediGuard AI.",
+    hint: "Pull a few drawers in The Curiosity Cabinet, try Present a Curiosity, and run The Verification Machine.",
     target: "#atlas",
   },
   {

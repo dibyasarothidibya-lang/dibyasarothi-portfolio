@@ -1,9 +1,9 @@
 export const SECTION_COPY = {
   atlas: {
-    eyebrow: "Interactive Apparatus · Plate I",
-    heading: "The Living Systems Atlas",
+    eyebrow: "Interactive Workshop · Plate I",
+    heading: "The Curiosity Cabinet",
     intro:
-      "An inspection of this apparatus shall reveal how incoming requests are verified, examined, and processed across six connected districts.",
+      "A collection of curious contrivances, useful inventions, and experiments presented for the visitor's inspection. Pull any drawer to examine the apparatus within.",
   },
   cabinet: {
     eyebrow: "Portfolio Catalogue",

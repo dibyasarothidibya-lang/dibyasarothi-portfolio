@@ -9,9 +9,9 @@ import {
   ExpandableProjectSection,
   InlineDocumentViewer,
 } from "@/components/OnePagePortfolioClient";
-import { MediGuardStepper } from "@/components/MediGuardStepper";
+import { VerificationMachine } from "@/components/interactions/VerificationMachine";
 import { ScraperFreeContact } from "@/components/ScraperFreeContact";
-import { SystemsAtlas } from "@/components/atlas/SystemsAtlas";
+import { CuriosityCabinet } from "@/components/cabinet/CuriosityCabinet";
 import { SurpriseMe } from "@/components/interactions/SurpriseMe";
 import { VisitorJourneys } from "@/components/interactions/VisitorJourneys";
 import { SECTION_COPY } from "@/data/sectionCopy";
@@ -149,15 +149,15 @@ export default function HomePage() {
             <p className="type-editorial-intro mt-2">{SECTION_COPY.atlas.intro}</p>
           </div>
           <VisitorJourneys />
-          <SystemsAtlas />
+          <CuriosityCabinet />
           <SurpriseMe />
         </div>
       </section>
 
-      {/* 02B — MEDIGUARD INTERACTIVE VERIFICATION FLOW + WORK ARCHIVE */}
+      {/* 02B — THE VERIFICATION MACHINE */}
       <section id="mediguard" className="ds-section scroll-mt-20 pb-0">
         <div className="ds-container">
-          <MediGuardStepper />
+          <VerificationMachine />
         </div>
       </section>
 
