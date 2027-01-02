@@ -13,6 +13,8 @@ import { MediGuardStepper } from "@/components/MediGuardStepper";
 import { ScraperFreeContact } from "@/components/ScraperFreeContact";
 import { SystemsAtlas } from "@/components/atlas/SystemsAtlas";
 import { SurpriseMe } from "@/components/interactions/SurpriseMe";
+import { SECTION_COPY } from "@/data/sectionCopy";
+import { OrnamentalDivider } from "@/components/editorial/OrnamentalDivider";
 
 const EXPERTISE_GROUPS = [
   {
@@ -138,6 +140,13 @@ export default function HomePage() {
       {/* 02 — THE LIVING SYSTEMS ATLAS + SURPRISE ME */}
       <section id="atlas" className="ds-section scroll-mt-20 pb-0">
         <div className="ds-container space-y-6">
+          <div className="max-w-2xl">
+            <p className="technical-label" style={{ color: "var(--color-accent)" }}>
+              {SECTION_COPY.atlas.eyebrow}
+            </p>
+            <h2 className="type-editorial-heading mt-2">{SECTION_COPY.atlas.heading}</h2>
+            <p className="type-editorial-intro mt-2">{SECTION_COPY.atlas.intro}</p>
+          </div>
           <SystemsAtlas />
           <SurpriseMe />
         </div>
@@ -152,6 +161,16 @@ export default function HomePage() {
 
       <section id="work" className="ds-section scroll-mt-20">
         <div className="ds-container">
+          <div className="mb-10 max-w-2xl">
+            <p className="technical-label" style={{ color: "var(--color-accent)" }}>
+              {SECTION_COPY.cabinet.eyebrow}
+            </p>
+            <h2 className="type-editorial-heading mt-2">{SECTION_COPY.cabinet.heading}</h2>
+            <p className="type-editorial-intro mt-2">{SECTION_COPY.cabinet.intro}</p>
+            <div className="mt-6">
+              <OrnamentalDivider />
+            </div>
+          </div>
           <ExpandableProjectSection
             mediguard={mediguard}
             pair={[admind, voiceops]}
@@ -172,9 +191,10 @@ export default function HomePage() {
         <div className="ds-container">
           <div className="border-b pb-5" style={{ borderColor: "var(--color-border)" }}>
             <p className="technical-label" style={{ color: "var(--color-accent)" }}>
-              Engineering Expertise
+              {SECTION_COPY.instruments.eyebrow}
             </p>
-            <h2 className="type-section mt-2">Core Technical Areas</h2>
+            <h2 className="type-editorial-heading mt-2">{SECTION_COPY.instruments.heading}</h2>
+            <p className="type-editorial-intro mt-2">{SECTION_COPY.instruments.intro}</p>
           </div>
 
           <div className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -224,11 +244,12 @@ export default function HomePage() {
         <div className="ds-container grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="technical-label" style={{ color: "var(--color-accent)" }}>
-              About
+              {SECTION_COPY.about.eyebrow}
             </p>
-            <h2 className="type-section mt-2">{SITE_PROFILE.name}</h2>
-            <p className="technical-label mt-3" style={{ color: "var(--color-muted)" }}>
-              {SITE_PROFILE.location}
+            <h2 className="type-editorial-heading mt-2">{SECTION_COPY.about.heading}</h2>
+            <p className="type-editorial-intro mt-2">{SECTION_COPY.about.intro}</p>
+            <p className="technical-label mt-4" style={{ color: "var(--color-muted)" }}>
+              {SITE_PROFILE.name} · {SITE_PROFILE.location}
             </p>
           </div>
           <div className="type-body space-y-4 lg:col-span-8">
@@ -254,9 +275,10 @@ export default function HomePage() {
         <div className="ds-container">
           <div className="border-b pb-5" style={{ borderColor: "var(--color-border)" }}>
             <p className="technical-label" style={{ color: "var(--color-accent)" }}>
-              Recognition &amp; Credentials
+              {SECTION_COPY.recognition.eyebrow}
             </p>
-            <h2 className="type-section mt-2">Verified Certificates &amp; Milestones</h2>
+            <h2 className="type-editorial-heading mt-2">{SECTION_COPY.recognition.heading}</h2>
+            <p className="type-editorial-intro mt-2">{SECTION_COPY.recognition.intro}</p>
           </div>
 
           <div className="mt-10">
@@ -500,11 +522,14 @@ export default function HomePage() {
         <div className="ds-container grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
             <p className="technical-label" style={{ color: "var(--color-accent)" }}>
-              Contact
+              {SECTION_COPY.contact.eyebrow}
             </p>
-            <h2 className="type-section mt-2">
-              Let&apos;s talk about building something solid.
+            <h2 className="type-editorial-heading mt-2">
+              {SECTION_COPY.contact.heading}
             </h2>
+            <p className="type-editorial-intro mt-3">
+              {SECTION_COPY.contact.intro}
+            </p>
           </div>
           <div className="lg:col-span-6">
             <ScraperFreeContact />

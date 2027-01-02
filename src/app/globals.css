@@ -144,6 +144,25 @@
   color: var(--color-body);
 }
 
+/* Selective Victorian editorial serif (headings & literary introductions only) */
+.type-editorial-heading {
+  font-family: var(--font-eb-garamond), Georgia, serif;
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.type-editorial-intro {
+  font-family: var(--font-eb-garamond), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.125rem, 1.5vw, 1.3rem);
+  line-height: 1.55;
+  color: var(--color-body);
+  max-width: 60ch;
+}
+
 .technical-label {
   font-family: var(--font-inter), sans-serif;
   font-size: 11.5px;

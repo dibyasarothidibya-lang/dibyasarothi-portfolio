@@ -20,7 +20,7 @@ export function SurpriseMe() {
     <div className="flex flex-col gap-3">
       <div>
         <button type="button" onClick={nextFact} className="btn-secondary">
-          <span>Surprise me</span>
+          <span>Present a Curiosity</span>
           <ArrowUpRight className="h-4 w-4" style={{ color: "var(--color-accent)" }} />
         </button>
       </div>
