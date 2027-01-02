@@ -92,11 +92,11 @@ export default function HomePage() {
 
   return (
     <div id="top" style={{ background: "var(--color-background)" }}>
-      {/* 01 — HERO (PHOTO ON LEFT, INTRO + RESUME PDF ON RIGHT) */}
-      <section className="ds-section border-b" style={{ borderColor: "var(--color-border)" }}>
+      {/* 01 — HERO (PHOTO LEFT + ORGANIZED BIOGRAPHY & RESUME RIGHT) */}
+      <section id="about" className="ds-section scroll-mt-20 border-b" style={{ borderColor: "var(--color-border)" }}>
         <div className="ds-container grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="lg:col-span-5 lg:flex lg:justify-start">
-            <div className="ds-media w-full max-w-[360px]">
+            <div className="ds-media w-full max-w-[380px]">
               <img
                 src={SITE_PROFILE.portrait}
                 alt="Dibya Sarothi Simanta"
@@ -106,17 +106,42 @@ export default function HomePage() {
           </div>
 
           <div className="min-w-0 lg:col-span-7">
-            <p className="technical-label" style={{ color: "var(--color-muted)" }}>
-              {SITE_PROFILE.name} · {SITE_PROFILE.location}
+            <p className="technical-label" style={{ color: "var(--color-accent)" }}>
+              {SECTION_COPY.about.eyebrow} · {SITE_PROFILE.name} · {SITE_PROFILE.location}
             </p>
-            <h1 className="type-hero mt-5 max-w-[16ch]">
-              I build software systems that solve real problems.
+            <h1 className="type-editorial-heading mt-3 !text-[clamp(2.25rem,3.6vw,3.35rem)] !leading-[1.06]">
+              {SECTION_COPY.about.heading}
             </h1>
-            <p className="type-lead mt-6">
-              Backend engineering, data infrastructure, Rust and Python systems, and applied AI—built in Dhaka, Bangladesh.
+            <p className="type-editorial-intro mt-3">
+              {SECTION_COPY.about.intro}
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-3.5">
+            <div className="mt-5 space-y-3 border-t pt-5 type-body" style={{ borderColor: "var(--color-border)" }}>
+              <p>
+                I&apos;m a software developer in Dhaka focused on backend engineering, full-stack web systems, and computer science fundamentals including data structures and algorithms.
+              </p>
+              <p>
+                Most of my work involves taking messy, real-world problems—medicine verification, multi-tenant operations, web extraction, and voice workflows—and turning them into structured software with clear boundaries and explicit failure handling.
+              </p>
+            </div>
+
+            {/* Compact Organized Academic Summary Strip */}
+            <div className="mt-6 grid gap-2.5 sm:grid-cols-3">
+              <div className="border px-3.5 py-2.5" style={{ background: "var(--color-surface)", borderColor: "var(--color-border)", borderRadius: "var(--radius-small)" }}>
+                <p className="technical-label !text-[10px]" style={{ color: "var(--color-accent)" }}>HSC Science · 2025</p>
+                <p className="mt-0.5 text-[14px] font-semibold" style={{ color: "var(--color-ink)", fontVariantNumeric: "tabular-nums" }}>GPA 5.00 / 5.00</p>
+              </div>
+              <div className="border px-3.5 py-2.5" style={{ background: "var(--color-surface)", borderColor: "var(--color-border)", borderRadius: "var(--radius-small)" }}>
+                <p className="technical-label !text-[10px]" style={{ color: "var(--color-accent)" }}>SSC Science · 2023</p>
+                <p className="mt-0.5 text-[14px] font-semibold" style={{ color: "var(--color-ink)", fontVariantNumeric: "tabular-nums" }}>Golden 5.00 / 5.00</p>
+              </div>
+              <div className="border px-3.5 py-2.5" style={{ background: "var(--color-surface)", borderColor: "var(--color-border)", borderRadius: "var(--radius-small)" }}>
+                <p className="technical-label !text-[10px]" style={{ color: "var(--color-accent)" }}>IELTS Academic</p>
+                <p className="mt-0.5 text-[14px] font-semibold" style={{ color: "var(--color-ink)", fontVariantNumeric: "tabular-nums" }}>Band 7.0</p>
+              </div>
+            </div>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3.5">
               <a href="#work" className="btn-primary">
                 See the work
               </a>
@@ -218,38 +243,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 04 — ABOUT (WHITE CANVAS) */}
-      <section
-        id="about"
-        className="ds-section scroll-mt-20 border-b"
-        style={{ borderColor: "var(--color-border)" }}
-      >
-        <div className="ds-container grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p className="technical-label" style={{ color: "var(--color-accent)" }}>
-              {SECTION_COPY.about.eyebrow}
-            </p>
-            <h2 className="type-editorial-heading mt-2">{SECTION_COPY.about.heading}</h2>
-            <p className="type-editorial-intro mt-2">{SECTION_COPY.about.intro}</p>
-            <p className="technical-label mt-4" style={{ color: "var(--color-muted)" }}>
-              {SITE_PROFILE.name} · {SITE_PROFILE.location}
-            </p>
-          </div>
-          <div className="type-body space-y-4 lg:col-span-8">
-            <p>
-              I&apos;m a software developer in Dhaka focused on backend engineering, full-stack web systems, and computer science fundamentals including data structures and algorithms.
-            </p>
-            <p>
-              Most of my work involves taking messy, real-world problems—medicine verification, multi-tenant operations, web extraction, and voice workflows—and turning them into structured software with clear boundaries and explicit failure handling.
-            </p>
-            <p className="technical-label pt-2" style={{ color: "var(--color-muted)" }}>
-              HSC (Science, 2025) GPA 5.00 / 5.00 · SSC (Science, 2023) Golden GPA 5.00 / 5.00 · IELTS Academic 7.0
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 05 — RECOGNITION & CREDENTIALS (WHITE CANVAS) */}
+      {/* 04 — RECOGNITION & CREDENTIALS (WHITE CANVAS) */}
       <section
         id="recognition"
         className="ds-section scroll-mt-20 border-b"
