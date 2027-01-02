@@ -349,7 +349,10 @@ export function GrandAlmirah() {
                       key={face.id}
                       className={`almirah-face almirah-face-${face.id} relative flex flex-col overflow-hidden`}
                       aria-hidden={!isFaceActive}
-                      style={{ pointerEvents: isFaceActive ? "auto" : "none" }}
+                      style={{
+                        pointerEvents: isFaceActive ? "auto" : "none",
+                        visibility: isFaceActive || doorPhase === "rotating" ? "visible" : "hidden",
+                      }}
                     >
                       {/* INTERIOR: 3 x 2 Grid of 6 Animated Project Compartments */}
                       <div
@@ -454,6 +457,7 @@ export function GrandAlmirah() {
                         className="almirah-doors-layer pointer-events-none absolute inset-0"
                         style={{
                           zIndex: doorPhase === "open" && isFaceActive ? 0 : 10,
+                          transform: "translateZ(2px)",
                         }}
                         aria-hidden={faceDoorsSwung}
                       >
@@ -489,10 +493,31 @@ export function GrandAlmirah() {
                               </span>
                             </div>
                           </div>
-                          <span
-                            className="pointer-events-none absolute top-1/2 right-3 h-14 w-2.5 -translate-y-1/2 rounded-full border border-[#967542] bg-gradient-to-b from-[#D6C19A] via-[#B89A5E] to-[#967542]"
+                          {/* Sculpted Antique-Gold Baroque Door Handle (Left Door) */}
+                          <svg
+                            viewBox="0 0 26 96"
+                            className="pointer-events-none absolute top-1/2 right-2.5 h-[88px] w-[24px] -translate-y-1/2"
                             aria-hidden="true"
-                          />
+                          >
+                            <defs>
+                              <linearGradient id="goldHandleL" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stopColor="#967542" />
+                                <stop offset="45%" stopColor="#E6CE97" />
+                                <stop offset="100%" stopColor="#967542" />
+                              </linearGradient>
+                            </defs>
+                            {/* Ornate scalloped backplate */}
+                            <path d="M 13 4 Q 22 14 21 30 L 21 66 Q 22 82 13 92 Q 4 82 5 66 L 5 30 Q 4 14 13 4 Z" fill="#F7F1E5" stroke="#B89A5E" strokeWidth="1.2" />
+                            <path d="M 13 10 Q 18 18 18 32 L 18 64 Q 18 78 13 86 Q 8 78 8 64 L 8 32 Q 8 18 13 10 Z" fill="none" stroke="#967542" strokeWidth="0.6" />
+                            {/* Fluted vertical pull grip */}
+                            <rect x="10.2" y="24" width="5.6" height="40" rx="2.8" fill="url(#goldHandleL)" stroke="#7B5D2E" strokeWidth="0.8" />
+                            {/* Top & bottom finial caps */}
+                            <circle cx="13" cy="18" r="3" fill="url(#goldHandleL)" stroke="#7B5D2E" strokeWidth="0.7" />
+                            <circle cx="13" cy="70" r="3" fill="url(#goldHandleL)" stroke="#7B5D2E" strokeWidth="0.7" />
+                            {/* Delicate keyhole */}
+                            <circle cx="13" cy="79" r="1.8" fill="#5A421F" />
+                            <polygon points="12.1,79.5 13.9,79.5 14.4,83.5 11.6,83.5" fill="#5A421F" />
+                          </svg>
                         </button>
 
                         {/* Right Hinged Door */}
@@ -527,10 +552,27 @@ export function GrandAlmirah() {
                               </span>
                             </div>
                           </div>
-                          <span
-                            className="pointer-events-none absolute top-1/2 left-3 h-14 w-2.5 -translate-y-1/2 rounded-full border border-[#967542] bg-gradient-to-b from-[#D6C19A] via-[#B89A5E] to-[#967542]"
+                          {/* Sculpted Antique-Gold Baroque Door Handle (Right Door) */}
+                          <svg
+                            viewBox="0 0 26 96"
+                            className="pointer-events-none absolute top-1/2 left-2.5 h-[88px] w-[24px] -translate-y-1/2"
                             aria-hidden="true"
-                          />
+                          >
+                            <defs>
+                              <linearGradient id="goldHandleR" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stopColor="#967542" />
+                                <stop offset="45%" stopColor="#E6CE97" />
+                                <stop offset="100%" stopColor="#967542" />
+                              </linearGradient>
+                            </defs>
+                            <path d="M 13 4 Q 22 14 21 30 L 21 66 Q 22 82 13 92 Q 4 82 5 66 L 5 30 Q 4 14 13 4 Z" fill="#F7F1E5" stroke="#B89A5E" strokeWidth="1.2" />
+                            <path d="M 13 10 Q 18 18 18 32 L 18 64 Q 18 78 13 86 Q 8 78 8 64 L 8 32 Q 8 18 13 10 Z" fill="none" stroke="#967542" strokeWidth="0.6" />
+                            <rect x="10.2" y="24" width="5.6" height="40" rx="2.8" fill="url(#goldHandleR)" stroke="#7B5D2E" strokeWidth="0.8" />
+                            <circle cx="13" cy="18" r="3" fill="url(#goldHandleR)" stroke="#7B5D2E" strokeWidth="0.7" />
+                            <circle cx="13" cy="70" r="3" fill="url(#goldHandleR)" stroke="#7B5D2E" strokeWidth="0.7" />
+                            <circle cx="13" cy="79" r="1.8" fill="#5A421F" />
+                            <polygon points="12.1,79.5 13.9,79.5 14.4,83.5 11.6,83.5" fill="#5A421F" />
+                          </svg>
                         </button>
 
                         {/* Center Literary Invitation Badge */}

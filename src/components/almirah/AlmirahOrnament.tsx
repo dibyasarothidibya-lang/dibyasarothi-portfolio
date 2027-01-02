@@ -18,7 +18,7 @@ export function AlmirahCrown({
   return (
     <svg
       viewBox="0 0 920 116"
-      className="mx-auto h-auto w-full max-w-[850px] select-none"
+      className="mx-auto h-auto w-full max-w-[540px] select-none"
       role="img"
       aria-label="Ornate ivory and antique gold carved crown crest"
     >
@@ -125,7 +125,7 @@ export function AlmirahPlinth({
   return (
     <svg
       viewBox="0 0 920 58"
-      className="mx-auto h-auto w-full max-w-[850px] select-none"
+      className="mx-auto h-auto w-full max-w-[540px] select-none"
       role="group"
       aria-label="Ivory and antique gold pedestal plinth"
     >
