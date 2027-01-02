@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * Ornate 19th-century Indo-Victorian carved walnut/teak & brass crown crest
- * and pedestal plinth for Vegapunk's Drawers (Revolving Almirah).
+ * Ornate ivory-and-gold 19th-century Indo-Victorian crown crest & plinth base
+ * for The Grand Curiosity Cabinet (4 sides x 6 exhibits = 24 projects).
  * Pure hand-coded SVG — zero raster/AI images.
  */
 
@@ -17,38 +17,41 @@ export function AlmirahCrown({
 }) {
   return (
     <svg
-      viewBox="0 0 920 112"
-      className="mx-auto h-auto w-full max-w-[820px] select-none"
+      viewBox="0 0 920 116"
+      className="mx-auto h-auto w-full max-w-[850px] select-none"
       role="img"
-      aria-label="Carved walnut and brass crown crest of Vegapunk's Drawers"
+      aria-label="Ornate ivory and antique gold carved crown crest"
     >
       <defs>
-        <linearGradient id="walnutCrownGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#4A3122" />
-          <stop offset="100%" stopColor="#2F1E14" />
+        <linearGradient id="ivoryCrownGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="60%" stopColor="#FAF5EB" />
+          <stop offset="100%" stopColor="#EFE5D2" />
         </linearGradient>
-        <pattern id="brassJali" width="14" height="14" patternUnits="userSpaceOnUse">
-          <path d="M 7 0 L 14 7 L 7 14 L 0 7 Z" fill="none" stroke="#C49A4D" strokeWidth="0.6" opacity="0.38" />
+        <pattern id="goldLattice" width="16" height="16" patternUnits="userSpaceOnUse">
+          <path d="M 8 0 L 16 8 L 8 16 L 0 8 Z" fill="none" stroke="#C49A4D" strokeWidth="0.6" opacity="0.45" />
+          <circle cx="8" cy="8" r="1" fill="#C49A4D" opacity="0.35" />
         </pattern>
       </defs>
 
-      {/* Scalloped Indo-Victorian pediment crest */}
+      {/* Curved Victorian-Baroque Ivory Arch Crest */}
       <path
-        d="M 290 62 C 336 16, 390 12, 460 5 C 530 12, 584 16, 630 62 Z"
-        fill="url(#walnutCrownGrad)"
-        stroke="#1E120B"
-        strokeWidth="1.5"
+        d="M 270 64 C 324 14, 386 10, 460 4 C 534 10, 596 14, 650 64 Z"
+        fill="url(#ivoryCrownGrad)"
+        stroke="#C49A4D"
+        strokeWidth="1.8"
       />
       <path
-        d="M 318 59 C 358 24, 404 20, 460 15 C 516 20, 562 24, 602 59"
+        d="M 304 61 C 348 22, 400 18, 460 13 C 520 18, 572 22, 616 61"
         fill="none"
-        stroke="#C49A4D"
+        stroke="#A67C2E"
         strokeWidth="1"
+        opacity="0.8"
       />
 
-      {/* Revolving Brass Sunburst / Lotus Finial */}
-      <g transform="translate(460, 38)">
-        <circle r="19" fill="#24160E" stroke="#C49A4D" strokeWidth="1.4" />
+      {/* Central Antique-Gold Floral Sunburst Finial */}
+      <g transform="translate(460, 39)">
+        <circle r="19" fill="#FFFFFF" stroke="#C49A4D" strokeWidth="1.4" />
         <g
           style={{
             transform: `rotate(${rotationAngle}deg)`,
@@ -64,47 +67,49 @@ export function AlmirahCrown({
             />
           ))}
         </g>
-        <circle r="3.4" fill="#F4EFE5" stroke="#1E120B" strokeWidth="0.8" />
+        <circle r="3.2" fill="#A67C2E" />
       </g>
 
-      {/* Flanking teak floral scroll arches */}
-      <g fill="none" stroke="#4A3122" strokeWidth="2.2">
-        <path d="M 290 62 Q 246 34 198 54 Q 178 62 162 62" />
-        <path d="M 630 62 Q 674 34 722 54 Q 742 62 758 62" />
-      </g>
-      <g fill="none" stroke="#C49A4D" strokeWidth="0.9">
-        <path d="M 284 60 Q 248 40 206 56" />
-        <path d="M 636 60 Q 672 40 714 56" />
-        <circle cx="202" cy="57" r="2.8" fill="#FF5E1F" stroke="#1E120B" strokeWidth="0.7" />
-        <circle cx="718" cy="57" r="2.8" fill="#FF5E1F" stroke="#1E120B" strokeWidth="0.7" />
+      {/* Symmetrical gold scrollwork flanking the arch */}
+      <g fill="none" stroke="#C49A4D" strokeWidth="1.3">
+        <path d="M 270 64 Q 222 32 174 54 Q 152 62 134 64" />
+        <path d="M 232 54 Q 214 40 194 49" stroke="#A67C2E" strokeWidth="0.9" />
+        <circle cx="190" cy="52" r="2.8" fill="#C49A4D" />
+        <circle cx="134" cy="64" r="3" fill="#FF5E1F" />
+
+        <path d="M 650 64 Q 698 32 746 54 Q 768 62 786 64" />
+        <path d="M 688 54 Q 706 40 726 49" stroke="#A67C2E" strokeWidth="0.9" />
+        <circle cx="730" cy="52" r="2.8" fill="#C49A4D" />
+        <circle cx="786" cy="64" r="3" fill="#FF5E1F" />
       </g>
 
-      {/* Stepped carved cornice bar */}
-      <rect x="14" y="62" width="892" height="12" fill="#2F1E14" stroke="#1E120B" strokeWidth="1.4" />
-      <rect x="24" y="74" width="872" height="36" fill="#3A261A" stroke="#1E120B" strokeWidth="1.4" />
-      <rect x="24" y="74" width="872" height="36" fill="url(#brassJali)" />
+      {/* Layered Ivory & Gold Cornice Moulding */}
+      <rect x="10" y="64" width="900" height="12" fill="#FFFFFF" stroke="#C49A4D" strokeWidth="1.5" />
+      <rect x="20" y="76" width="880" height="38" fill="url(#ivoryCrownGrad)" stroke="#C49A4D" strokeWidth="1.5" />
+      <rect x="20" y="76" width="880" height="38" fill="url(#goldLattice)" />
 
-      {/* Engraved Brass Corner Rosettes */}
-      {[62, 858].map((cx) => (
-        <g key={cx} transform={`translate(${cx}, 92)`}>
-          <polygon points="0,-10 10,0 0,10 -10,0" fill="#24160E" stroke="#C49A4D" strokeWidth="1" />
+      {/* Engraved gold corner medallions */}
+      {[58, 862].map((cx) => (
+        <g key={cx} transform={`translate(${cx}, 95)`}>
+          <polygon points="0,-10 10,0 0,10 -10,0" fill="#FFFFFF" stroke="#C49A4D" strokeWidth="1.1" />
           <circle r="3" fill="#FF5E1F" />
         </g>
       ))}
 
-      {/* Central Brass Nameplate showing active Satellite Face */}
-      <rect x="210" y="79" width="500" height="26" fill="#F4EFE5" stroke="#C49A4D" strokeWidth="1.2" />
+      {/* Central Ivory & Gold Engraved Title Plaque */}
+      <rect x="190" y="82" width="540" height="26" fill="#FFFFFF" stroke="#C49A4D" strokeWidth="1.2" />
+      <rect x="194" y="86" width="532" height="18" fill="none" stroke="#E6D8BC" strokeWidth="0.8" />
       <text
         x="460"
-        y="95.5"
+        y="99"
         textAnchor="middle"
-        fontSize="11.5"
+        fontSize="11"
         fontWeight="600"
-        letterSpacing="2.2"
+        letterSpacing="2"
         fontFamily="var(--font-eb-garamond), Georgia, serif"
-        fill="#24160E"
+        fill="#242424"
       >
-        {`VEGAPUNK'S DRAWERS · ${activeFaceName.toUpperCase()} (${activeFaceSubtitle.toUpperCase()})`}
+        {`${activeFaceName.toUpperCase()} · ${activeFaceSubtitle.toUpperCase()}`}
       </text>
     </svg>
   );
@@ -120,27 +125,27 @@ export function AlmirahPlinth({
   return (
     <svg
       viewBox="0 0 920 58"
-      className="mx-auto h-auto w-full max-w-[820px] select-none"
+      className="mx-auto h-auto w-full max-w-[850px] select-none"
       role="group"
-      aria-label="Carved walnut plinth pedestal of Vegapunk's Drawers"
+      aria-label="Ivory and antique gold pedestal plinth"
     >
-      {/* Floor ground shadow */}
-      <ellipse cx="460" cy="50" rx="400" ry="7" fill="#24160E" opacity="0.16" />
+      {/* Warm neutral floor shadow */}
+      <ellipse cx="460" cy="50" rx="410" ry="7" fill="#A67C2E" opacity="0.14" />
 
-      {/* Carved stepped walnut pedestal */}
-      <rect x="28" y="0" width="864" height="12" fill="#4A3122" stroke="#1E120B" strokeWidth="1.3" />
-      <rect x="14" y="12" width="892" height="20" fill="#2F1E14" stroke="#1E120B" strokeWidth="1.5" />
-      <line x1="28" y1="22" x2="892" y2="22" stroke="#C49A4D" strokeWidth="0.9" strokeDasharray="6 5" opacity="0.85" />
+      {/* Substantial stepped ivory plinth */}
+      <rect x="26" y="0" width="868" height="12" fill="#FFFFFF" stroke="#C49A4D" strokeWidth="1.4" />
+      <rect x="12" y="12" width="896" height="20" fill="#F4EFE5" stroke="#C49A4D" strokeWidth="1.5" />
+      <line x1="28" y1="22" x2="892" y2="22" stroke="#C49A4D" strokeWidth="0.9" strokeDasharray="6 5" />
 
-      {/* Three turned walnut feet with brass collars */}
-      {[58, 438, 818].map((x) => (
+      {/* Elegant turned ivory & gold feet */}
+      {[56, 438, 820].map((x) => (
         <g key={x}>
-          <rect x={x} y="32" width="44" height="15" rx="4" fill="#24160E" stroke="#1E120B" strokeWidth="1" />
-          <line x1={x + 5} y1="36" x2={x + 39} y2="36" stroke="#C49A4D" strokeWidth="1.4" />
+          <rect x={x} y="32" width="44" height="15" rx="5" fill="#EFE5D2" stroke="#C49A4D" strokeWidth="1.3" />
+          <line x1={x + 6} y1="39" x2={x + 38} y2="39" stroke="#A67C2E" strokeWidth="1.2" />
         </g>
       ))}
 
-      {/* Hidden brass keyhole in center apron */}
+      {/* Subtle brass keyhole (Easter egg) */}
       <g
         transform="translate(460, 22)"
         role="button"
@@ -162,11 +167,11 @@ export function AlmirahPlinth({
           height="14"
           rx="3"
           fill={secretFound ? "#FF5E1F" : "#C49A4D"}
-          stroke="#1E120B"
+          stroke="#A67C2E"
           strokeWidth="1"
         />
-        <circle cx="0" cy="-1.2" r="2.3" fill="#1E120B" />
-        <polygon points="-1.4,-1 1.4,-1 2.1,4 -2.1,4" fill="#1E120B" />
+        <circle cx="0" cy="-1.2" r="2.3" fill="#FFFFFF" />
+        <polygon points="-1.4,-1 1.4,-1 2.1,4 -2.1,4" fill="#FFFFFF" />
       </g>
     </svg>
   );

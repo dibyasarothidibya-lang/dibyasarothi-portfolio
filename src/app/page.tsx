@@ -8,7 +8,7 @@ import {
 } from "@/components/OnePagePortfolioClient";
 import { VerificationMachine } from "@/components/interactions/VerificationMachine";
 import { ScraperFreeContact } from "@/components/ScraperFreeContact";
-import { RevolvingAlmirah } from "@/components/almirah/RevolvingAlmirah";
+import { GrandAlmirah } from "@/components/revolving-almirah/GrandAlmirah";
 import { SurpriseMe } from "@/components/interactions/SurpriseMe";
 import { VisitorJourneys } from "@/components/interactions/VisitorJourneys";
 import { SECTION_COPY } from "@/data/sectionCopy";
@@ -92,9 +92,19 @@ export default function HomePage() {
 
   return (
     <div id="top" style={{ background: "var(--color-background)" }}>
-      {/* 01 — HERO (WHITE PRIMARY CANVAS) */}
+      {/* 01 — HERO (PHOTO ON LEFT, INTRO + RESUME PDF ON RIGHT) */}
       <section className="ds-section border-b" style={{ borderColor: "var(--color-border)" }}>
         <div className="ds-container grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <div className="lg:col-span-5 lg:flex lg:justify-start">
+            <div className="ds-media w-full max-w-[360px]">
+              <img
+                src={SITE_PROFILE.portrait}
+                alt="Dibya Sarothi Simanta"
+                className="aspect-[4/5] w-full object-cover object-[50%_20%]"
+              />
+            </div>
+          </div>
+
           <div className="min-w-0 lg:col-span-7">
             <p className="technical-label" style={{ color: "var(--color-muted)" }}>
               {SITE_PROFILE.name} · {SITE_PROFILE.location}
@@ -106,26 +116,24 @@ export default function HomePage() {
               Backend engineering, data infrastructure, Rust and Python systems, and applied AI—built in Dhaka, Bangladesh.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-4">
+            <div className="mt-9 flex flex-wrap items-center gap-3.5">
               <a href="#work" className="btn-primary">
                 See the work
               </a>
-              <a href="#principles" className="btn-secondary">
+              <a
+                href="/Dibya-Sarothi-Simanta-Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
+              >
+                Resume (PDF) <ArrowUpRight className="h-4 w-4" style={{ color: "var(--color-accent)" }} />
+              </a>
+              <a href="#principles" className="btn-text ml-1">
                 How I think
               </a>
-              <a href="#contact" className="btn-text ml-2">
+              <a href="#contact" className="btn-text ml-1">
                 Contact
               </a>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 lg:flex lg:justify-end">
-            <div className="ds-media w-full max-w-[360px]">
-              <img
-                src={SITE_PROFILE.portrait}
-                alt="Dibya Sarothi Simanta"
-                className="aspect-[4/5] w-full object-cover object-[50%_20%]"
-              />
             </div>
           </div>
         </div>
@@ -142,7 +150,7 @@ export default function HomePage() {
             <p className="type-editorial-intro mt-2">{SECTION_COPY.atlas.intro}</p>
           </div>
           <VisitorJourneys />
-          <RevolvingAlmirah />
+          <GrandAlmirah />
           <SurpriseMe />
         </div>
       </section>

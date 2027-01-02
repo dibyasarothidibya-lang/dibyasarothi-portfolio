@@ -1,9 +1,9 @@
 export const SECTION_COPY = {
   atlas: {
     eyebrow: "Interactive Exhibition · Plate I",
-    heading: "Vegapunk's Drawers",
+    heading: "The Grand Curiosity Cabinet",
     intro:
-      "Four faces, one collection; turn the cabinet and discover a different department of the workshop — Stella, Shaka, Lilith, and Pythagoras.",
+      "Four faces, twenty-four contrivances, and a workshop of curious discoveries. Open the double doors or turn the ivory-and-gold almirah.",
   },
   cabinet: {
     eyebrow: "Portfolio Catalogue",

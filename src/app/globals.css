@@ -426,28 +426,28 @@
   transform-origin: center;
 }
 
-/* True 3D Revolving Indo-Victorian Almirah (Vegapunk's Drawers) */
+/* True 3D Revolving Ivory-and-Gold Grand Victorian Almirah */
 .almirah-stage {
   --almirah-w: 320px;
   --almirah-z: 160px;
-  --almirah-h: 590px;
-  perspective: 1800px;
+  --almirah-h: 640px;
+  perspective: 1900px;
   perspective-origin: 50% 42%;
 }
 @media (min-width: 640px) {
   .almirah-stage {
-    --almirah-w: 560px;
-    --almirah-z: 280px;
-    --almirah-h: 520px;
-    perspective: 2200px;
+    --almirah-w: 580px;
+    --almirah-z: 290px;
+    --almirah-h: 560px;
+    perspective: 2400px;
   }
 }
 @media (min-width: 1024px) {
   .almirah-stage {
-    --almirah-w: 780px;
-    --almirah-z: 390px;
-    --almirah-h: 500px;
-    perspective: 2600px;
+    --almirah-w: 820px;
+    --almirah-z: 410px;
+    --almirah-h: 530px;
+    perspective: 2800px;
   }
 }
 .almirah-prism {
@@ -463,18 +463,50 @@
   inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  overflow-y: auto;
-  background: #3A261A;
-  border: 2px solid #24160E;
+  background: #FAF6EE;
+  border: 2px solid #C49A4D;
   box-shadow:
-    inset 0 0 0 3px #5E3F2B,
-    inset 0 0 0 4px rgba(196, 154, 77, 0.45),
-    0 22px 48px -22px rgba(36, 22, 14, 0.45);
+    inset 0 0 0 4px #FFFFFF,
+    inset 0 0 0 6px #E6D8BC,
+    0 24px 54px -24px rgba(130, 96, 38, 0.28);
 }
 .almirah-face-0 { transform: rotateY(0deg) translateZ(var(--almirah-z)); }
 .almirah-face-1 { transform: rotateY(90deg) translateZ(var(--almirah-z)); }
 .almirah-face-2 { transform: rotateY(180deg) translateZ(var(--almirah-z)); }
 .almirah-face-3 { transform: rotateY(270deg) translateZ(var(--almirah-z)); }
+
+/* Hinged Double Doors */
+.almirah-doors-layer {
+  perspective: 1800px;
+  transform-style: preserve-3d;
+}
+.almirah-door-left,
+.almirah-door-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7F1E5 55%, #EFE6D5 100%);
+  border: 1.5px solid #C49A4D;
+  box-shadow: inset 0 0 0 5px #FAF6EE, inset 0 0 0 7px rgba(196, 154, 77, 0.5);
+  transition: transform 780ms cubic-bezier(0.22, 1, 0.36, 1);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.almirah-door-left {
+  left: 0;
+  transform-origin: left center;
+}
+.almirah-door-right {
+  right: 0;
+  transform-origin: right center;
+}
+.almirah-door-left.is-open {
+  transform: rotateY(-108deg);
+}
+.almirah-door-right.is-open {
+  transform: rotateY(108deg);
+}
 .almirah-bay {
   transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 260ms ease;
 }
