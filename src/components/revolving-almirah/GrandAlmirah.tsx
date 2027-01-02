@@ -296,13 +296,13 @@ export function GrandAlmirah() {
           </figure>
         </div>
 
-        <div className="mx-auto flex flex-col items-center lg:grid lg:grid-cols-[155px_minmax(0,1fr)_155px] lg:items-end lg:gap-5 xl:grid-cols-[185px_minmax(0,1fr)_185px] xl:gap-8">
-          {/* LEFT GUARDIAN: Stationary White-Marble Nataraja (Lord Shiva) */}
-          <figure className="pointer-events-none hidden w-full flex-col items-center justify-end pb-3 lg:flex">
+        <div className="mx-auto flex flex-col items-center lg:grid lg:grid-cols-[210px_minmax(0,1fr)_210px] lg:items-end lg:gap-4 xl:grid-cols-[260px_minmax(0,1fr)_260px] xl:gap-5">
+          {/* LEFT GUARDIAN: Full-Height White-Marble Nataraja (Lord Shiva) */}
+          <figure className="pointer-events-none hidden w-full flex-col items-center justify-end pb-1 lg:flex">
             <img
               src="/images/sculptures/shiva-marble.jpg?v=2"
               alt="White marble Nataraja sculpture of Lord Shiva"
-              className="h-[340px] w-full object-contain object-bottom mix-blend-multiply xl:h-[390px]"
+              className="h-[465px] w-full object-contain object-bottom mix-blend-multiply xl:h-[520px]"
             />
             <figcaption
               className="mt-2 border-t pt-1.5 text-center font-serif text-[12px] italic tracking-[0.02em]"
@@ -312,8 +312,8 @@ export function GrandAlmirah() {
             </figcaption>
           </figure>
 
-          {/* CENTERPIECE: Revolving Ivory-and-Gold Grand Victorian Almirah (isolated column — never overlaps!) */}
-          <div className="w-full min-w-0 overflow-hidden px-1">
+          {/* CENTERPIECE: Revolving Ivory-and-Gold Grand Victorian Almirah (full hinges visible, zero clip!) */}
+          <div className="w-full min-w-0 px-2">
             <AlmirahCrown
               activeFaceName={`${activeFace.numeral} — ${activeFace.title}`}
               activeFaceSubtitle={activeFace.satellite}
@@ -557,12 +557,12 @@ export function GrandAlmirah() {
             />
           </div>
 
-          {/* RIGHT GUARDIAN: Stationary White-Marble Seated Lord Vishnu */}
-          <figure className="pointer-events-none hidden w-full flex-col items-center justify-end pb-3 lg:flex">
+          {/* RIGHT GUARDIAN: Full-Height White-Marble Seated Lord Vishnu */}
+          <figure className="pointer-events-none hidden w-full flex-col items-center justify-end pb-1 lg:flex">
             <img
               src="/images/sculptures/vishnu-marble.jpg?v=2"
               alt="White marble seated sculpture of Lord Vishnu"
-              className="h-[340px] w-full object-contain object-bottom mix-blend-multiply xl:h-[390px]"
+              className="h-[465px] w-full object-contain object-bottom mix-blend-multiply xl:h-[520px]"
             />
             <figcaption
               className="mt-2 border-t pt-1.5 text-center font-serif text-[12px] italic tracking-[0.02em]"
