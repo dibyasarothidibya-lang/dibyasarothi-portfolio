@@ -14,6 +14,8 @@ export function CuriosityCabinet() {
   const [openSlug, setOpenSlug] = useState<string | null>(null);
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
   const [secretFound, setSecretFound] = useState(false);
+  const [lensActive, setLensActive] = useState(false);
+  const [blueprintOpen, setBlueprintOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement | null>(null);
 
   const activeExhibit = openSlug
@@ -101,9 +103,13 @@ export function CuriosityCabinet() {
           openSlug={openSlug}
           hoveredSlug={hoveredSlug}
           secretFound={secretFound}
+          lensActive={lensActive}
+          blueprintOpen={blueprintOpen}
           onSelect={openExhibit}
           onHover={setHoveredSlug}
           onToggleSecret={() => setSecretFound((v) => !v)}
+          onToggleLens={() => setLensActive((v) => !v)}
+          onToggleBlueprint={() => setBlueprintOpen((v) => !v)}
         />
       </div>
 
@@ -163,6 +169,74 @@ export function CuriosityCabinet() {
         })}
       </div>
 
+      {/* Magnifying Glass Annotation Reveal */}
+      {lensActive && (
+        <div
+          className="cab-panel-reveal flex flex-wrap items-center justify-between gap-3 border-t px-5 py-3.5 sm:px-7"
+          style={{ background: "#FAF8F4", borderColor: "#D7D4CE" }}
+        >
+          <p className="text-[13px]" style={{ color: "#242424" }}>
+            <span className="mr-2 font-mono text-[10px] uppercase tracking-[0.08em]" style={{ color: "#FF5E1F" }}>
+              Inspector&apos;s Note
+            </span>
+            Every apparatus in this cabinet shares one engineering principle: validate state deterministically before trusting downstream output.
+          </p>
+          <button
+            type="button"
+            onClick={() => setLensActive(false)}
+            className="font-mono text-[11px] uppercase tracking-[0.06em] underline"
+            style={{ color: "#242424" }}
+          >
+            Set down
+          </button>
+        </div>
+      )}
+
+      {/* Rolled Blueprint Architectural Schematic Reveal */}
+      {blueprintOpen && (
+        <div
+          className="cab-panel-reveal border-t px-5 py-5 sm:px-7"
+          style={{ background: "#FFFFFF", borderColor: "#38342F" }}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3">
+            <p className="technical-label" style={{ color: "#FF5E1F" }}>
+              Unrolled Blueprint · Recurring Three-Layer Architecture Pattern
+            </p>
+            <button
+              type="button"
+              onClick={() => setBlueprintOpen(false)}
+              className="font-mono text-[11px] uppercase tracking-[0.06em] underline"
+              style={{ color: "#242424" }}
+            >
+              Roll up
+            </button>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="border p-3.5" style={{ background: "#F4EFE5", borderColor: "#D7D4CE" }}>
+              <p className="font-mono text-[10px] uppercase tracking-[0.08em]" style={{ color: "#8C8780" }}>Layer 01</p>
+              <p className="mt-1 text-[14px] font-semibold" style={{ color: "#242424" }}>Strict Intake &amp; Auth</p>
+              <p className="mt-1 text-[12.5px]" style={{ color: "#505050" }}>
+                Schema validation, Argon2id / JWT / Firebase auth, rate limits, and client-side checks.
+              </p>
+            </div>
+            <div className="border p-3.5" style={{ background: "#FFF1E9", borderColor: "#FF5E1F" }}>
+              <p className="font-mono text-[10px] uppercase tracking-[0.08em]" style={{ color: "#FF5E1F" }}>Layer 02</p>
+              <p className="mt-1 text-[14px] font-semibold" style={{ color: "#242424" }}>Deterministic Boundary</p>
+              <p className="mt-1 text-[12.5px]" style={{ color: "#505050" }}>
+                PostgreSQL RLS, DGDA/openFDA lookup, Decimal ledger locks, and explicit unconfigured states.
+              </p>
+            </div>
+            <div className="border p-3.5" style={{ background: "#F4EFE5", borderColor: "#D7D4CE" }}>
+              <p className="font-mono text-[10px] uppercase tracking-[0.08em]" style={{ color: "#8C8780" }}>Layer 03</p>
+              <p className="mt-1 text-[14px] font-semibold" style={{ color: "#242424" }}>Async &amp; Guarded Output</p>
+              <p className="mt-1 text-[12.5px]" style={{ color: "#505050" }}>
+                ARQ/JobWorker background execution, Corrective RAG, and schema-checked responses.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Secret Plinth Keyhole Discovery Reveal */}
       {secretFound && (
         <div
@@ -190,7 +264,7 @@ export function CuriosityCabinet() {
       {activeExhibit && activeWork && (
         <div
           ref={panelRef}
-          className="border-t-2 bg-white"
+          className="cab-panel-reveal border-t-2 bg-white"
           style={{ borderColor: "#38342F" }}
           role="region"
           aria-label={`Opened exhibit: ${activeExhibit.name}`}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { CABINET_EXHIBITS } from "@/data/cabinetData";
 import { ExhibitArtwork } from "@/components/cabinet/svg/ExhibitArtwork";
 
@@ -7,9 +8,13 @@ interface CabinetSvgProps {
   openSlug: string | null;
   hoveredSlug: string | null;
   secretFound: boolean;
+  lensActive: boolean;
+  blueprintOpen: boolean;
   onSelect: (slug: string) => void;
   onHover: (slug: string | null) => void;
   onToggleSecret: () => void;
+  onToggleLens: () => void;
+  onToggleBlueprint: () => void;
 }
 
 const UPPER_POSITIONS = [
@@ -28,11 +33,26 @@ export function CabinetSvg({
   openSlug,
   hoveredSlug,
   secretFound,
+  lensActive,
+  blueprintOpen,
   onSelect,
   onHover,
   onToggleSecret,
+  onToggleLens,
+  onToggleBlueprint,
 }: CabinetSvgProps) {
-  const renderCompartment = (slug: string, x: number, y: number) => {
+  const [compassAngle, setCompassAngle] = useState(24);
+
+  const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const svgX = ((e.clientX - rect.left) / rect.width) * 1160;
+    const svgY = ((e.clientY - rect.top) / rect.height) * 764;
+    const rad = Math.atan2(svgY - 560, svgX - 78);
+    const deg = (rad * 180) / Math.PI + 90;
+    setCompassAngle(deg);
+  };
+
+  const renderCompartment = (slug: string, x: number, y: number, idx: number) => {
     const exhibit = CABINET_EXHIBITS.find((e) => e.slug === slug)!;
     const isOpen = openSlug === slug;
     const isHovered = hoveredSlug === slug;
@@ -92,9 +112,9 @@ export function CabinetSvg({
             width="228"
             height="186"
             fill="#FFFFFF"
-            stroke="#B58B4C"
-            strokeWidth="0.7"
-            opacity="0.9"
+            stroke={isOpen || isHovered ? "#FF5E1F" : "#B58B4C"}
+            strokeWidth="0.75"
+            opacity="0.92"
           />
 
           {/* Glass Display Vitrine Window */}
@@ -107,11 +127,26 @@ export function CabinetSvg({
             stroke="#242424"
             strokeWidth="0.9"
           />
-          {/* Subtle diagonal glass reflection line */}
+
+          {/* Subtle animated glass shimmer reflection (clipped to window) */}
+          <g clipPath="url(#vitrineClip)" pointerEvents="none">
+            <rect
+              x="0"
+              y="0"
+              width="34"
+              height="150"
+              fill="#FFFFFF"
+              transform="skewX(-22)"
+              className="cab-glass-sheen"
+              style={{ animationDelay: `${idx * 1.9}s` }}
+            />
+          </g>
+
+          {/* Static corner glass highlight */}
           <path
             d="M 18 14 L 46 14 L 18 42 Z"
             fill="#FFFFFF"
-            opacity="0.55"
+            opacity="0.52"
             pointerEvents="none"
           />
 
@@ -156,7 +191,7 @@ export function CabinetSvg({
             fill={isOpen ? "#FF5E1F" : "#8C8780"}
             letterSpacing="0.8"
           >
-            {`DRAWER 0${CABINET_EXHIBITS.findIndex((e) => e.slug === slug) + 1} · ${exhibit.numeral}`}
+            {`DRAWER 0${idx + 1} · ${exhibit.numeral}`}
           </text>
           <text
             x="22"
@@ -186,7 +221,7 @@ export function CabinetSvg({
           </g>
         </g>
 
-        {/* Subtle active highlight halo */}
+        {/* Active dashed inspection frame */}
         {isOpen && (
           <rect
             x="-3"
@@ -198,7 +233,7 @@ export function CabinetSvg({
             stroke="#FF5E1F"
             strokeWidth="1"
             strokeDasharray="4 4"
-            opacity="0.8"
+            opacity="0.85"
             pointerEvents="none"
           />
         )}
@@ -209,15 +244,16 @@ export function CabinetSvg({
   return (
     <svg
       id="CuriosityCabinet"
-      viewBox="0 0 980 690"
+      viewBox="0 0 1160 764"
       className="h-auto w-full select-none"
       role="group"
-      aria-label="Interactive Victorian Curiosity Cabinet housing six software engineering exhibits"
+      aria-label="Interactive Victorian Curiosity Cabinet exhibition housing six software engineering exhibits and workshop instruments"
+      onPointerMove={handlePointerMove}
     >
       <defs>
-        <pattern id="cabPaperGrain" width="16" height="16" patternUnits="userSpaceOnUse">
+        <pattern id="cabPaperGrain" width="18" height="18" patternUnits="userSpaceOnUse">
           <circle cx="2" cy="2" r="0.55" fill="#38342F" fillOpacity="0.06" />
-          <path d="M 0 16 L 16 0" stroke="#38342F" strokeWidth="0.25" strokeOpacity="0.05" />
+          <path d="M 0 18 L 18 0" stroke="#38342F" strokeWidth="0.22" strokeOpacity="0.045" />
         </pattern>
         <linearGradient id="cabBodyGrad" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#FFFFFF" />
@@ -227,203 +263,398 @@ export function CabinetSvg({
           <stop offset="0%" stopColor="#F7F6F3" />
           <stop offset="100%" stopColor="#E7E5E1" />
         </linearGradient>
+        <clipPath id="vitrineClip">
+          <rect x="9" y="9" width="220" height="132" />
+        </clipPath>
       </defs>
 
-      {/* Canvas backdrop */}
-      <rect width="980" height="690" fill="#F7F6F3" />
-      <rect width="980" height="690" fill="url(#cabPaperGrain)" />
+      {/* Exhibition Paper Backdrop */}
+      <rect width="1160" height="764" fill="#F7F6F3" />
+      <rect width="1160" height="764" fill="url(#cabPaperGrain)" />
 
-      {/* Ground shadow beneath turned feet */}
-      <ellipse cx="490" cy="664" rx="408" ry="11" fill="#242424" opacity="0.09" />
-
-      {/* Architectural Annotation Layer (subtle scientific engraving ticks) */}
-      <g id="AnnotationLayer" stroke="#8C8780" strokeWidth="0.6" opacity="0.5">
-        <line x1="22" y1="146" x2="48" y2="146" />
-        <line x1="22" y1="628" x2="48" y2="628" />
-        <line x1="30" y1="146" x2="30" y2="628" strokeDasharray="3 4" />
-        <text
-          x="22"
-          y="390"
-          fontSize="7"
-          fontFamily="var(--font-ibm-plex-mono), monospace"
-          fill="#8C8780"
-          transform="rotate(-90 22 390)"
-          textAnchor="middle"
-          letterSpacing="1.2"
-        >
-          ELEVATION · PLATE I
-        </text>
-        <line x1="932" y1="174" x2="958" y2="174" />
-        <line x1="932" y1="600" x2="958" y2="600" />
-        <line x1="950" y1="174" x2="950" y2="600" strokeDasharray="3 4" />
-        <text
-          x="958"
-          y="390"
-          fontSize="7"
-          fontFamily="var(--font-ibm-plex-mono), monospace"
-          fill="#8C8780"
-          transform="rotate(90 958 390)"
-          textAnchor="middle"
-          letterSpacing="1.2"
-        >
-          SCALE 1 : 1 · MMXXVI
-        </text>
+      {/* Faint radial scientific engraving arcs behind cabinet */}
+      <g stroke="#8C8780" fill="none" strokeWidth="0.5" opacity="0.22" pointerEvents="none">
+        <circle cx="580" cy="390" r="340" strokeDasharray="3 7" />
+        <circle cx="580" cy="390" r="415" />
       </g>
 
-      {/* Top Cornice & Stepped Pediment */}
-      <g id="TopCornice">
-        {/* Central pediment arch */}
-        <path
-          d="M 330 88 Q 490 8 650 88 Z"
-          fill="url(#cabCorniceGrad)"
-          stroke="#242424"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M 358 84 Q 490 24 622 84"
-          fill="none"
-          stroke="#B58B4C"
-          strokeWidth="1"
-        />
-        {/* Crown horizontal mouldings */}
-        <rect x="64" y="88" width="852" height="16" fill="#FFFFFF" stroke="#242424" strokeWidth="1.5" />
-        <rect x="74" y="104" width="832" height="10" fill="#E7E5E1" stroke="#242424" strokeWidth="1.1" />
-        <rect x="82" y="114" width="816" height="32" fill="#F4EFE5" stroke="#242424" strokeWidth="1.3" />
-      </g>
-
-      {/* Engraved Header Plaque */}
-      <g id="EngravedHeader">
-        <rect x="278" y="119" width="424" height="22" fill="#FFFFFF" stroke="#242424" strokeWidth="0.9" />
-        <text
-          x="490"
-          y="133.5"
-          textAnchor="middle"
-          fontSize="10"
-          letterSpacing="2.2"
-          fontFamily="var(--font-eb-garamond), Georgia, serif"
-          fill="#242424"
-          fontWeight="600"
-        >
-          CABINET OF CURIOSITIES · SIX APPARATUS
-        </text>
-      </g>
-
-      {/* Main Cabinet Frame */}
-      <g id="CabinetFrame">
-        <rect
-          x="82"
-          y="146"
-          width="816"
-          height="482"
-          fill="url(#cabBodyGrad)"
-          stroke="#242424"
-          strokeWidth="1.6"
-        />
-        {/* Lower plinth base */}
-        <rect x="66" y="628" width="848" height="20" fill="#E7E5E1" stroke="#242424" strokeWidth="1.5" />
-        <rect x="76" y="633" width="828" height="10" fill="none" stroke="#8C8780" strokeWidth="0.7" />
-        {/* Turned bun feet */}
-        <rect x="108" y="648" width="44" height="14" rx="4" fill="#38342F" stroke="#242424" strokeWidth="1" />
-        <rect x="828" y="648" width="44" height="14" rx="4" fill="#38342F" stroke="#242424" strokeWidth="1" />
-        <rect x="468" y="648" width="44" height="14" rx="4" fill="#38342F" stroke="#242424" strokeWidth="1" />
-      </g>
-
-      {/* Ornamental Details (Pilasters, Mouldings, Corner Rosettes) */}
-      <g id="OrnamentalDetails">
-        {/* Left & Right fluted pilasters */}
-        <rect x="86" y="146" width="16" height="482" fill="#F4EFE5" stroke="#242424" strokeWidth="0.9" />
-        <line x1="92" y1="154" x2="92" y2="620" stroke="#8C8780" strokeWidth="0.6" />
-        <line x1="96" y1="154" x2="96" y2="620" stroke="#8C8780" strokeWidth="0.6" />
-
-        <rect x="878" y="146" width="16" height="482" fill="#F4EFE5" stroke="#242424" strokeWidth="0.9" />
-        <line x1="884" y1="154" x2="884" y2="620" stroke="#8C8780" strokeWidth="0.6" />
-        <line x1="888" y1="154" x2="888" y2="620" stroke="#8C8780" strokeWidth="0.6" />
-
-        {/* Vertical divider stiles between compartments */}
-        <rect x="352" y="146" width="12" height="482" fill="#E7E5E1" stroke="#242424" strokeWidth="0.8" />
-        <rect x="614" y="146" width="12" height="482" fill="#E7E5E1" stroke="#242424" strokeWidth="0.8" />
-
-        {/* Mid-shelf carved horizontal rail */}
-        <rect x="82" y="380" width="816" height="14" fill="#E7E5E1" stroke="#242424" strokeWidth="1.2" />
-        <line x1="82" y1="387" x2="898" y2="387" stroke="#B58B4C" strokeWidth="1" />
-
-        {/* Decorative diamond escutcheons along mid-rail */}
-        {[227, 490, 751].map((cx) => (
-          <polygon
-            key={cx}
-            points={`${cx},382 ${cx + 5},387 ${cx},392 ${cx - 5},387`}
-            fill="#FF5E1F"
-            stroke="#242424"
-            strokeWidth="0.8"
-          />
+      {/* Ornamental Outer Architectural Exhibition Frame */}
+      <g id="ExhibitionFrame" pointerEvents="none">
+        <rect x="14" y="14" width="1132" height="736" fill="none" stroke="#38342F" strokeWidth="1.2" />
+        <rect x="20" y="20" width="1120" height="724" fill="none" stroke="#B58B4C" strokeWidth="0.7" opacity="0.75" />
+        {/* Delicate corner bracket flourishes */}
+        {[
+          "M 20 44 V 20 H 44 M 26 26 L 36 36",
+          "M 1116 20 H 1140 V 44 M 1134 26 L 1124 36",
+          "M 20 720 V 744 H 44 M 26 738 L 36 728",
+          "M 1116 744 H 1140 V 720 M 1134 738 L 1124 728",
+        ].map((d, i) => (
+          <path key={i} d={d} fill="none" stroke="#38342F" strokeWidth="1.1" />
         ))}
       </g>
 
-      {/* Mechanical Elements (Rotating Pediment Astrolabe + Hidden Secret Keyhole) */}
-      <g id="MechanicalElements">
-        {/* Rotating brass astrolabe compass in the pediment */}
-        <g transform="translate(490, 56)">
-          <circle r="21" fill="#FFFFFF" stroke="#242424" strokeWidth="1.3" />
-          <circle r="17" fill="none" stroke="#B58B4C" strokeWidth="1" strokeDasharray="3 2.5" className="cab-spin-slow" />
-          <circle r="11" fill="none" stroke="#242424" strokeWidth="0.7" />
-          <polygon points="0,-16 3,0 0,16 -3,0" fill="#FF5E1F" opacity="0.9" className="cab-spin-slow" />
-          <circle r="2.8" fill="#242424" />
-        </g>
+      {/* Formal Museum Title Plaque (above cabinet) */}
+      <g id="MuseumTitlePlaque">
+        <rect x="372" y="29" width="416" height="44" fill="#FFFFFF" stroke="#38342F" strokeWidth="1" />
+        <rect x="376" y="33" width="408" height="36" fill="none" stroke="#B58B4C" strokeWidth="0.6" />
+        <text
+          x="580"
+          y="48"
+          textAnchor="middle"
+          fontSize="13.5"
+          fontWeight="600"
+          letterSpacing="2.6"
+          fontFamily="var(--font-eb-garamond), Georgia, serif"
+          fill="#242424"
+        >
+          THE CURIOSITY CABINET
+        </text>
+        <text
+          x="580"
+          y="63"
+          textAnchor="middle"
+          fontSize="7"
+          letterSpacing="1.3"
+          fontFamily="var(--font-ibm-plex-mono), monospace"
+          fill="#8C8780"
+        >
+          PLATE I · A COLLECTION OF ENGINEERING APPARATUS · EST. MMXXVII
+        </text>
+      </g>
 
-        {/* Tiny discoverable secret keyhole in the plinth */}
+      {/* LEFT MARGIN — Scientific Annotations + Two Interactive Instruments */}
+      <g id="LeftWorkshopMargin">
+        {/* Leader line annotations */}
+        <g stroke="#8C8780" strokeWidth="0.6" fill="none" opacity="0.65" pointerEvents="none">
+          <path d="M 140 312 H 198" strokeDasharray="2 3" />
+          <circle cx="198" cy="312" r="2" fill="#FF5E1F" stroke="none" />
+          <path d="M 140 520 H 198" strokeDasharray="2 3" />
+          <circle cx="198" cy="520" r="2" fill="#287A58" stroke="none" />
+        </g>
+        <text x="134" y="309" textAnchor="end" fontSize="6.8" fontFamily="var(--font-ibm-plex-mono), monospace" fill="#505050">
+          EXHIBIT I
+        </text>
+        <text x="134" y="319" textAnchor="end" fontSize="6.2" fontFamily="var(--font-ibm-plex-mono), monospace" fill="#8C8780">
+          VERIFICATION
+        </text>
+        <text x="134" y="517" textAnchor="end" fontSize="6.8" fontFamily="var(--font-ibm-plex-mono), monospace" fill="#505050">
+          EXHIBIT IV
+        </text>
+        <text x="134" y="527" textAnchor="end" fontSize="6.2" fontFamily="var(--font-ibm-plex-mono), monospace" fill="#8C8780">
+          DATA &amp; RECORDS
+        </text>
+
+        {/* Interactive Instrument 1: Hanging Magnifying Glass */}
         <g
-          transform="translate(490, 638)"
+          transform="translate(78, 198)"
           role="button"
           tabIndex={0}
-          aria-label="Inspect hidden keyhole in cabinet plinth"
-          onClick={onToggleSecret}
+          aria-label="Inspect hanging magnifying glass"
+          onClick={onToggleLens}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
-              onToggleSecret();
+              onToggleLens();
+            }
+          }}
+          style={{ cursor: "pointer", outline: "none" }}
+        >
+          <line x1="0" y1="-58" x2="0" y2="-28" stroke="#38342F" strokeWidth="0.9" strokeDasharray="2 2" />
+          <circle cx="0" cy="-26" r="2.5" fill="#B58B4C" stroke="#242424" strokeWidth="0.7" />
+          <circle
+            cx="0"
+            cy="0"
+            r="26"
+            fill={lensActive ? "#FFF1E9" : "#FFFFFF"}
+            fillOpacity={lensActive ? 0.92 : 0.72}
+            stroke={lensActive ? "#FF5E1F" : "#38342F"}
+            strokeWidth="2.2"
+          />
+          <circle cx="0" cy="0" r="21" fill="none" stroke="#B58B4C" strokeWidth="0.9" />
+          <path d="M -11 -10 A 15 15 0 0 1 6 -14" fill="none" stroke="#FFFFFF" strokeWidth="2" />
+          <line x1="0" y1="26" x2="0" y2="54" stroke="#38342F" strokeWidth="5" strokeLinecap="round" />
+          <line x1="0" y1="26" x2="0" y2="54" stroke="#B58B4C" strokeWidth="1.6" strokeLinecap="round" />
+          <text x="0" y="70" textAnchor="middle" fontSize="6.5" fontFamily="var(--font-ibm-plex-mono), monospace" fill={lensActive ? "#FF5E1F" : "#8C8780"}>
+            {lensActive ? "LENS ACTIVE" : "MAGNIFIER"}
+          </text>
+        </g>
+
+        {/* Interactive Instrument 2: Pointer-Tracking Scientific Compass */}
+        <g transform="translate(78, 594)">
+          <circle r="30" fill="#FFFFFF" stroke="#38342F" strokeWidth="1.4" />
+          <circle r="25" fill="none" stroke="#B58B4C" strokeWidth="0.9" strokeDasharray="2 3" />
+          <text x="0" y="-17" textAnchor="middle" fontSize="6" fontFamily="var(--font-ibm-plex-mono), monospace" fill="#38342F">N</text>
+          <text x="0" y="21" textAnchor="middle" fontSize="6" fontFamily="var(--font-ibm-plex-mono), monospace" fill="#8C8780">S</text>
+          <text x="19" y="2" textAnchor="middle" fontSize="6" fontFamily="var(--font-ibm-plex-mono), monospace" fill="#8C8780">E</text>
+          <text x="-19" y="2" textAnchor="middle" fontSize="6" fontFamily="var(--font-ibm-plex-mono), monospace" fill="#8C8780">W</text>
+          <g style={{ transform: `rotate(${compassAngle}deg)`, transition: "transform 160ms ease-out" }}>
+            <polygon points="0,-19 3.2,0 0,3 -3.2,0" fill="#FF5E1F" stroke="#242424" strokeWidth="0.6" />
+            <polygon points="0,19 3.2,0 0,-3 -3.2,0" fill="#38342F" stroke="#242424" strokeWidth="0.6" />
+          </g>
+          <circle r="2.5" fill="#B58B4C" stroke="#242424" strokeWidth="0.6" />
+          <text x="0" y="45" textAnchor="middle" fontSize="6.5" fontFamily="var(--font-ibm-plex-mono), monospace" fill="#8C8780">
+            COMPASS
+          </text>
+        </g>
+      </g>
+
+      {/* RIGHT MARGIN — Scientific Annotations + Interactive Rolled Blueprint */}
+      <g id="RightWorkshopMargin">
+        <g stroke="#8C8780" strokeWidth="0.6" fill="none" opacity="0.65" pointerEvents="none">
+          <path d="M 962 312 H 1020" strokeDasharray="2 3" />
+          <circle cx="962" cy="312" r="2" fill="#287A58" stroke="none" />
+          <path d="M 962 520 H 1020" strokeDasharray="2 3" />
+          <circle cx="962" cy="520" r="2" fill="#FF5E1F" stroke="none" />
+        </g>
+        <text x="1026" y="309" fontSize="6.8" fontFamily="var(--font-ibm-plex-mono), monospace" fill="#505050">
+          EXHIBIT III
+        </text>
+        <text x="1026" y="319" fontSize="6.2" fontFamily="var(--font-ibm-plex-mono), monospace" fill="#8C8780">
+          SIGNALS
+        </text>
+        <text x="1026" y="517" fontSize="6.8" fontFamily="var(--font-ibm-plex-mono), monospace" fill="#505050">
+          EXHIBIT VI
+        </text>
+        <text x="1026" y="527" fontSize="6.2" fontFamily="var(--font-ibm-plex-mono), monospace" fill="#8C8780">
+          COMMERCE
+        </text>
+
+        {/* Interactive Instrument 3: Rolled Engineering Blueprint */}
+        <g
+          transform="translate(1082, 412)"
+          role="button"
+          tabIndex={0}
+          aria-label="Open architectural blueprint schematic"
+          onClick={onToggleBlueprint}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              onToggleBlueprint();
             }
           }}
           style={{ cursor: "pointer", outline: "none" }}
         >
           <rect
-            x="-12"
-            y="-6"
-            width="24"
-            height="12"
-            rx="2"
-            fill={secretFound ? "#FF5E1F" : "#B58B4C"}
-            stroke="#242424"
-            strokeWidth="0.9"
+            x="-22"
+            y="-64"
+            width="44"
+            height="128"
+            rx="4"
+            fill={blueprintOpen ? "#FFF1E9" : "#F4EFE5"}
+            stroke={blueprintOpen ? "#FF5E1F" : "#38342F"}
+            strokeWidth="1.5"
           />
-          <circle cx="0" cy="-1.2" r="2.2" fill="#242424" />
-          <polygon points="-1.2,-1 1.2,-1 2,3.5 -2,3.5" fill="#242424" />
+          <ellipse cx="0" cy="-64" rx="22" ry="7" fill="#FFFFFF" stroke="#38342F" strokeWidth="1.2" />
+          <ellipse cx="0" cy="-64" rx="9" ry="3" fill="#E7E5E1" stroke="#38342F" strokeWidth="0.8" />
+          {/* Ribbon band tying the scroll */}
+          <rect x="-24" y="-8" width="48" height="14" fill="#FF5E1F" stroke="#242424" strokeWidth="0.9" />
+          <circle cx="0" cy="-1" r="4" fill="#B58B4C" stroke="#242424" strokeWidth="0.8" />
+          <line x1="-12" y1="-42" x2="12" y2="-42" stroke="#8C8780" strokeWidth="0.7" />
+          <line x1="-12" y1="-34" x2="8" y2="-34" stroke="#8C8780" strokeWidth="0.7" />
+          <line x1="-12" y1="26" x2="12" y2="26" stroke="#8C8780" strokeWidth="0.7" />
+          <line x1="-12" y1="34" x2="6" y2="34" stroke="#8C8780" strokeWidth="0.7" />
+          <text x="0" y="82" textAnchor="middle" fontSize="6.5" fontFamily="var(--font-ibm-plex-mono), monospace" fill={blueprintOpen ? "#FF5E1F" : "#8C8780"}>
+            {blueprintOpen ? "CLOSE PLAN" : "BLUEPRINT"}
+          </text>
+        </g>
+
+        {/* Small engraved brass plumb/caliper ornament above blueprint */}
+        <g transform="translate(1082, 200)" pointerEvents="none" opacity="0.85">
+          <line x1="0" y1="-26" x2="-16" y2="22" stroke="#38342F" strokeWidth="1.6" strokeLinecap="round" />
+          <line x1="0" y1="-26" x2="16" y2="22" stroke="#38342F" strokeWidth="1.6" strokeLinecap="round" />
+          <circle cx="0" cy="-26" r="4.5" fill="#B58B4C" stroke="#242424" strokeWidth="0.9" />
+          <path d="M -11 6 A 18 18 0 0 0 11 6" fill="none" stroke="#B58B4C" strokeWidth="1" />
         </g>
       </g>
 
-      {/* Upper Compartments (Exhibits I, II, III) */}
-      <g id="UpperCompartments">
-        {UPPER_POSITIONS.map((p) => renderCompartment(p.slug, p.x, p.y))}
+      {/* PRESERVED MAIN CABINET (Centered cleanly inside exhibition frame) */}
+      <g transform="translate(90, 56)">
+        {/* Ground shadow beneath turned feet */}
+        <ellipse cx="490" cy="664" rx="408" ry="11" fill="#242424" opacity="0.09" />
+
+        {/* Subtle idle brass pendulum swinging beneath cabinet center */}
+        <g transform="translate(490, 646)" pointerEvents="none">
+          <g className="cab-pendulum">
+            <line x1="0" y1="0" x2="0" y2="20" stroke="#B58B4C" strokeWidth="1.2" />
+            <circle cx="0" cy="21" r="4.2" fill="#B58B4C" stroke="#242424" strokeWidth="0.8" />
+          </g>
+        </g>
+
+        {/* Architectural Elevation Marks */}
+        <g id="AnnotationLayer" stroke="#8C8780" strokeWidth="0.6" opacity="0.45" pointerEvents="none">
+          <text
+            x="64"
+            y="390"
+            fontSize="6.5"
+            fontFamily="var(--font-ibm-plex-mono), monospace"
+            fill="#8C8780"
+            transform="rotate(-90 64 390)"
+            textAnchor="middle"
+            letterSpacing="1.1"
+          >
+            ELEVATION · FRONT
+          </text>
+          <text
+            x="916"
+            y="390"
+            fontSize="6.5"
+            fontFamily="var(--font-ibm-plex-mono), monospace"
+            fill="#8C8780"
+            transform="rotate(90 916 390)"
+            textAnchor="middle"
+            letterSpacing="1.1"
+          >
+            SCALE 1 : 1 · MMXXVII
+          </text>
+        </g>
+
+        {/* Top Cornice & Stepped Pediment */}
+        <g id="TopCornice">
+          <path
+            d="M 330 88 Q 490 8 650 88 Z"
+            fill="url(#cabCorniceGrad)"
+            stroke="#242424"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M 358 84 Q 490 24 622 84"
+            fill="none"
+            stroke="#B58B4C"
+            strokeWidth="1"
+          />
+          <rect x="64" y="88" width="852" height="16" fill="#FFFFFF" stroke="#242424" strokeWidth="1.5" />
+          <rect x="74" y="104" width="832" height="10" fill="#E7E5E1" stroke="#242424" strokeWidth="1.1" />
+          <rect x="82" y="114" width="816" height="32" fill="#F4EFE5" stroke="#242424" strokeWidth="1.3" />
+        </g>
+
+        {/* Engraved Header Plaque */}
+        <g id="EngravedHeader">
+          <rect x="278" y="119" width="424" height="22" fill="#FFFFFF" stroke="#242424" strokeWidth="0.9" />
+          <text
+            x="490"
+            y="133.5"
+            textAnchor="middle"
+            fontSize="9.5"
+            letterSpacing="2"
+            fontFamily="var(--font-eb-garamond), Georgia, serif"
+            fill="#242424"
+            fontWeight="600"
+          >
+            SIX APPARATUS · VERIFIED ENGINEERING ARCHIVE
+          </text>
+        </g>
+
+        {/* Main Cabinet Frame */}
+        <g id="CabinetFrame">
+          <rect
+            x="82"
+            y="146"
+            width="816"
+            height="482"
+            fill="url(#cabBodyGrad)"
+            stroke="#242424"
+            strokeWidth="1.6"
+          />
+          <rect x="66" y="628" width="848" height="20" fill="#E7E5E1" stroke="#242424" strokeWidth="1.5" />
+          <rect x="76" y="633" width="828" height="10" fill="none" stroke="#8C8780" strokeWidth="0.7" />
+          <rect x="108" y="648" width="44" height="14" rx="4" fill="#38342F" stroke="#242424" strokeWidth="1" />
+          <rect x="828" y="648" width="44" height="14" rx="4" fill="#38342F" stroke="#242424" strokeWidth="1" />
+          <rect x="468" y="648" width="44" height="14" rx="4" fill="#38342F" stroke="#242424" strokeWidth="1" />
+        </g>
+
+        {/* Ornamental Details */}
+        <g id="OrnamentalDetails">
+          <rect x="86" y="146" width="16" height="482" fill="#F4EFE5" stroke="#242424" strokeWidth="0.9" />
+          <line x1="92" y1="154" x2="92" y2="620" stroke="#8C8780" strokeWidth="0.6" />
+          <line x1="96" y1="154" x2="96" y2="620" stroke="#8C8780" strokeWidth="0.6" />
+
+          <rect x="878" y="146" width="16" height="482" fill="#F4EFE5" stroke="#242424" strokeWidth="0.9" />
+          <line x1="884" y1="154" x2="884" y2="620" stroke="#8C8780" strokeWidth="0.6" />
+          <line x1="888" y1="154" x2="888" y2="620" stroke="#8C8780" strokeWidth="0.6" />
+
+          <rect x="352" y="146" width="12" height="482" fill="#E7E5E1" stroke="#242424" strokeWidth="0.8" />
+          <rect x="614" y="146" width="12" height="482" fill="#E7E5E1" stroke="#242424" strokeWidth="0.8" />
+
+          <rect x="82" y="380" width="816" height="14" fill="#E7E5E1" stroke="#242424" strokeWidth="1.2" />
+          <line x1="82" y1="387" x2="898" y2="387" stroke="#B58B4C" strokeWidth="1" />
+
+          {[227, 490, 751].map((cx) => (
+            <polygon
+              key={cx}
+              points={`${cx},382 ${cx + 5},387 ${cx},392 ${cx - 5},387`}
+              fill="#FF5E1F"
+              stroke="#242424"
+              strokeWidth="0.8"
+            />
+          ))}
+        </g>
+
+        {/* Mechanical Elements */}
+        <g id="MechanicalElements">
+          {/* Rotating brass astrolabe compass in pediment */}
+          <g transform="translate(490, 56)">
+            <circle r="21" fill="#FFFFFF" stroke="#242424" strokeWidth="1.3" />
+            <circle r="17" fill="none" stroke="#B58B4C" strokeWidth="1" strokeDasharray="3 2.5" className="cab-spin-slow" />
+            <circle r="11" fill="none" stroke="#242424" strokeWidth="0.7" />
+            <polygon points="0,-16 3,0 0,16 -3,0" fill="#FF5E1F" opacity="0.9" className="cab-spin-slow" />
+            <circle r="2.8" fill="#242424" />
+          </g>
+
+          {/* Secret Brass Keyhole in Plinth */}
+          <g
+            transform="translate(490, 638)"
+            role="button"
+            tabIndex={0}
+            aria-label="Inspect hidden keyhole in cabinet plinth"
+            onClick={onToggleSecret}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onToggleSecret();
+              }
+            }}
+            style={{ cursor: "pointer", outline: "none" }}
+          >
+            <rect
+              x="-12"
+              y="-6"
+              width="24"
+              height="12"
+              rx="2"
+              fill={secretFound ? "#FF5E1F" : "#B58B4C"}
+              stroke="#242424"
+              strokeWidth="0.9"
+            />
+            <circle cx="0" cy="-1.2" r="2.2" fill="#242424" />
+            <polygon points="-1.2,-1 1.2,-1 2,3.5 -2,3.5" fill="#242424" />
+          </g>
+        </g>
+
+        {/* Upper Compartments (Exhibits I, II, III) */}
+        <g id="UpperCompartments">
+          {UPPER_POSITIONS.map((p, i) => renderCompartment(p.slug, p.x, p.y, i))}
+        </g>
+
+        {/* Lower Compartments (Exhibits IV, V, VI) */}
+        <g id="LowerCompartments">
+          {LOWER_POSITIONS.map((p, i) => renderCompartment(p.slug, p.x, p.y, i + 3))}
+        </g>
       </g>
 
-      {/* Lower Compartments (Exhibits IV, V, VI) */}
-      <g id="LowerCompartments">
-        {LOWER_POSITIONS.map((p) => renderCompartment(p.slug, p.x, p.y))}
-      </g>
-
-      {/* Interaction Layer hint marker */}
+      {/* Bottom Caption Hint */}
       <g id="InteractionLayer" pointerEvents="none">
         <text
-          x="490"
-          y="679"
+          x="580"
+          y="736"
           textAnchor="middle"
-          fontSize="7.5"
+          fontSize="7.2"
           fontFamily="var(--font-ibm-plex-mono), monospace"
           fill="#8C8780"
-          letterSpacing="0.9"
+          letterSpacing="1"
         >
           {openSlug
             ? "EXHIBIT OPEN · SELECT ANOTHER DRAWER OR PRESS ESCAPE TO RETURN"
-            : "CLICK OR TAB + ENTER ANY DRAWER TO OPEN · LOOK CLOSELY AT THE PLINTH"}
+            : "PULL ANY DRAWER · TRY THE MAGNIFIER, COMPASS, ROLLED BLUEPRINT & PLINTH KEYHOLE"}
         </text>
       </g>
     </svg>
