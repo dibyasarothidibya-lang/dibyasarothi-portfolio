@@ -1,15 +1,15 @@
 export const SECTION_COPY = {
   atlas: {
-    eyebrow: "Interactive Exhibition · Plate I",
+    eyebrow: "The Grand Exhibition · Plate I",
     heading: "The Grand Curiosity Cabinet",
     intro:
-      "Four faces, twenty-four contrivances, and a workshop of curious discoveries. Open the double doors or turn the ivory-and-gold almirah.",
+      "An extraordinary collection of inventions, ingenious contrivances, and curious apparatus. Pray, open the doors and discover what lies within.",
   },
   cabinet: {
-    eyebrow: "Portfolio Catalogue",
-    heading: "The Complete Archive",
+    eyebrow: "A Catalogue of Inventions",
+    heading: "The Principal Collection",
     intro:
-      "A comprehensive index of every shipped system, private build, and engineering experiment in the collection.",
+      "Four faces, twenty-four contrivances, and a workshop of curious discoveries.",
   },
   principles: {
     eyebrow: "Engineering Notes",

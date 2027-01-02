@@ -68,7 +68,7 @@ export function CuriosityCabinet() {
           <div className="flex items-center gap-2">
             <span
               className="inline-block h-2 w-2 rounded-full"
-              style={{ background: "#FF5E1F" }}
+              style={{ background: "#B89A5E" }}
               aria-hidden="true"
             />
             <p className="technical-label" style={{ color: "#242424" }}>
@@ -126,7 +126,7 @@ export function CuriosityCabinet() {
               className="flex flex-col overflow-hidden border text-left transition-colors"
               style={{
                 background: "#FFFFFF",
-                borderColor: isOpen ? "#FF5E1F" : "#38342F",
+                borderColor: isOpen ? "#B89A5E" : "#38342F",
                 borderRadius: "3px",
               }}
             >
@@ -145,10 +145,10 @@ export function CuriosityCabinet() {
               </div>
               <div
                 className="flex items-center justify-between gap-2 px-3.5 py-3"
-                style={{ background: isOpen ? "#FFF1E9" : "#F7F6F3" }}
+                style={{ background: isOpen ? "#F7F1E5" : "#F7F6F3" }}
               >
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.06em]" style={{ color: isOpen ? "#FF5E1F" : "#8C8780" }}>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.06em]" style={{ color: isOpen ? "#B89A5E" : "#8C8780" }}>
                     Drawer 0{idx + 1} · {exhibit.numeral}
                   </span>
                   <p className="text-[15px] font-semibold" style={{ color: "#242424" }}>
@@ -159,7 +159,7 @@ export function CuriosityCabinet() {
                   className="inline-flex h-2.5 w-8 shrink-0 rounded-full border"
                   style={{
                     borderColor: "#242424",
-                    background: isOpen ? "#FF5E1F" : "#B58B4C",
+                    background: isOpen ? "#B89A5E" : "#B58B4C",
                   }}
                   aria-hidden="true"
                 />
@@ -176,7 +176,7 @@ export function CuriosityCabinet() {
           style={{ background: "#FAF8F4", borderColor: "#D7D4CE" }}
         >
           <p className="text-[13px]" style={{ color: "#242424" }}>
-            <span className="mr-2 font-mono text-[10px] uppercase tracking-[0.08em]" style={{ color: "#FF5E1F" }}>
+            <span className="mr-2 font-mono text-[10px] uppercase tracking-[0.08em]" style={{ color: "#B89A5E" }}>
               Inspector&apos;s Note
             </span>
             Every apparatus in this cabinet shares one engineering principle: validate state deterministically before trusting downstream output.
@@ -199,7 +199,7 @@ export function CuriosityCabinet() {
           style={{ background: "#FFFFFF", borderColor: "#38342F" }}
         >
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3">
-            <p className="technical-label" style={{ color: "#FF5E1F" }}>
+            <p className="technical-label" style={{ color: "#B89A5E" }}>
               Unrolled Blueprint · Recurring Three-Layer Architecture Pattern
             </p>
             <button
@@ -219,8 +219,8 @@ export function CuriosityCabinet() {
                 Schema validation, Argon2id / JWT / Firebase auth, rate limits, and client-side checks.
               </p>
             </div>
-            <div className="border p-3.5" style={{ background: "#FFF1E9", borderColor: "#FF5E1F" }}>
-              <p className="font-mono text-[10px] uppercase tracking-[0.08em]" style={{ color: "#FF5E1F" }}>Layer 02</p>
+            <div className="border p-3.5" style={{ background: "#F7F1E5", borderColor: "#B89A5E" }}>
+              <p className="font-mono text-[10px] uppercase tracking-[0.08em]" style={{ color: "#B89A5E" }}>Layer 02</p>
               <p className="mt-1 text-[14px] font-semibold" style={{ color: "#242424" }}>Deterministic Boundary</p>
               <p className="mt-1 text-[12.5px]" style={{ color: "#505050" }}>
                 PostgreSQL RLS, DGDA/openFDA lookup, Decimal ledger locks, and explicit unconfigured states.
@@ -241,10 +241,10 @@ export function CuriosityCabinet() {
       {secretFound && (
         <div
           className="flex flex-wrap items-center justify-between gap-3 border-t px-5 py-3.5 sm:px-7"
-          style={{ background: "#FFF1E9", borderColor: "#FF5E1F" }}
+          style={{ background: "#F7F1E5", borderColor: "#B89A5E" }}
         >
           <p className="font-serif text-[15px] italic" style={{ color: "#242424" }}>
-            <span className="mr-2 font-mono text-[10px] not-italic uppercase tracking-[0.08em]" style={{ color: "#FF5E1F" }}>
+            <span className="mr-2 font-mono text-[10px] not-italic uppercase tracking-[0.08em]" style={{ color: "#B89A5E" }}>
               Hidden Plinth Compartment
             </span>
             &ldquo;{MICROCOPY.easterEgg}&rdquo;
@@ -392,7 +392,7 @@ export function CuriosityCabinet() {
                 </p>
 
                 <div className="border-t pt-4" style={{ borderColor: "var(--color-border)" }}>
-                  <p className="technical-label mb-3" style={{ color: "#FF5E1F" }}>
+                  <p className="technical-label mb-3" style={{ color: "#B89A5E" }}>
                     Interactive Demonstration · {activeExhibit.interactiveHint}
                   </p>
                   <ExhibitInteractiveDemo slug={activeExhibit.slug} />
@@ -406,7 +406,7 @@ export function CuriosityCabinet() {
                     <ul className="space-y-1.5 text-[13px]" style={{ color: "var(--color-body)" }}>
                       {activeWork.caseStudy.decisions.slice(0, 2).map((d) => (
                         <li key={d.decision} className="flex gap-2">
-                          <span style={{ color: "#FF5E1F" }}>—</span>
+                          <span style={{ color: "#B89A5E" }}>—</span>
                           <span>
                             <strong style={{ color: "var(--color-ink)" }}>{d.decision}:</strong>{" "}
                             {d.rationale}

@@ -196,7 +196,7 @@ export function VerificationMachine() {
           <path d="M 88 126 H 812" stroke="#38342F" strokeWidth="1.5" fill="none" />
           <path
             d={`M 88 126 H ${ballX}`}
-            stroke="#FF5E1F"
+            stroke="#B89A5E"
             strokeWidth="3"
             fill="none"
             style={{ transition: "all 600ms cubic-bezier(0.22, 1, 0.36, 1)" }}
@@ -210,10 +210,10 @@ export function VerificationMachine() {
             tabIndex={0}
             aria-label="Stage 1: The Enquiry"
           >
-            <polygon points="78,76 138,76 122,126 94,126" fill={activeIndex === 0 ? "#FFF1E9" : "#FFFFFF"} stroke={activeIndex === 0 ? "#FF5E1F" : "#38342F"} strokeWidth={activeIndex === 0 ? 2 : 1.3} />
+            <polygon points="78,76 138,76 122,126 94,126" fill={activeIndex === 0 ? "#F7F1E5" : "#FFFFFF"} stroke={activeIndex === 0 ? "#B89A5E" : "#38342F"} strokeWidth={activeIndex === 0 ? 2 : 1.3} />
             <rect x="92" y="126" width="32" height="50" fill="#FFFFFF" stroke="#38342F" strokeWidth="1.2" />
             <line x1="78" y1="76" x2="138" y2="76" stroke="#B58B4C" strokeWidth="3" />
-            <text x="108" y="64" textAnchor="middle" fill={activeIndex === 0 ? "#FF5E1F" : "#38342F"} fontSize="11" fontWeight="600" fontFamily="var(--font-eb-garamond), Georgia, serif">
+            <text x="108" y="64" textAnchor="middle" fill={activeIndex === 0 ? "#B89A5E" : "#38342F"} fontSize="11" fontWeight="600" fontFamily="var(--font-eb-garamond), Georgia, serif">
               I. Enquiry
             </text>
           </g>
@@ -226,13 +226,13 @@ export function VerificationMachine() {
             tabIndex={0}
             aria-label="Stage 2: Verification"
           >
-            <rect x="242" y="92" width="64" height="84" fill={activeIndex === 1 ? "#FFF1E9" : "#FFFFFF"} stroke={activeIndex === 1 ? "#FF5E1F" : "#38342F"} strokeWidth={activeIndex === 1 ? 2 : 1.3} />
+            <rect x="242" y="92" width="64" height="84" fill={activeIndex === 1 ? "#F7F1E5" : "#FFFFFF"} stroke={activeIndex === 1 ? "#B89A5E" : "#38342F"} strokeWidth={activeIndex === 1 ? 2 : 1.3} />
             <circle cx="274" cy="112" r="14" fill="#F4EFE5" stroke="#38342F" strokeWidth="1.2" />
-            <line x1="274" y1="112" x2={activeIndex >= 1 ? "282" : "266"} y2="104" stroke="#FF5E1F" strokeWidth="1.8" style={{ transition: "all 400ms ease" }} />
+            <line x1="274" y1="112" x2={activeIndex >= 1 ? "282" : "266"} y2="104" stroke="#B89A5E" strokeWidth="1.8" style={{ transition: "all 400ms ease" }} />
             <rect x="256" y="140" width="36" height="6" fill="#38342F" />
             <line x1="274" y1="72" x2="274" y2="92" stroke="#B58B4C" strokeWidth="3" />
             <circle cx="274" cy="68" r="5" fill="#B58B4C" />
-            <text x="274" y="56" textAnchor="middle" fill={activeIndex === 1 ? "#FF5E1F" : "#38342F"} fontSize="11" fontWeight="600" fontFamily="var(--font-eb-garamond), Georgia, serif">
+            <text x="274" y="56" textAnchor="middle" fill={activeIndex === 1 ? "#B89A5E" : "#38342F"} fontSize="11" fontWeight="600" fontFamily="var(--font-eb-garamond), Georgia, serif">
               II. Verification
             </text>
           </g>
@@ -251,9 +251,9 @@ export function VerificationMachine() {
             {/* Glass dome */}
             <path
               d="M 404 152 V 104 A 46 46 0 0 1 496 104 V 152 Z"
-              fill={activeIndex === 2 ? "#FFF1E9" : "#FFFFFF"}
+              fill={activeIndex === 2 ? "#F7F1E5" : "#FFFFFF"}
               fillOpacity="0.92"
-              stroke={activeIndex === 2 ? "#FF5E1F" : "#38342F"}
+              stroke={activeIndex === 2 ? "#B89A5E" : "#38342F"}
               strokeWidth={activeIndex === 2 ? 2.4 : 1.4}
             />
             {/* Glass reflection line */}
@@ -262,11 +262,11 @@ export function VerificationMachine() {
             <rect x="424" y="132" width="52" height="7" fill="#38342F" opacity="0.8" />
             <rect x="428" y="124" width="44" height="6" fill="#287A58" opacity="0.7" />
             <rect x="441" y="96" width="18" height="26" rx="2" fill="#FFFFFF" stroke="#38342F" strokeWidth="1.2" />
-            <rect x="441" y="106" width="18" height="9" fill="#FF5E1F" opacity="0.85" />
+            <rect x="441" y="106" width="18" height="9" fill="#B89A5E" opacity="0.85" />
             <rect x="445" y="91" width="10" height="5" fill="#B58B4C" />
             {/* Brass finial */}
-            <circle cx="450" cy="54" r="5" fill={activeIndex === 2 ? "#FF5E1F" : "#B58B4C"} />
-            <text x="450" y="40" textAnchor="middle" fill={activeIndex === 2 ? "#FF5E1F" : "#38342F"} fontSize="12" fontWeight="700" fontFamily="var(--font-eb-garamond), Georgia, serif">
+            <circle cx="450" cy="54" r="5" fill={activeIndex === 2 ? "#B89A5E" : "#B58B4C"} />
+            <text x="450" y="40" textAnchor="middle" fill={activeIndex === 2 ? "#B89A5E" : "#38342F"} fontSize="12" fontWeight="700" fontFamily="var(--font-eb-garamond), Georgia, serif">
               III. Registry Gate (DGDA · openFDA)
             </text>
           </g>
@@ -279,7 +279,7 @@ export function VerificationMachine() {
             tabIndex={0}
             aria-label="Stage 4: Response Preparation"
           >
-            <rect x="592" y="92" width="68" height="84" fill={activeIndex === 3 ? "#FFF1E9" : "#FFFFFF"} stroke={activeIndex === 3 ? "#FF5E1F" : "#38342F"} strokeWidth={activeIndex === 3 ? 2 : 1.3} />
+            <rect x="592" y="92" width="68" height="84" fill={activeIndex === 3 ? "#F7F1E5" : "#FFFFFF"} stroke={activeIndex === 3 ? "#B89A5E" : "#38342F"} strokeWidth={activeIndex === 3 ? 2 : 1.3} />
             {/* Five vertical filter bars = 5 FastMCP servers */}
             {[0, 1, 2, 3, 4].map((b) => (
               <rect
@@ -288,11 +288,11 @@ export function VerificationMachine() {
                 y="108"
                 width="6"
                 height="34"
-                fill={activeIndex === 3 ? "#FF5E1F" : "#287A58"}
+                fill={activeIndex === 3 ? "#B89A5E" : "#287A58"}
                 opacity={activeIndex === 3 ? 0.9 - b * 0.1 : 0.45}
               />
             ))}
-            <text x="626" y="76" textAnchor="middle" fill={activeIndex === 3 ? "#FF5E1F" : "#38342F"} fontSize="11" fontWeight="600" fontFamily="var(--font-eb-garamond), Georgia, serif">
+            <text x="626" y="76" textAnchor="middle" fill={activeIndex === 3 ? "#B89A5E" : "#38342F"} fontSize="11" fontWeight="600" fontFamily="var(--font-eb-garamond), Georgia, serif">
               IV. Sieves (5 MCP)
             </text>
           </g>
@@ -330,7 +330,7 @@ export function VerificationMachine() {
               transition: "transform 600ms cubic-bezier(0.22, 1, 0.36, 1)",
             }}
           >
-            <circle cx="0" cy="126" r="8" fill="#FF5E1F" stroke="#38342F" strokeWidth="1.2" />
+            <circle cx="0" cy="126" r="8" fill="#B89A5E" stroke="#38342F" strokeWidth="1.2" />
             <circle cx="-2.5" cy="123.5" r="2" fill="#FFFFFF" opacity="0.8" />
           </g>
 
@@ -359,11 +359,11 @@ export function VerificationMachine() {
                 className="border px-3 py-2 text-left transition-colors"
                 style={{
                   borderRadius: "var(--radius-small)",
-                  borderColor: active ? (s.critical ? "#FF5E1F" : "#38342F") : "var(--color-border)",
-                  background: active ? (s.critical ? "#FFF1E9" : "#F4EFE5") : "#FFFFFF",
+                  borderColor: active ? (s.critical ? "#B89A5E" : "#38342F") : "var(--color-border)",
+                  background: active ? (s.critical ? "#F7F1E5" : "#F4EFE5") : "#FFFFFF",
                 }}
               >
-                <span className="font-mono text-[10.5px] font-semibold" style={{ color: active ? "#FF5E1F" : "var(--color-muted)" }}>
+                <span className="font-mono text-[10.5px] font-semibold" style={{ color: active ? "#B89A5E" : "var(--color-muted)" }}>
                   STAGE {s.numeral}
                 </span>
                 <span className="mt-0.5 block text-[12.5px] font-semibold" style={{ color: "var(--color-ink)" }}>

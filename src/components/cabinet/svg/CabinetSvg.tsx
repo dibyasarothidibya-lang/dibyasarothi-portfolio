@@ -102,7 +102,7 @@ export function CabinetSvg({
             height="196"
             rx="2"
             fill="#E7E5E1"
-            stroke={isOpen ? "#FF5E1F" : isHovered ? "#242424" : "#38342F"}
+            stroke={isOpen ? "#B89A5E" : isHovered ? "#242424" : "#38342F"}
             strokeWidth={isOpen ? 2 : 1.3}
           />
           {/* Inner brass fillet border */}
@@ -112,7 +112,7 @@ export function CabinetSvg({
             width="228"
             height="186"
             fill="#FFFFFF"
-            stroke={isOpen || isHovered ? "#FF5E1F" : "#B58B4C"}
+            stroke={isOpen || isHovered ? "#B89A5E" : "#B58B4C"}
             strokeWidth="0.75"
             opacity="0.92"
           />
@@ -167,7 +167,7 @@ export function CabinetSvg({
             y="146"
             width="220"
             height="42"
-            fill={isOpen ? "#FFF1E9" : "#F7F6F3"}
+            fill={isOpen ? "#F7F1E5" : "#F7F6F3"}
             stroke="#242424"
             strokeWidth="0.9"
           />
@@ -177,7 +177,7 @@ export function CabinetSvg({
             width="212"
             height="34"
             fill="none"
-            stroke={isOpen ? "#FF5E1F" : "#8C8780"}
+            stroke={isOpen ? "#B89A5E" : "#8C8780"}
             strokeWidth="0.6"
             opacity="0.7"
           />
@@ -188,7 +188,7 @@ export function CabinetSvg({
             y="164"
             fontSize="8"
             fontFamily="var(--font-ibm-plex-mono), monospace"
-            fill={isOpen ? "#FF5E1F" : "#8C8780"}
+            fill={isOpen ? "#B89A5E" : "#8C8780"}
             letterSpacing="0.8"
           >
             {`DRAWER 0${idx + 1} · ${exhibit.numeral}`}
@@ -212,7 +212,7 @@ export function CabinetSvg({
               width="46"
               height="12"
               rx="6"
-              fill={isOpen || isHovered ? "#FF5E1F" : "#B58B4C"}
+              fill={isOpen || isHovered ? "#B89A5E" : "#B58B4C"}
               stroke="#242424"
               strokeWidth="1"
             />
@@ -230,7 +230,7 @@ export function CabinetSvg({
             height="202"
             rx="4"
             fill="none"
-            stroke="#FF5E1F"
+            stroke="#B89A5E"
             strokeWidth="1"
             strokeDasharray="4 4"
             opacity="0.85"
@@ -327,7 +327,7 @@ export function CabinetSvg({
         {/* Leader line annotations */}
         <g stroke="#8C8780" strokeWidth="0.6" fill="none" opacity="0.65" pointerEvents="none">
           <path d="M 140 312 H 198" strokeDasharray="2 3" />
-          <circle cx="198" cy="312" r="2" fill="#FF5E1F" stroke="none" />
+          <circle cx="198" cy="312" r="2" fill="#B89A5E" stroke="none" />
           <path d="M 140 520 H 198" strokeDasharray="2 3" />
           <circle cx="198" cy="520" r="2" fill="#287A58" stroke="none" />
         </g>
@@ -365,16 +365,16 @@ export function CabinetSvg({
             cx="0"
             cy="0"
             r="26"
-            fill={lensActive ? "#FFF1E9" : "#FFFFFF"}
+            fill={lensActive ? "#F7F1E5" : "#FFFFFF"}
             fillOpacity={lensActive ? 0.92 : 0.72}
-            stroke={lensActive ? "#FF5E1F" : "#38342F"}
+            stroke={lensActive ? "#B89A5E" : "#38342F"}
             strokeWidth="2.2"
           />
           <circle cx="0" cy="0" r="21" fill="none" stroke="#B58B4C" strokeWidth="0.9" />
           <path d="M -11 -10 A 15 15 0 0 1 6 -14" fill="none" stroke="#FFFFFF" strokeWidth="2" />
           <line x1="0" y1="26" x2="0" y2="54" stroke="#38342F" strokeWidth="5" strokeLinecap="round" />
           <line x1="0" y1="26" x2="0" y2="54" stroke="#B58B4C" strokeWidth="1.6" strokeLinecap="round" />
-          <text x="0" y="70" textAnchor="middle" fontSize="6.5" fontFamily="var(--font-ibm-plex-mono), monospace" fill={lensActive ? "#FF5E1F" : "#8C8780"}>
+          <text x="0" y="70" textAnchor="middle" fontSize="6.5" fontFamily="var(--font-ibm-plex-mono), monospace" fill={lensActive ? "#B89A5E" : "#8C8780"}>
             {lensActive ? "LENS ACTIVE" : "MAGNIFIER"}
           </text>
         </g>
@@ -388,7 +388,7 @@ export function CabinetSvg({
           <text x="19" y="2" textAnchor="middle" fontSize="6" fontFamily="var(--font-ibm-plex-mono), monospace" fill="#8C8780">E</text>
           <text x="-19" y="2" textAnchor="middle" fontSize="6" fontFamily="var(--font-ibm-plex-mono), monospace" fill="#8C8780">W</text>
           <g style={{ transform: `rotate(${compassAngle}deg)`, transition: "transform 160ms ease-out" }}>
-            <polygon points="0,-19 3.2,0 0,3 -3.2,0" fill="#FF5E1F" stroke="#242424" strokeWidth="0.6" />
+            <polygon points="0,-19 3.2,0 0,3 -3.2,0" fill="#B89A5E" stroke="#242424" strokeWidth="0.6" />
             <polygon points="0,19 3.2,0 0,-3 -3.2,0" fill="#38342F" stroke="#242424" strokeWidth="0.6" />
           </g>
           <circle r="2.5" fill="#B58B4C" stroke="#242424" strokeWidth="0.6" />
@@ -404,7 +404,7 @@ export function CabinetSvg({
           <path d="M 962 312 H 1020" strokeDasharray="2 3" />
           <circle cx="962" cy="312" r="2" fill="#287A58" stroke="none" />
           <path d="M 962 520 H 1020" strokeDasharray="2 3" />
-          <circle cx="962" cy="520" r="2" fill="#FF5E1F" stroke="none" />
+          <circle cx="962" cy="520" r="2" fill="#B89A5E" stroke="none" />
         </g>
         <text x="1026" y="309" fontSize="6.8" fontFamily="var(--font-ibm-plex-mono), monospace" fill="#505050">
           EXHIBIT III
@@ -440,20 +440,20 @@ export function CabinetSvg({
             width="44"
             height="128"
             rx="4"
-            fill={blueprintOpen ? "#FFF1E9" : "#F4EFE5"}
-            stroke={blueprintOpen ? "#FF5E1F" : "#38342F"}
+            fill={blueprintOpen ? "#F7F1E5" : "#F4EFE5"}
+            stroke={blueprintOpen ? "#B89A5E" : "#38342F"}
             strokeWidth="1.5"
           />
           <ellipse cx="0" cy="-64" rx="22" ry="7" fill="#FFFFFF" stroke="#38342F" strokeWidth="1.2" />
           <ellipse cx="0" cy="-64" rx="9" ry="3" fill="#E7E5E1" stroke="#38342F" strokeWidth="0.8" />
           {/* Ribbon band tying the scroll */}
-          <rect x="-24" y="-8" width="48" height="14" fill="#FF5E1F" stroke="#242424" strokeWidth="0.9" />
+          <rect x="-24" y="-8" width="48" height="14" fill="#B89A5E" stroke="#242424" strokeWidth="0.9" />
           <circle cx="0" cy="-1" r="4" fill="#B58B4C" stroke="#242424" strokeWidth="0.8" />
           <line x1="-12" y1="-42" x2="12" y2="-42" stroke="#8C8780" strokeWidth="0.7" />
           <line x1="-12" y1="-34" x2="8" y2="-34" stroke="#8C8780" strokeWidth="0.7" />
           <line x1="-12" y1="26" x2="12" y2="26" stroke="#8C8780" strokeWidth="0.7" />
           <line x1="-12" y1="34" x2="6" y2="34" stroke="#8C8780" strokeWidth="0.7" />
-          <text x="0" y="82" textAnchor="middle" fontSize="6.5" fontFamily="var(--font-ibm-plex-mono), monospace" fill={blueprintOpen ? "#FF5E1F" : "#8C8780"}>
+          <text x="0" y="82" textAnchor="middle" fontSize="6.5" fontFamily="var(--font-ibm-plex-mono), monospace" fill={blueprintOpen ? "#B89A5E" : "#8C8780"}>
             {blueprintOpen ? "CLOSE PLAN" : "BLUEPRINT"}
           </text>
         </g>
@@ -582,7 +582,7 @@ export function CabinetSvg({
             <polygon
               key={cx}
               points={`${cx},382 ${cx + 5},387 ${cx},392 ${cx - 5},387`}
-              fill="#FF5E1F"
+              fill="#B89A5E"
               stroke="#242424"
               strokeWidth="0.8"
             />
@@ -596,7 +596,7 @@ export function CabinetSvg({
             <circle r="21" fill="#FFFFFF" stroke="#242424" strokeWidth="1.3" />
             <circle r="17" fill="none" stroke="#B58B4C" strokeWidth="1" strokeDasharray="3 2.5" className="cab-spin-slow" />
             <circle r="11" fill="none" stroke="#242424" strokeWidth="0.7" />
-            <polygon points="0,-16 3,0 0,16 -3,0" fill="#FF5E1F" opacity="0.9" className="cab-spin-slow" />
+            <polygon points="0,-16 3,0 0,16 -3,0" fill="#B89A5E" opacity="0.9" className="cab-spin-slow" />
             <circle r="2.8" fill="#242424" />
           </g>
 
@@ -621,7 +621,7 @@ export function CabinetSvg({
               width="24"
               height="12"
               rx="2"
-              fill={secretFound ? "#FF5E1F" : "#B58B4C"}
+              fill={secretFound ? "#B89A5E" : "#B58B4C"}
               stroke="#242424"
               strokeWidth="0.9"
             />

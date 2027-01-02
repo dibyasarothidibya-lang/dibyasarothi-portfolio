@@ -181,7 +181,7 @@ export function RevolvingAlmirah() {
             aria-label="Turn almirah left"
             className="btn-secondary !h-9 !px-3.5 !text-[12.5px] disabled:opacity-60"
           >
-            <RotateCcw className="h-3.5 w-3.5" style={{ color: "#FF5E1F" }} />
+            <RotateCcw className="h-3.5 w-3.5" style={{ color: "#B89A5E" }} />
             Turn Left
           </button>
           <button
@@ -276,7 +276,7 @@ export function RevolvingAlmirah() {
                         className="almirah-bay flex flex-col overflow-hidden border text-left"
                         style={{
                           background: "#F4EFE5",
-                          borderColor: isSelected ? "#FF5E1F" : "#C49A4D",
+                          borderColor: isSelected ? "#B89A5E" : "#C49A4D",
                           borderWidth: isSelected ? "2px" : "1px",
                           borderRadius: "2px",
                         }}
@@ -286,8 +286,8 @@ export function RevolvingAlmirah() {
                             <ExhibitArtwork slug={slug} active={isSelected || isHovered} />
                           </svg>
                         </div>
-                        <div className="px-3 py-2.5" style={{ background: isSelected ? "#FFF1E9" : "#F4EFE5" }}>
-                          <span className="font-mono text-[9.5px] uppercase tracking-[0.06em]" style={{ color: isSelected ? "#FF5E1F" : "#777777" }}>
+                        <div className="px-3 py-2.5" style={{ background: isSelected ? "#F7F1E5" : "#F4EFE5" }}>
+                          <span className="font-mono text-[9.5px] uppercase tracking-[0.06em]" style={{ color: isSelected ? "#B89A5E" : "#777777" }}>
                             Drawer {face.numeral}.{idx + 1}
                           </span>
                           <p className="mt-0.5 text-[14.5px] font-semibold leading-tight" style={{ color: "#24160E" }}>
@@ -301,7 +301,7 @@ export function RevolvingAlmirah() {
                               className="inline-block h-2 w-8 rounded-full border"
                               style={{
                                 borderColor: "#24160E",
-                                background: isSelected || isHovered ? "#FF5E1F" : "#C49A4D",
+                                background: isSelected || isHovered ? "#B89A5E" : "#C49A4D",
                               }}
                               aria-hidden="true"
                             />
@@ -327,7 +327,7 @@ export function RevolvingAlmirah() {
                         className="almirah-bay flex flex-col overflow-hidden border text-left"
                         style={{
                           background: "#F4EFE5",
-                          borderColor: isSelected ? "#FF5E1F" : "#C49A4D",
+                          borderColor: isSelected ? "#B89A5E" : "#C49A4D",
                           borderRadius: "2px",
                         }}
                       >
@@ -336,11 +336,11 @@ export function RevolvingAlmirah() {
                             <img src={work.artwork} alt={work.name} className="h-full max-h-[120px] w-full object-contain" />
                           </div>
                         )}
-                        <div className="p-2.5" style={{ background: isSelected ? "#FFF1E9" : "#F4EFE5" }}>
+                        <div className="p-2.5" style={{ background: isSelected ? "#F7F1E5" : "#F4EFE5" }}>
                           <p className="text-[13px] font-semibold leading-tight" style={{ color: "#24160E" }}>
                             {work.name}
                           </p>
-                          <p className="mt-1 font-mono text-[9px] uppercase" style={{ color: "#FF5E1F" }}>
+                          <p className="mt-1 font-mono text-[9px] uppercase" style={{ color: "#B89A5E" }}>
                             Inspect →
                           </p>
                         </div>
@@ -359,7 +359,7 @@ export function RevolvingAlmirah() {
                       className="border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.06em]"
                       style={{
                         borderColor: "#C49A4D",
-                        background: showFullLedger ? "#FF5E1F" : "#24160E",
+                        background: showFullLedger ? "#B89A5E" : "#24160E",
                         color: "#F4EFE5",
                       }}
                     >
@@ -374,8 +374,8 @@ export function RevolvingAlmirah() {
                             onClick={() => setLedgerFilter(f)}
                             className="border px-2 py-0.5 font-mono text-[9.5px] uppercase"
                             style={{
-                              borderColor: ledgerFilter === f ? "#FF5E1F" : "#C49A4D",
-                              background: ledgerFilter === f ? "#FF5E1F" : "#24160E",
+                              borderColor: ledgerFilter === f ? "#B89A5E" : "#C49A4D",
+                              background: ledgerFilter === f ? "#B89A5E" : "#24160E",
                               color: "#F4EFE5",
                             }}
                           >
@@ -399,8 +399,8 @@ export function RevolvingAlmirah() {
                             onClick={() => openProject(slug)}
                             className="almirah-bay flex flex-col justify-between gap-1.5 border p-3 text-left"
                             style={{
-                              background: isSelected ? "#FFF1E9" : "#F4EFE5",
-                              borderColor: isSelected ? "#FF5E1F" : "#C49A4D",
+                              background: isSelected ? "#F7F1E5" : "#F4EFE5",
+                              borderColor: isSelected ? "#B89A5E" : "#C49A4D",
                               borderRadius: "2px",
                             }}
                           >
@@ -412,7 +412,7 @@ export function RevolvingAlmirah() {
                                 {work.shortDescription}
                               </p>
                             </div>
-                            <span className="font-mono text-[9px] uppercase" style={{ color: "#FF5E1F" }}>
+                            <span className="font-mono text-[9px] uppercase" style={{ color: "#B89A5E" }}>
                               {work.visibility} · Inspect →
                             </span>
                           </button>
@@ -426,10 +426,10 @@ export function RevolvingAlmirah() {
                           key={work.slug}
                           type="button"
                           onClick={() => openProject(work.slug)}
-                          className="border p-2.5 text-left transition-colors hover:border-[#FF5E1F]"
+                          className="border p-2.5 text-left transition-colors hover:border-[#B89A5E]"
                           style={{
-                            background: selectedSlug === work.slug ? "#FFF1E9" : "#F4EFE5",
-                            borderColor: selectedSlug === work.slug ? "#FF5E1F" : "#C49A4D",
+                            background: selectedSlug === work.slug ? "#F7F1E5" : "#F4EFE5",
+                            borderColor: selectedSlug === work.slug ? "#B89A5E" : "#C49A4D",
                             borderRadius: "2px",
                           }}
                         >
@@ -468,10 +468,10 @@ export function RevolvingAlmirah() {
       {secretFound && (
         <div
           className="almirah-panel-open mt-3 flex flex-wrap items-center justify-between gap-3 border px-5 py-3.5"
-          style={{ background: "#FFF1E9", borderColor: "#FF5E1F", borderRadius: "3px" }}
+          style={{ background: "#F7F1E5", borderColor: "#B89A5E", borderRadius: "3px" }}
         >
           <p className="font-serif text-[15px] italic" style={{ color: "#242424" }}>
-            <span className="mr-2 font-mono text-[10px] not-italic uppercase tracking-[0.08em]" style={{ color: "#FF5E1F" }}>
+            <span className="mr-2 font-mono text-[10px] not-italic uppercase tracking-[0.08em]" style={{ color: "#B89A5E" }}>
               Hidden Plinth Compartment
             </span>
             &ldquo;{MICROCOPY.easterEgg}&rdquo;
@@ -502,7 +502,7 @@ export function RevolvingAlmirah() {
           >
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em]" style={{ color: "#FF5E1F" }}>
+                <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em]" style={{ color: "#B89A5E" }}>
                   {selectedExhibit ? `Exhibit ${selectedExhibit.numeral} · ${selectedExhibit.exhibitTitle}` : selectedWork.category}
                 </span>
                 <StatusBadge status={selectedWork.status} />
@@ -574,7 +574,7 @@ export function RevolvingAlmirah() {
 
                 {selectedExhibit && (
                   <div className="border-t pt-4" style={{ borderColor: "#E7E5E1" }}>
-                    <p className="technical-label mb-3" style={{ color: "#FF5E1F" }}>
+                    <p className="technical-label mb-3" style={{ color: "#B89A5E" }}>
                       Interactive Demonstration · {selectedExhibit.interactiveHint}
                     </p>
                     <ExhibitInteractiveDemo slug={selectedExhibit.slug} />
@@ -589,7 +589,7 @@ export function RevolvingAlmirah() {
                     <ul className="space-y-2 text-[13.5px]" style={{ color: "#505050" }}>
                       {selectedWork.caseStudy.decisions.slice(0, 3).map((d) => (
                         <li key={d.decision} className="flex gap-2">
-                          <span style={{ color: "#FF5E1F" }}>—</span>
+                          <span style={{ color: "#B89A5E" }}>—</span>
                           <span>
                             <strong style={{ color: "#242424" }}>{d.decision}:</strong> {d.rationale}
                           </span>

@@ -62,7 +62,7 @@ export function AlmirahCrown({
             <path
               key={a}
               d="M 0 -4 Q 3.2 -10 0 -14 Q -3.2 -10 0 -4 Z"
-              fill={a % 90 === 0 ? "#FF5E1F" : "#C49A4D"}
+              fill={a % 90 === 0 ? "#B89A5E" : "#C49A4D"}
               transform={`rotate(${a})`}
             />
           ))}
@@ -75,12 +75,12 @@ export function AlmirahCrown({
         <path d="M 270 64 Q 222 32 174 54 Q 152 62 134 64" />
         <path d="M 232 54 Q 214 40 194 49" stroke="#A67C2E" strokeWidth="0.9" />
         <circle cx="190" cy="52" r="2.8" fill="#C49A4D" />
-        <circle cx="134" cy="64" r="3" fill="#FF5E1F" />
+        <circle cx="134" cy="64" r="3" fill="#B89A5E" />
 
         <path d="M 650 64 Q 698 32 746 54 Q 768 62 786 64" />
         <path d="M 688 54 Q 706 40 726 49" stroke="#A67C2E" strokeWidth="0.9" />
         <circle cx="730" cy="52" r="2.8" fill="#C49A4D" />
-        <circle cx="786" cy="64" r="3" fill="#FF5E1F" />
+        <circle cx="786" cy="64" r="3" fill="#B89A5E" />
       </g>
 
       {/* Layered Ivory & Gold Cornice Moulding */}
@@ -92,7 +92,7 @@ export function AlmirahCrown({
       {[58, 862].map((cx) => (
         <g key={cx} transform={`translate(${cx}, 95)`}>
           <polygon points="0,-10 10,0 0,10 -10,0" fill="#FFFFFF" stroke="#C49A4D" strokeWidth="1.1" />
-          <circle r="3" fill="#FF5E1F" />
+          <circle r="3" fill="#B89A5E" />
         </g>
       ))}
 
@@ -166,7 +166,7 @@ export function AlmirahPlinth({
           width="36"
           height="14"
           rx="3"
-          fill={secretFound ? "#FF5E1F" : "#C49A4D"}
+          fill={secretFound ? "#B89A5E" : "#C49A4D"}
           stroke="#A67C2E"
           strokeWidth="1"
         />

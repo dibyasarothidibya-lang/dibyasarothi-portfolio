@@ -67,9 +67,9 @@ function MediGuardScene({ active }: { active: boolean }) {
         <rect x="26" y="88" width="38" height="18" fill="#FFFFFF" stroke="#242424" strokeWidth="1" />
         <line x1="31" y1="93" x2="58" y2="93" stroke="#8C8780" strokeWidth="0.7" />
         <line x1="31" y1="97" x2="55" y2="97" stroke="#8C8780" strokeWidth="0.7" />
-        <line x1="31" y1="101" x2="50" y2="101" stroke="#FF5E1F" strokeWidth="0.9" />
+        <line x1="31" y1="101" x2="50" y2="101" stroke="#B89A5E" strokeWidth="0.9" />
         {/* Wax verification seal */}
-        <circle cx="52" cy="83" r="5" fill="#FF5E1F" stroke="#242424" strokeWidth="0.8" />
+        <circle cx="52" cy="83" r="5" fill="#B89A5E" stroke="#242424" strokeWidth="0.8" />
         <path d="M 50 83 L 51.5 84.5 L 54.5 81.5" stroke="#FFFFFF" strokeWidth="1.1" fill="none" />
       </g>
 
@@ -85,11 +85,11 @@ function MediGuardScene({ active }: { active: boolean }) {
         />
         {/* Specular engraving line */}
         <path d="M 86 64 A 17 17 0 0 1 97 44" fill="none" stroke="#8C8780" strokeWidth="0.7" opacity="0.55" />
-        <circle cx="103" cy="34" r="3" fill={active ? "#FF5E1F" : "#B58B4C"} stroke="#242424" strokeWidth="0.8" />
+        <circle cx="103" cy="34" r="3" fill={active ? "#B89A5E" : "#B58B4C"} stroke="#242424" strokeWidth="0.8" />
         {/* Medicine bottle inside */}
         <rect x="93" y="68" width="20" height="29" rx="2" fill="#F4EFE5" stroke="#242424" strokeWidth="1" />
         <rect x="97" y="63" width="12" height="5" fill="#B58B4C" stroke="#242424" strokeWidth="0.8" />
-        <rect x="93" y="77" width="20" height="10" fill={active ? "#FF5E1F" : "#242424"} opacity="0.88" />
+        <rect x="93" y="77" width="20" height="10" fill={active ? "#B89A5E" : "#242424"} opacity="0.88" />
         <line x1="97" y1="82" x2="109" y2="82" stroke="#FFFFFF" strokeWidth="1.1" />
         {/* Tiny apothecary vial beside it */}
         <rect x="116" y="79" width="7" height="18" rx="1" fill="#EDF6F1" stroke="#242424" strokeWidth="0.8" />
@@ -100,8 +100,8 @@ function MediGuardScene({ active }: { active: boolean }) {
       <g className={active ? "cab-active-lens" : ""}>
         <line x1="68" y1="68" x2="84" y2="62" stroke="#242424" strokeWidth="2.4" strokeLinecap="round" />
         <line x1="68" y1="68" x2="84" y2="62" stroke="#B58B4C" strokeWidth="1" strokeLinecap="round" />
-        <circle cx="94" cy="58" r="11" fill="#FFF1E9" fillOpacity="0.45" stroke="#242424" strokeWidth="1.6" />
-        <circle cx="94" cy="58" r="8.5" fill="none" stroke={active ? "#FF5E1F" : "#B58B4C"} strokeWidth="0.9" />
+        <circle cx="94" cy="58" r="11" fill="#F7F1E5" fillOpacity="0.45" stroke="#242424" strokeWidth="1.6" />
+        <circle cx="94" cy="58" r="8.5" fill="none" stroke={active ? "#B89A5E" : "#B58B4C"} strokeWidth="0.9" />
         <path d="M 89 54 A 6 6 0 0 1 94 51" fill="none" stroke="#FFFFFF" strokeWidth="1.4" />
       </g>
 
@@ -150,7 +150,7 @@ function AdMindScene({ active }: { active: boolean }) {
       <g transform="translate(82, 54)">
         <g className={active ? "cab-spin-fast" : ""} style={{ animationDirection: "reverse" }}>
           <circle r="11" fill="#FFFFFF" stroke="#242424" strokeWidth="1.1" />
-          <circle r="8" fill="none" stroke="#FF5E1F" strokeWidth="1" strokeDasharray="3 2" />
+          <circle r="8" fill="none" stroke="#B89A5E" strokeWidth="1" strokeDasharray="3 2" />
           <circle r="3" fill="#242424" />
         </g>
       </g>
@@ -162,7 +162,7 @@ function AdMindScene({ active }: { active: boolean }) {
 
       {/* Moving task token sliding down the chute */}
       <g className={active ? "cab-active-token" : ""}>
-        <rect x="98" y="47" width="12" height="9" rx="1" fill={active ? "#FF5E1F" : "#B58B4C"} stroke="#242424" strokeWidth="0.8" />
+        <rect x="98" y="47" width="12" height="9" rx="1" fill={active ? "#B89A5E" : "#B58B4C"} stroke="#242424" strokeWidth="0.8" />
         <line x1="100" y1="51.5" x2="108" y2="51.5" stroke="#FFFFFF" strokeWidth="0.9" />
       </g>
 
@@ -176,7 +176,7 @@ function AdMindScene({ active }: { active: boolean }) {
           y1="0"
           x2={active ? "7" : "-6"}
           y2={active ? "-7" : "-5"}
-          stroke="#FF5E1F"
+          stroke="#B89A5E"
           strokeWidth="1.5"
           style={{ transition: "all 400ms ease" }}
         />
@@ -192,7 +192,7 @@ function AdMindScene({ active }: { active: boolean }) {
             y="24"
             width="6"
             height="12"
-            fill={active && i === 3 ? "#FF5E1F" : "#E7E5E1"}
+            fill={active && i === 3 ? "#B89A5E" : "#E7E5E1"}
             stroke="#242424"
             strokeWidth="0.7"
           />
@@ -226,11 +226,11 @@ function VoiceOPSScene({ active }: { active: boolean }) {
         <line x1="102" y1="42" x2="118" y2="42" strokeWidth="0.8" />
         {/* Antenna spire */}
         <line x1="110" y1="26" x2="110" y2="14" strokeWidth="1.2" />
-        <circle cx="110" cy="13" r="3" fill={active ? "#FF5E1F" : "#B58B4C"} stroke="#242424" strokeWidth="0.8" />
+        <circle cx="110" cy="13" r="3" fill={active ? "#B89A5E" : "#B58B4C"} stroke="#242424" strokeWidth="0.8" />
       </g>
 
       {/* Radiating acoustic signal waves */}
-      <g stroke={active ? "#FF5E1F" : "#287A58"} fill="none" strokeWidth="1">
+      <g stroke={active ? "#B89A5E" : "#287A58"} fill="none" strokeWidth="1">
         <path
           d="M 94 13 A 18 18 0 0 0 94 31"
           className={active ? "cab-active-wave" : ""}
@@ -257,9 +257,9 @@ function VoiceOPSScene({ active }: { active: boolean }) {
       <g transform="translate(120, 56)">
         <polygon points="0,4 36,-14 36,22" fill="#F4EFE5" stroke="#242424" strokeWidth="1.1" />
         <ellipse cx="36" cy="4" rx="5" ry="18" fill="#FFFFFF" stroke="#242424" strokeWidth="1.1" />
-        <line x1="46" y1="-6" x2="54" y2="-10" stroke="#FF5E1F" strokeWidth="0.9" opacity={active ? 1 : 0.4} />
-        <line x1="48" y1="4" x2="58" y2="4" stroke="#FF5E1F" strokeWidth="0.9" opacity={active ? 1 : 0.4} />
-        <line x1="46" y1="14" x2="54" y2="18" stroke="#FF5E1F" strokeWidth="0.9" opacity={active ? 1 : 0.4} />
+        <line x1="46" y1="-6" x2="54" y2="-10" stroke="#B89A5E" strokeWidth="0.9" opacity={active ? 1 : 0.4} />
+        <line x1="48" y1="4" x2="58" y2="4" stroke="#B89A5E" strokeWidth="0.9" opacity={active ? 1 : 0.4} />
+        <line x1="46" y1="14" x2="54" y2="18" stroke="#B89A5E" strokeWidth="0.9" opacity={active ? 1 : 0.4} />
       </g>
 
       {/* Relay posts & copper coils */}
@@ -323,7 +323,7 @@ function DataHarbourScene({ active }: { active: boolean }) {
         {/* Sieve slats */}
         <line x1="84" y1="68" x2="106" y2="68" stroke="#287A58" strokeWidth="1.2" />
         <line x1="84" y1="74" x2="106" y2="74" stroke="#242424" strokeWidth="0.8" />
-        <line x1="84" y1="80" x2="106" y2="80" stroke="#FF5E1F" strokeWidth="0.9" />
+        <line x1="84" y1="80" x2="106" y2="80" stroke="#B89A5E" strokeWidth="0.9" />
         {/* Output chute to shelves */}
         <line x1="112" y1="74" x2="148" y2="74" stroke="#242424" strokeWidth="1.4" />
         <line x1="112" y1="78" x2="148" y2="78" stroke="#242424" strokeWidth="0.8" />
@@ -360,7 +360,7 @@ function ClientForgeScene({ active }: { active: boolean }) {
         <polygon points="100,94 120,94 114,84 106,84" fill="#38342F" stroke="#242424" strokeWidth="0.8" />
         {/* Perfectly level beam = exact Decimal balance */}
         <line x1="66" y1="42" x2="154" y2="42" stroke="#B58B4C" strokeWidth="2" />
-        <circle cx="110" cy="42" r="3.5" fill={active ? "#FF5E1F" : "#242424"} />
+        <circle cx="110" cy="42" r="3.5" fill={active ? "#B89A5E" : "#242424"} />
         {/* Left pan with ledger block */}
         <line x1="68" y1="42" x2="58" y2="68" stroke="#242424" strokeWidth="0.8" />
         <line x1="68" y1="42" x2="78" y2="68" stroke="#242424" strokeWidth="0.8" />
@@ -377,13 +377,13 @@ function ClientForgeScene({ active }: { active: boolean }) {
       <g>
         <rect x="28" y="76" width="10" height="18" fill="#38342F" stroke="#242424" strokeWidth="0.8" />
         <rect x="38" y="72" width="11" height="22" fill="#FFFFFF" stroke="#242424" strokeWidth="0.8" />
-        <line x1="40" y1="78" x2="47" y2="78" stroke="#FF5E1F" strokeWidth="0.8" />
+        <line x1="40" y1="78" x2="47" y2="78" stroke="#B89A5E" strokeWidth="0.8" />
       </g>
 
       {/* Row lock brass padlock indicator (right) */}
       <g transform="translate(174, 72)">
-        <rect x="0" y="8" width="16" height="14" rx="1.5" fill={active ? "#FFF1E9" : "#FFFFFF"} stroke="#242424" strokeWidth="1" />
-        <path d="M 4 8 V 4 A 4 4 0 0 1 12 4 V 8" fill="none" stroke={active ? "#FF5E1F" : "#38342F"} strokeWidth="1.3" />
+        <rect x="0" y="8" width="16" height="14" rx="1.5" fill={active ? "#F7F1E5" : "#FFFFFF"} stroke="#242424" strokeWidth="1" />
+        <path d="M 4 8 V 4 A 4 4 0 0 1 12 4 V 8" fill="none" stroke={active ? "#B89A5E" : "#38342F"} strokeWidth="1.3" />
         <circle cx="8" cy="15" r="2" fill="#242424" />
       </g>
 
@@ -413,7 +413,7 @@ function OmniOSScene({ active }: { active: boolean }) {
         cx="110"
         cy="28"
         r="3.5"
-        fill="#FF5E1F"
+        fill="#B89A5E"
         className={active ? "cab-active-drop" : ""}
       />
 
@@ -430,12 +430,12 @@ function OmniOSScene({ active }: { active: boolean }) {
       <g>
         <rect x="52" y="58" width="24" height="18" fill="#F4EFE5" stroke="#242424" strokeWidth="1" />
         <line x1="64" y1="58" x2="64" y2="76" stroke="#8C8780" strokeWidth="0.8" />
-        <circle cx="64" cy="67" r="3" fill="#FF5E1F" />
+        <circle cx="64" cy="67" r="3" fill="#B89A5E" />
 
         <rect x="96" y="54" width="28" height="22" fill="#FFFFFF" stroke="#242424" strokeWidth="1.1" />
         <line x1="110" y1="54" x2="110" y2="76" stroke="#8C8780" strokeWidth="0.8" />
         <line x1="96" y1="65" x2="124" y2="65" stroke="#8C8780" strokeWidth="0.8" />
-        <circle cx="110" cy="65" r="3.2" fill={active ? "#FF5E1F" : "#B58B4C"} />
+        <circle cx="110" cy="65" r="3.2" fill={active ? "#B89A5E" : "#B58B4C"} />
 
         <rect x="142" y="60" width="24" height="16" fill="#F4EFE5" stroke="#242424" strokeWidth="1" />
         <circle cx="154" cy="68" r="2.8" fill="#287A58" />

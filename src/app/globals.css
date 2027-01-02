@@ -1,24 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  /* Main surfaces */
+  /* Main surfaces — Premium White & Antique Gold Gallery */
   --color-background: #FFFFFF;
-  --color-surface: #F7F6F3;
-  --color-surface-alt: #F2F1ED;
+  --color-surface: #FAFAF8;
+  --color-surface-alt: #F5F5F2;
 
   /* Typography */
-  --color-ink: #242424;
-  --color-body: #505050;
-  --color-muted: #777777;
+  --color-ink: #202124;
+  --color-body: #626262;
+  --color-muted: #777570;
 
   /* Lines and borders */
-  --color-border: #E7E5E1;
-  --color-border-strong: #D7D4CE;
+  --color-border: #E8E6E1;
+  --color-border-strong: #D6C19A;
 
-  /* Brand accent */
-  --color-accent: #FF5E1F;
-  --color-accent-hover: #E94E15;
-  --color-accent-tint: #FFF1E9;
+  /* Brand accent — Antique Gold */
+  --color-accent: #B89A5E;
+  --color-accent-hover: #967542;
+  --color-accent-tint: #F7F1E5;
+  --color-champagne: #D6C19A;
+  --color-marble-shadow: #D8D5CF;
 
   /* Functional colors */
   --color-success: #287A58;

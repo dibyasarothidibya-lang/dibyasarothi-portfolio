@@ -82,8 +82,8 @@ function MediGuardDemo() {
             className="border px-3 py-1.5 text-[12px] font-medium transition-colors"
             style={{
               borderRadius: "var(--radius-small)",
-              borderColor: sample === key ? "#FF5E1F" : "var(--color-border-strong)",
-              background: sample === key ? "#FFF1E9" : "var(--color-background)",
+              borderColor: sample === key ? "#B89A5E" : "var(--color-border-strong)",
+              background: sample === key ? "#F7F1E5" : "var(--color-background)",
               color: "var(--color-ink)",
             }}
           >
@@ -180,7 +180,7 @@ function AdMindDemo() {
           borderRadius: "var(--radius-small)",
         }}
       >
-        <p className="font-mono text-[11px] uppercase tracking-[0.08em]" style={{ color: "#FF5E1F" }}>
+        <p className="font-mono text-[11px] uppercase tracking-[0.08em]" style={{ color: "#B89A5E" }}>
           Crate {selected + 1} of 5 · Pure Rust Workspace
         </p>
         <p className="mt-1.5 text-[14px] font-semibold" style={{ color: "#242424" }}>
@@ -265,7 +265,7 @@ function VoiceOPSDemo() {
         <span className="border bg-white px-2.5 py-1 font-mono text-[11px]" style={{ borderColor: "#287A58", color: "#287A58" }}>
           RLS: {tenant}
         </span>
-        <ArrowRight className="h-3.5 w-3.5" style={{ color: "#FF5E1F" }} />
+        <ArrowRight className="h-3.5 w-3.5" style={{ color: "#B89A5E" }} />
         <span className="border bg-white px-2.5 py-1 font-medium" style={{ borderColor: "#D7D4CE" }}>
           Redis / ARQ flow
         </span>
@@ -387,8 +387,8 @@ function OmniOSDemo() {
             className="border px-2.5 py-1 text-[12px] font-medium"
             style={{
               borderRadius: "var(--radius-small)",
-              borderColor: step === idx ? "#FF5E1F" : "var(--color-border-strong)",
-              background: step === idx ? "#FFF1E9" : "var(--color-background)",
+              borderColor: step === idx ? "#B89A5E" : "var(--color-border-strong)",
+              background: step === idx ? "#F7F1E5" : "var(--color-background)",
               color: "var(--color-ink)",
             }}
           >

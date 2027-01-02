@@ -44,13 +44,13 @@ export function SurpriseMe() {
           key={idx}
           className="border-l-2 px-4 py-2.5 text-[13.5px] leading-[1.55] sm:max-w-2xl"
           style={{
-            background: "#FFF1E9",
-            borderColor: "#FF5E1F",
+            background: "#F7F1E5",
+            borderColor: "#B89A5E",
             color: "#242424",
             borderRadius: "2px",
           }}
         >
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] mr-2" style={{ color: "#FF5E1F" }}>
+          <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] mr-2" style={{ color: "#B89A5E" }}>
             {current.plate} · {current.project}
           </span>
           <span>{current.note}</span>

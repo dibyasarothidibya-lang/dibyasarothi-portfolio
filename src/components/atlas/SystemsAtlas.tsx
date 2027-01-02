@@ -85,10 +85,10 @@ export function SystemsAtlas() {
 
           {/* Subtle moving signal pulses along core pathways */}
           <g>
-            <circle r="3.5" fill="#FF5E1F">
+            <circle r="3.5" fill="#B89A5E">
               <animateMotion dur="5s" repeatCount="indefinite" path="M 264 134 H 340" />
             </circle>
-            <circle r="3.5" fill="#FF5E1F">
+            <circle r="3.5" fill="#B89A5E">
               <animateMotion dur="5.6s" begin="1s" repeatCount="indefinite" path="M 560 134 H 642" />
             </circle>
             <circle r="3" fill="#242424">
@@ -97,7 +97,7 @@ export function SystemsAtlas() {
             <circle r="3" fill="#287A58">
               <animateMotion dur="6s" begin="1.8s" repeatCount="indefinite" path="M 282 346 H 352" />
             </circle>
-            <circle r="3" fill="#FF5E1F">
+            <circle r="3" fill="#B89A5E">
               <animateMotion dur="5.2s" begin="0.9s" repeatCount="indefinite" path="M 548 346 H 626" />
             </circle>
           </g>
@@ -106,7 +106,7 @@ export function SystemsAtlas() {
           {ATLAS_DISTRICTS.map((d) => {
             const isActive = d.slug === activeSlug;
             const strokeColor = isActive
-              ? "#FF5E1F"
+              ? "#B89A5E"
               : d.accent === "charcoal"
               ? "#242424"
               : d.accent === "teal"
@@ -136,7 +136,7 @@ export function SystemsAtlas() {
                   width={d.w}
                   height={d.h}
                   rx="4"
-                  fill={isActive ? "#FFF1E9" : "#E7E5E1"}
+                  fill={isActive ? "#F7F1E5" : "#E7E5E1"}
                 />
                 {/* Main district surface */}
                 <rect
@@ -158,7 +158,7 @@ export function SystemsAtlas() {
                   rx="2"
                   fill={
                     d.accent === "orange"
-                      ? "#FF5E1F"
+                      ? "#B89A5E"
                       : d.accent === "teal"
                       ? "#287A58"
                       : "#242424"
@@ -168,7 +168,7 @@ export function SystemsAtlas() {
                 <text
                   x="16"
                   y="28"
-                  fill={isActive ? "#FF5E1F" : "#777777"}
+                  fill={isActive ? "#B89A5E" : "#777777"}
                   fontSize="9.5"
                   fontWeight="600"
                   letterSpacing="0.6"

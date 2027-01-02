@@ -19,8 +19,8 @@ function Box({
   accent?: boolean;
   dark?: boolean;
 }) {
-  const fill = dark ? "#242424" : accent ? "#FFF1E9" : "#FFFFFF";
-  const stroke = dark ? "#242424" : accent ? "#FF5E1F" : "#D7D4CE";
+  const fill = dark ? "#242424" : accent ? "#F7F1E5" : "#FFFFFF";
+  const stroke = dark ? "#242424" : accent ? "#B89A5E" : "#D7D4CE";
   const ink = dark ? "#FFFFFF" : "#242424";
   const subInk = dark ? "#D7D4CE" : "#505050";
 
@@ -36,7 +36,7 @@ function Box({
         stroke={stroke}
         strokeWidth="1.25"
       />
-      {accent && <rect x={x} y={y} width={w} height="3" fill="#FF5E1F" />}
+      {accent && <rect x={x} y={y} width={w} height="3" fill="#B89A5E" />}
       <text
         x={x + w / 2}
         y={y + (sub ? h / 2 - 4 : h / 2 + 4)}
@@ -102,7 +102,7 @@ export function ArchitectureDiagram({
           markerHeight="6"
           orient="auto-start-reverse"
         >
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#FF5E1F" />
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#B89A5E" />
         </marker>
       </defs>
 
@@ -129,8 +129,8 @@ export function ArchitectureDiagram({
           <line x1="192" y1="132" x2="240" y2="132" stroke="#777777" strokeWidth="1.4" markerEnd="url(#arr)" />
           <path d="M 406 122 L 434 122 V 86 H 462" stroke="#777777" strokeWidth="1.4" fill="none" markerEnd="url(#arr)" />
           <path d="M 406 142 L 434 142 V 178 H 462" stroke="#777777" strokeWidth="1.4" fill="none" markerEnd="url(#arr)" />
-          <path d="M 644 86 L 674 86 V 122 H 702" stroke="#FF5E1F" strokeWidth="1.5" fill="none" markerEnd="url(#arrO)" />
-          <path d="M 644 178 L 674 178 V 142 H 702" stroke="#FF5E1F" strokeWidth="1.5" fill="none" markerEnd="url(#arrO)" />
+          <path d="M 644 86 L 674 86 V 122 H 702" stroke="#B89A5E" strokeWidth="1.5" fill="none" markerEnd="url(#arrO)" />
+          <path d="M 644 178 L 674 178 V 142 H 702" stroke="#B89A5E" strokeWidth="1.5" fill="none" markerEnd="url(#arrO)" />
         </g>
       )}
 
@@ -141,7 +141,7 @@ export function ArchitectureDiagram({
           <Box x={242} y={146} w={172} h={64} title="admind-config" sub="Env · SecretString" />
           <Box x={474} y={96} w={180} h={72} title="admind-core" sub="Traits · Domain · Audit" />
           <Box x={708} y={96} w={176} h={72} title="admind-db" sub="SQLite WAL · Migrations" />
-          <path d="M 192 122 L 218 122 V 86 H 240" stroke="#FF5E1F" strokeWidth="1.5" fill="none" markerEnd="url(#arrO)" />
+          <path d="M 192 122 L 218 122 V 86 H 240" stroke="#B89A5E" strokeWidth="1.5" fill="none" markerEnd="url(#arrO)" />
           <path d="M 192 142 L 218 142 V 178 H 240" stroke="#777777" strokeWidth="1.4" fill="none" markerEnd="url(#arr)" />
           <path d="M 414 86 L 444 86 V 122 H 472" stroke="#777777" strokeWidth="1.4" fill="none" markerEnd="url(#arr)" />
           <path d="M 414 178 L 444 178 V 142 H 472" stroke="#777777" strokeWidth="1.4" fill="none" markerEnd="url(#arr)" />
@@ -160,7 +160,7 @@ export function ArchitectureDiagram({
           <path d="M 204 78 H 234 V 122 H 262" stroke="#777777" strokeWidth="1.4" fill="none" markerEnd="url(#arr)" />
           <line x1="204" y1="142" x2="262" y2="142" stroke="#777777" strokeWidth="1.4" markerEnd="url(#arr)" />
           <path d="M 204 206 H 234 V 158 H 262" stroke="#777777" strokeWidth="1.4" fill="none" markerEnd="url(#arr)" />
-          <line x1="444" y1="138" x2="496" y2="138" stroke="#FF5E1F" strokeWidth="1.5" markerEnd="url(#arrO)" />
+          <line x1="444" y1="138" x2="496" y2="138" stroke="#B89A5E" strokeWidth="1.5" markerEnd="url(#arrO)" />
           <line x1="670" y1="138" x2="722" y2="138" stroke="#777777" strokeWidth="1.4" markerEnd="url(#arr)" />
         </g>
       )}
@@ -173,7 +173,7 @@ export function ArchitectureDiagram({
           <Box x={474} y={146} w={184} h={64} title="PostgreSQL (RLS)" sub="org_id isolation" />
           <Box x={710} y={96} w={174} h={72} title="Redis + ARQ Worker" sub="Flows · Webhooks" />
           <line x1="196" y1="132" x2="244" y2="132" stroke="#777777" strokeWidth="1.4" markerEnd="url(#arr)" />
-          <path d="M 422 122 L 448 122 V 86 H 472" stroke="#FF5E1F" strokeWidth="1.5" fill="none" markerEnd="url(#arrO)" />
+          <path d="M 422 122 L 448 122 V 86 H 472" stroke="#B89A5E" strokeWidth="1.5" fill="none" markerEnd="url(#arrO)" />
           <path d="M 422 142 L 448 142 V 178 H 472" stroke="#777777" strokeWidth="1.4" fill="none" markerEnd="url(#arr)" />
           <path d="M 658 86 L 684 86 V 122 H 708" stroke="#777777" strokeWidth="1.4" fill="none" markerEnd="url(#arr)" />
         </g>
@@ -188,7 +188,7 @@ export function ArchitectureDiagram({
           <Box x={708} y={146} w={176} h={64} title="Stripe Webhooks" sub="Idempotent sync" />
           <line x1="198" y1="132" x2="246" y2="132" stroke="#777777" strokeWidth="1.4" markerEnd="url(#arr)" />
           <path d="M 424 122 L 450 122 V 86 H 476" stroke="#777777" strokeWidth="1.4" fill="none" markerEnd="url(#arr)" />
-          <path d="M 424 142 L 450 142 V 178 H 476" stroke="#FF5E1F" strokeWidth="1.5" fill="none" markerEnd="url(#arrO)" />
+          <path d="M 424 142 L 450 142 V 178 H 476" stroke="#B89A5E" strokeWidth="1.5" fill="none" markerEnd="url(#arrO)" />
           <line x1="656" y1="178" x2="706" y2="178" stroke="#777777" strokeWidth="1.4" markerEnd="url(#arr)" />
         </g>
       )}
@@ -202,7 +202,7 @@ export function ArchitectureDiagram({
           <Box x={734} y={96} w={150} h={76} title="Courier Dispatch" sub="Fulfillment sync" />
           <path d="M 206 93 H 240 V 124 H 272" stroke="#777777" strokeWidth="1.4" fill="none" markerEnd="url(#arr)" />
           <path d="M 206 177 H 240 V 146 H 272" stroke="#777777" strokeWidth="1.4" fill="none" markerEnd="url(#arr)" />
-          <line x1="458" y1="134" x2="514" y2="134" stroke="#FF5E1F" strokeWidth="1.5" markerEnd="url(#arrO)" />
+          <line x1="458" y1="134" x2="514" y2="134" stroke="#B89A5E" strokeWidth="1.5" markerEnd="url(#arrO)" />
           <line x1="680" y1="134" x2="732" y2="134" stroke="#777777" strokeWidth="1.4" markerEnd="url(#arr)" />
         </g>
       )}
@@ -216,7 +216,7 @@ export function ArchitectureDiagram({
           <Box x={742} y={96} w={142} h={76} title="Verify State" sub="Independent check" />
           <path d="M 204 93 H 238 V 124 H 270" stroke="#777777" strokeWidth="1.4" fill="none" markerEnd="url(#arr)" />
           <path d="M 204 177 H 238 V 146 H 270" stroke="#777777" strokeWidth="1.4" fill="none" markerEnd="url(#arr)" />
-          <line x1="456" y1="134" x2="512" y2="134" stroke="#FF5E1F" strokeWidth="1.5" markerEnd="url(#arrO)" />
+          <line x1="456" y1="134" x2="512" y2="134" stroke="#B89A5E" strokeWidth="1.5" markerEnd="url(#arrO)" />
           <line x1="686" y1="134" x2="740" y2="134" stroke="#777777" strokeWidth="1.4" markerEnd="url(#arr)" />
         </g>
       )}
@@ -230,7 +230,7 @@ export function ArchitectureDiagram({
           <Box x={724} y={96} w={160} h={72} title="Crowd Reports" sub="Moderation queue" />
           <line x1="204" y1="132" x2="254" y2="132" stroke="#777777" strokeWidth="1.4" markerEnd="url(#arr)" />
           <path d="M 436 122 L 464 122 V 86 H 490" stroke="#777777" strokeWidth="1.4" fill="none" markerEnd="url(#arr)" />
-          <path d="M 436 142 L 464 142 V 178 H 490" stroke="#FF5E1F" strokeWidth="1.5" fill="none" markerEnd="url(#arrO)" />
+          <path d="M 436 142 L 464 142 V 178 H 490" stroke="#B89A5E" strokeWidth="1.5" fill="none" markerEnd="url(#arrO)" />
           <path d="M 672 86 L 698 86 V 122 H 722" stroke="#777777" strokeWidth="1.4" fill="none" markerEnd="url(#arr)" />
         </g>
       )}
