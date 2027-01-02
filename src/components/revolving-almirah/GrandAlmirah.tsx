@@ -120,7 +120,25 @@ export function GrandAlmirah() {
     let diff = targetIdx - faceIdx;
     if (diff > 2) diff -= 4;
     if (diff < -2) diff += 4;
-    executeRotation(-diff);
+    clearPendingTimer();
+    const startTurnAndOpen = () => {
+      setDoorPhase("rotating");
+      setStatusMessage("Turning the cabinet to another satellite…");
+      setAngle((a) => a - diff * 90);
+      timerRef.current = window.setTimeout(() => {
+        setDoorPhase("open");
+        setStatusMessage("Splendid. The collection is now laid bare for your inspection.");
+        timerRef.current = null;
+      }, TURN_MS);
+    };
+    if (doorPhase === "open") {
+      setSelectedExhibit(null);
+      setDoorPhase("closing");
+      setStatusMessage("Securing the cabinet before turning…");
+      timerRef.current = window.setTimeout(startTurnAndOpen, DOOR_MS);
+    } else {
+      startTurnAndOpen();
+    }
   };
 
   const openExhibit = (ex: GrandExhibit) => {
@@ -168,93 +186,9 @@ export function GrandAlmirah() {
 
   return (
     <div id="almirah" className="scroll-mt-20">
-      {/* Controls Bar */}
-      <div className="mb-4 flex flex-col items-center gap-3 lg:flex-row lg:justify-between">
-        <div
-          className="flex flex-wrap items-center justify-center gap-1.5"
-          role="tablist"
-          aria-label="Grand Curiosity Cabinet faces"
-        >
-          {GRAND_ALMIRAH_FACES.map((f) => {
-            const active = f.id === faceIdx;
-            return (
-              <button
-                key={f.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                disabled={isBusy}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  rotateToFace(f.id);
-                }}
-                className="border px-3 py-1.5 text-[12px] font-medium transition-colors disabled:opacity-60"
-                style={{
-                  borderRadius: "var(--radius-small)",
-                  borderColor: active ? "#B89A5E" : "#E8E6E1",
-                  background: active ? "#F7F1E5" : "#FFFFFF",
-                  color: active ? "#202124" : "#626262",
-                }}
-              >
-                {f.numeral} · {f.satellite}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          <button
-            type="button"
-            data-testid="toggle-doors-btn"
-            onClick={(e) => {
-              e.stopPropagation();
-              toggleDoors();
-            }}
-            disabled={isBusy}
-            className="btn-secondary !h-9 !px-3.5 !text-[12.5px] disabled:opacity-60"
-            style={{ borderColor: "#B89A5E", color: "#202124" }}
-          >
-            {doorsVisuallyOpen ? (
-              <Lock className="h-3.5 w-3.5" style={{ color: "#967542" }} />
-            ) : (
-              <LockOpen className="h-3.5 w-3.5" style={{ color: "#B89A5E" }} />
-            )}
-            {doorsVisuallyOpen ? "Secure the Cabinet" : "Unfasten the Doors"}
-          </button>
-          <button
-            type="button"
-            data-testid="turn-left-btn"
-            onClick={(e) => {
-              e.stopPropagation();
-              turnLeft();
-            }}
-            disabled={isBusy}
-            aria-label="Turn the Cabinet Left"
-            className="btn-secondary !h-9 !px-3 !text-[12.5px] disabled:opacity-60"
-          >
-            <RotateCcw className="h-3.5 w-3.5" style={{ color: "#B89A5E" }} />
-            Turn Left
-          </button>
-          <button
-            type="button"
-            data-testid="turn-right-btn"
-            onClick={(e) => {
-              e.stopPropagation();
-              turnRight();
-            }}
-            disabled={isBusy}
-            aria-label="Turn the Cabinet Right"
-            className="btn-primary !h-9 !px-3.5 !text-[12.5px] disabled:opacity-60"
-          >
-            Turn Right
-            <RotateCw className="h-3.5 w-3.5" />
-          </button>
-        </div>
-      </div>
-
       {/* Live Victorian Status Whisper */}
       <p
-        className="mb-6 text-center font-serif text-[14.5px] italic"
+        className="mb-5 text-center font-serif text-[14.5px] italic"
         style={{ color: "#626262" }}
         aria-live="polite"
         data-testid="cabinet-status"
@@ -632,16 +566,33 @@ export function GrandAlmirah() {
                   }}
                 >
                   <div
-                    className="mb-2.5 flex items-center justify-between gap-2 border-b pb-2"
+                    className="mb-2.5 flex flex-wrap items-center justify-between gap-2 border-b pb-2"
                     style={{ borderColor: "#D6C19A" }}
                   >
-                    <div>
-                      <span className="font-mono text-[9.5px] uppercase tracking-[0.09em]" style={{ color: "#967542" }}>
-                        Side {activeFace.numeral} · {activeFace.satellite}
-                      </span>
-                      <h3 className="font-serif text-[20px] font-medium leading-tight sm:text-[22px]" style={{ color: "#202124" }}>
-                        {activeFace.title}
-                      </h3>
+                    <div className="flex flex-wrap items-center gap-1" role="tablist" aria-label="Switch Vegapunk satellite">
+                      {GRAND_ALMIRAH_FACES.map((f) => {
+                        const active = f.id === faceIdx;
+                        return (
+                          <button
+                            key={f.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={active}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              rotateToFace(f.id);
+                            }}
+                            className="border px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.06em] transition-colors"
+                            style={{
+                              borderColor: active ? "#967542" : "#D6C19A",
+                              background: active ? "#202124" : "#FFFFFF",
+                              color: active ? "#FFFFFF" : "#626262",
+                            }}
+                          >
+                            {f.satellite}
+                          </button>
+                        );
+                      })}
                     </div>
                     <button
                       type="button"
