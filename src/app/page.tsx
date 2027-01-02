@@ -125,22 +125,6 @@ export default function HomePage() {
               </p>
             </div>
 
-            {/* Compact Organized Academic Summary Strip */}
-            <div className="mt-6 grid gap-2.5 sm:grid-cols-3">
-              <div className="border px-3.5 py-2.5" style={{ background: "var(--color-surface)", borderColor: "var(--color-border)", borderRadius: "var(--radius-small)" }}>
-                <p className="technical-label !text-[10px]" style={{ color: "var(--color-accent)" }}>HSC Science · 2025</p>
-                <p className="mt-0.5 text-[14px] font-semibold" style={{ color: "var(--color-ink)", fontVariantNumeric: "tabular-nums" }}>GPA 5.00 / 5.00</p>
-              </div>
-              <div className="border px-3.5 py-2.5" style={{ background: "var(--color-surface)", borderColor: "var(--color-border)", borderRadius: "var(--radius-small)" }}>
-                <p className="technical-label !text-[10px]" style={{ color: "var(--color-accent)" }}>SSC Science · 2023</p>
-                <p className="mt-0.5 text-[14px] font-semibold" style={{ color: "var(--color-ink)", fontVariantNumeric: "tabular-nums" }}>Golden 5.00 / 5.00</p>
-              </div>
-              <div className="border px-3.5 py-2.5" style={{ background: "var(--color-surface)", borderColor: "var(--color-border)", borderRadius: "var(--radius-small)" }}>
-                <p className="technical-label !text-[10px]" style={{ color: "var(--color-accent)" }}>IELTS Academic</p>
-                <p className="mt-0.5 text-[14px] font-semibold" style={{ color: "var(--color-ink)", fontVariantNumeric: "tabular-nums" }}>Band 7.0</p>
-              </div>
-            </div>
-
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
               <a href="#work" className="btn-primary">
                 See the work
