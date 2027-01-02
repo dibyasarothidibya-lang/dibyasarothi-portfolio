@@ -1,9 +1,9 @@
 export const SECTION_COPY = {
   atlas: {
-    eyebrow: "Interactive Workshop · Plate I",
-    heading: "A Cabinet of Curiosities",
+    eyebrow: "Interactive Exhibition · Plate I",
+    heading: "The Revolving Almirah",
     intro:
-      "An assortment of curious apparatus, ingenious mechanisms, and useful contrivances. Pray, open a drawer and discover what lies within.",
+      "Turn the almirah to explore all four sides of the collection—flagship systems, infrastructure, field tools, and the complete archive ledger—all under one carved roof.",
   },
   cabinet: {
     eyebrow: "Portfolio Catalogue",

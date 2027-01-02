@@ -1,21 +1,17 @@
 import { ArrowUpRight } from "lucide-react";
 import {
   SITE_PROFILE,
-  WORK_ITEMS,
   VERIFIED_CREDENTIALS,
-  getWorkBySlug,
 } from "@/lib/portfolioData";
 import {
-  ExpandableProjectSection,
   InlineDocumentViewer,
 } from "@/components/OnePagePortfolioClient";
 import { VerificationMachine } from "@/components/interactions/VerificationMachine";
 import { ScraperFreeContact } from "@/components/ScraperFreeContact";
-import { CuriosityCabinet } from "@/components/cabinet/CuriosityCabinet";
+import { RevolvingAlmirah } from "@/components/almirah/RevolvingAlmirah";
 import { SurpriseMe } from "@/components/interactions/SurpriseMe";
 import { VisitorJourneys } from "@/components/interactions/VisitorJourneys";
 import { SECTION_COPY } from "@/data/sectionCopy";
-import { OrnamentalDivider } from "@/components/editorial/OrnamentalDivider";
 
 const EXPERTISE_GROUPS = [
   {
@@ -59,9 +55,6 @@ const APPROACH_ITEMS = [
 ];
 
 export default function HomePage() {
-  const mediguard = getWorkBySlug("mediguard-ai")!;
-  const admind = getWorkBySlug("admind")!;
-  const voiceops = getWorkBySlug("voiceops")!;
   const cc = VERIFIED_CREDENTIALS.cloudcamp2026;
 
   const docs = [
@@ -138,9 +131,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 02 — THE LIVING SYSTEMS ATLAS + SURPRISE ME */}
+      {/* 02 — THE REVOLVING ALMIRAH (ALL PROJECTS UNIFIED) */}
       <section id="atlas" className="ds-section scroll-mt-20 pb-0">
-        <div className="ds-container space-y-6">
+        <div id="work" className="ds-container scroll-mt-20 space-y-6">
           <div className="max-w-2xl">
             <p className="technical-label" style={{ color: "var(--color-accent)" }}>
               {SECTION_COPY.atlas.eyebrow}
@@ -149,35 +142,15 @@ export default function HomePage() {
             <p className="type-editorial-intro mt-2">{SECTION_COPY.atlas.intro}</p>
           </div>
           <VisitorJourneys />
-          <CuriosityCabinet />
+          <RevolvingAlmirah />
           <SurpriseMe />
         </div>
       </section>
 
       {/* 02B — THE VERIFICATION MACHINE */}
-      <section id="mediguard" className="ds-section scroll-mt-20 pb-0">
+      <section id="mediguard" className="ds-section scroll-mt-20">
         <div className="ds-container">
           <VerificationMachine />
-        </div>
-      </section>
-
-      <section id="work" className="ds-section scroll-mt-20">
-        <div className="ds-container">
-          <div className="mb-10 max-w-2xl">
-            <p className="technical-label" style={{ color: "var(--color-accent)" }}>
-              {SECTION_COPY.cabinet.eyebrow}
-            </p>
-            <h2 className="type-editorial-heading mt-2">{SECTION_COPY.cabinet.heading}</h2>
-            <p className="type-editorial-intro mt-2">{SECTION_COPY.cabinet.intro}</p>
-            <div className="mt-6">
-              <OrnamentalDivider />
-            </div>
-          </div>
-          <ExpandableProjectSection
-            mediguard={mediguard}
-            pair={[admind, voiceops]}
-            allItems={WORK_ITEMS}
-          />
         </div>
       </section>
 
