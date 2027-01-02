@@ -11,6 +11,8 @@ import {
 } from "@/components/OnePagePortfolioClient";
 import { MediGuardStepper } from "@/components/MediGuardStepper";
 import { ScraperFreeContact } from "@/components/ScraperFreeContact";
+import { SystemsAtlas } from "@/components/atlas/SystemsAtlas";
+import { SurpriseMe } from "@/components/interactions/SurpriseMe";
 
 const EXPERTISE_GROUPS = [
   {
@@ -133,7 +135,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 02 — MEDIGUARD INTERACTIVE VERIFICATION FLOW + WORK ARCHIVE */}
+      {/* 02 — THE LIVING SYSTEMS ATLAS + SURPRISE ME */}
+      <section id="atlas" className="ds-section scroll-mt-20 pb-0">
+        <div className="ds-container space-y-6">
+          <SystemsAtlas />
+          <SurpriseMe />
+        </div>
+      </section>
+
+      {/* 02B — MEDIGUARD INTERACTIVE VERIFICATION FLOW + WORK ARCHIVE */}
       <section id="mediguard" className="ds-section scroll-mt-20 pb-0">
         <div className="ds-container">
           <MediGuardStepper />

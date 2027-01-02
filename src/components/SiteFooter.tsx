@@ -1,4 +1,5 @@
 import { SITE_PROFILE } from "@/lib/portfolioData";
+import { EasterEgg } from "@/components/interactions/EasterEgg";
 
 export function SiteFooter() {
   return (
@@ -10,13 +11,16 @@ export function SiteFooter() {
       }}
     >
       <div className="ds-container flex flex-col justify-between gap-4 py-8 sm:flex-row sm:items-center">
-        <p className="type-support" style={{ color: "var(--color-muted)" }}>
-          <span className="font-medium" style={{ color: "var(--color-ink)" }}>
-            {SITE_PROFILE.name}
-          </span>
-          {" · "}
-          {SITE_PROFILE.location}
-        </p>
+        <div className="flex items-center gap-3">
+          <p className="type-support" style={{ color: "var(--color-muted)" }}>
+            <span className="font-medium" style={{ color: "var(--color-ink)" }}>
+              {SITE_PROFILE.name}
+            </span>
+            {" · "}
+            {SITE_PROFILE.location}
+          </p>
+          <EasterEgg />
+        </div>
 
         <div className="flex flex-wrap items-center gap-6 text-[14px]" style={{ color: "var(--color-body)" }}>
           <a
