@@ -591,6 +591,113 @@ export function GrandAlmirah() {
                   );
                 })}
               </div>
+
+              {/* Flat 0deg Screen-Space Hitbox Overlay when CLOSED (fixes Chromium +-90deg preserve-3d hit-test bug on Shaka & Pythagoras!) */}
+              {doorPhase === "closed" && (
+                <div
+                  className="pointer-events-auto absolute top-2 left-1/2 z-20 flex -translate-x-1/2"
+                  style={{ width: "var(--almirah-w)", height: "var(--almirah-h)" }}
+                >
+                  <button
+                    type="button"
+                    data-testid="direct-left-door-hitbox"
+                    aria-label={`Unfasten left door of ${activeFace.title}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      openDoors();
+                    }}
+                    className="h-full w-1/2 cursor-pointer bg-transparent"
+                  />
+                  <button
+                    type="button"
+                    data-testid="direct-right-door-hitbox"
+                    aria-label={`Unfasten right door of ${activeFace.title}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      openDoors();
+                    }}
+                    className="h-full w-1/2 cursor-pointer bg-transparent"
+                  />
+                </div>
+              )}
+
+              {/* Flat 0deg Screen-Space Active Interior Overlay when OPEN (fixes Chromium +-90deg hit-test & clipping on Shaka & Pythagoras!) */}
+              {doorPhase === "open" && (
+                <div
+                  className="pointer-events-auto absolute top-2 left-1/2 z-30 flex -translate-x-1/2 flex-col overflow-hidden border-2 bg-[#F7F1E5] p-3.5 shadow-lg sm:p-5"
+                  style={{
+                    width: "var(--almirah-w)",
+                    height: "var(--almirah-h)",
+                    borderColor: "#B89A5E",
+                  }}
+                >
+                  <div
+                    className="mb-2.5 flex items-center justify-between gap-2 border-b pb-2"
+                    style={{ borderColor: "#D6C19A" }}
+                  >
+                    <div>
+                      <span className="font-mono text-[9.5px] uppercase tracking-[0.09em]" style={{ color: "#967542" }}>
+                        Side {activeFace.numeral} · {activeFace.satellite}
+                      </span>
+                      <h3 className="font-serif text-[20px] font-medium leading-tight sm:text-[22px]" style={{ color: "#202124" }}>
+                        {activeFace.title}
+                      </h3>
+                    </div>
+                    <button
+                      type="button"
+                      data-testid="active-interior-close-btn"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        closeDoors();
+                      }}
+                      className="border bg-white px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.06em] hover:border-[#B89A5E]"
+                      style={{ borderColor: "#D6C19A", color: "#202124" }}
+                    >
+                      Secure the Cabinet
+                    </button>
+                  </div>
+
+                  <div className="grid flex-1 grid-cols-2 gap-2.5 overflow-y-auto sm:grid-cols-3 sm:gap-3">
+                    {activeFace.exhibits.map((ex) => {
+                      const isSel = selectedExhibit?.slug === ex.slug;
+                      const isHov = hoveredSlug === ex.slug;
+                      return (
+                        <button
+                          key={ex.slug}
+                          type="button"
+                          data-testid={`active-exhibit-${ex.slug}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            openExhibit(ex);
+                          }}
+                          onMouseEnter={() => setHoveredSlug(ex.slug)}
+                          onMouseLeave={() => setHoveredSlug(null)}
+                          className="almirah-bay flex flex-col overflow-hidden border bg-white text-left"
+                          style={{
+                            borderColor: isSel ? "#967542" : "#D6C19A",
+                            borderWidth: isSel ? "2px" : "1px",
+                            borderRadius: "2px",
+                          }}
+                        >
+                          <div className="w-full flex-1 border-b bg-[#FAFAF8] p-1.5" style={{ borderColor: "#E8E6E1" }}>
+                            <svg viewBox="0 0 220 136" className="h-full max-h-[115px] w-full" role="img" aria-label={ex.exhibitTitle}>
+                              <AlmirahScene scene={ex.scene} active={isSel || isHov} />
+                            </svg>
+                          </div>
+                          <div className="px-2.5 py-2" style={{ background: isSel ? "#F7F1E5" : "#FFFFFF" }}>
+                            <span className="font-mono text-[8.5px] uppercase tracking-[0.06em]" style={{ color: isSel ? "#967542" : "#B89A5E" }}>
+                              {ex.id} · {ex.visibility}
+                            </span>
+                            <p className="truncate text-[12.5px] font-semibold leading-tight" style={{ color: "#202124" }}>
+                              {ex.name}
+                            </p>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
 
             <AlmirahPlinth
