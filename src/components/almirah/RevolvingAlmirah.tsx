@@ -228,6 +228,7 @@ export function RevolvingAlmirah() {
               key={face.id}
               className={`almirah-face almirah-face-${face.id} flex flex-col justify-between p-4 sm:p-6`}
               aria-hidden={face.id !== faceIdx}
+              style={{ pointerEvents: face.id === faceIdx ? "auto" : "none" }}
             >
               {/* Carved Face Header */}
               <div
