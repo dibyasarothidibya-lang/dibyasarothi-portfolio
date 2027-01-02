@@ -566,10 +566,10 @@ export function GrandAlmirah() {
                   }}
                 >
                   <div
-                    className="mb-2.5 flex flex-wrap items-center justify-between gap-2 border-b pb-2"
+                    className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b pb-2.5"
                     style={{ borderColor: "#D6C19A" }}
                   >
-                    <div className="flex flex-wrap items-center gap-1" role="tablist" aria-label="Switch Vegapunk satellite">
+                    <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Switch Vegapunk satellite">
                       {GRAND_ALMIRAH_FACES.map((f) => {
                         const active = f.id === faceIdx;
                         return (
@@ -582,13 +582,23 @@ export function GrandAlmirah() {
                               e.stopPropagation();
                               rotateToFace(f.id);
                             }}
-                            className="border px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.06em] transition-colors"
+                            className="cursor-pointer border px-3 py-1.5 text-[11.5px] font-semibold tracking-[0.03em] transition-all hover:-translate-y-px hover:border-[#967542] hover:bg-[#F7F1E5]"
                             style={{
-                              borderColor: active ? "#967542" : "#D6C19A",
+                              borderRadius: "3px",
+                              borderColor: active ? "#202124" : "#B89A5E",
                               background: active ? "#202124" : "#FFFFFF",
-                              color: active ? "#FFFFFF" : "#626262",
+                              color: active ? "#FFFFFF" : "#202124",
+                              boxShadow: active
+                                ? "0 2px 6px rgba(32,33,36,0.18)"
+                                : "0 1px 2px rgba(150,117,66,0.14)",
                             }}
                           >
+                            <span
+                              className="mr-1 font-serif italic"
+                              style={{ color: active ? "#D6C19A" : "#967542" }}
+                            >
+                              {f.numeral}.
+                            </span>
                             {f.satellite}
                           </button>
                         );
@@ -601,8 +611,8 @@ export function GrandAlmirah() {
                         e.stopPropagation();
                         closeDoors();
                       }}
-                      className="border bg-white px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.06em] hover:border-[#B89A5E]"
-                      style={{ borderColor: "#D6C19A", color: "#202124" }}
+                      className="cursor-pointer border bg-white px-2.5 py-1.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.06em] transition-colors hover:border-[#202124] hover:bg-[#FAFAF8]"
+                      style={{ borderColor: "#D6C19A", color: "#505050", borderRadius: "3px" }}
                     >
                       Secure the Cabinet
                     </button>
