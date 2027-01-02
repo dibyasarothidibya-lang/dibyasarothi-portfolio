@@ -2,12 +2,13 @@
 
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import { CommandPalette } from "@/components/CommandPalette";
 
 const ANCHORS = [
+  { href: "#mediguard", label: "Flagship" },
   { href: "#work", label: "Work" },
-  { href: "#expertise", label: "Expertise" },
-  { href: "#about", label: "About" },
-  { href: "#recognition", label: "Recognition" },
+  { href: "#principles", label: "Principles" },
+  { href: "#recognition", label: "Credentials" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -23,7 +24,7 @@ export function SiteHeader() {
         borderColor: "var(--color-border)",
       }}
     >
-      <div className="ds-container flex h-full items-center justify-between">
+      <div className="ds-container flex h-full items-center justify-between gap-4">
         <a
           href="#top"
           className="flex items-center gap-2.5 text-[15px] font-semibold"
@@ -40,18 +41,21 @@ export function SiteHeader() {
           <span>Dibya Sarothi</span>
         </a>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
-          {ANCHORS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="technical-label transition-colors hover:text-[var(--color-accent)]"
-              style={{ color: "var(--color-body)" }}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
+        <div className="hidden items-center gap-7 md:flex">
+          <nav className="flex items-center gap-6" aria-label="Primary">
+            {ANCHORS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="technical-label transition-colors hover:text-[var(--color-accent)]"
+                style={{ color: "var(--color-body)" }}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          <CommandPalette />
+        </div>
 
         <button
           type="button"

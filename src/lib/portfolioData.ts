@@ -179,7 +179,7 @@ export const WORK_ITEMS: WorkItem[] = [
     slug: "admind",
     name: "AdMind",
     shortDescription:
-      "Multi-crate pure-Rust SaaS backend built with Axum, SQLite (WAL + foreign keys), Argon2id authentication, API keys, background job workers, and strict workspace verification.",
+      "A Rust-based automation and operations platform designed around isolated workspaces and reliable background execution—built with Axum, workspace-scoped auth and API keys, SQLite WAL storage, and containerized tooling.",
     category: "Backend & Infrastructure",
     status: "Active Development",
     visibility: "Private",

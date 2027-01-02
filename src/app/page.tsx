@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import {
   SITE_PROFILE,
   WORK_ITEMS,
@@ -9,6 +9,8 @@ import {
   ExpandableProjectSection,
   InlineDocumentViewer,
 } from "@/components/OnePagePortfolioClient";
+import { MediGuardStepper } from "@/components/MediGuardStepper";
+import { ScraperFreeContact } from "@/components/ScraperFreeContact";
 
 const EXPERTISE_GROUPS = [
   {
@@ -100,32 +102,21 @@ export default function HomePage() {
               {SITE_PROFILE.name} · {SITE_PROFILE.location}
             </p>
             <h1 className="type-hero mt-5 max-w-[16ch]">
-              {SITE_PROFILE.heroHeadline}
+              I build software systems that solve real problems.
             </h1>
-            <p className="type-lead mt-6">{SITE_PROFILE.heroSummary}</p>
+            <p className="type-lead mt-6">
+              Backend engineering, data infrastructure, Rust and Python systems, and applied AI—built in Dhaka, Bangladesh.
+            </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <a href="#work" className="btn-primary">
-                Explore engineering work
+                See the work
               </a>
-              <a href="#contact" className="btn-secondary">
+              <a href="#principles" className="btn-secondary">
+                How I think
+              </a>
+              <a href="#contact" className="btn-text ml-2">
                 Contact
-              </a>
-              <a
-                href={SITE_PROFILE.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-text ml-2"
-              >
-                GitHub <ArrowUpRight className="btn-arrow h-3.5 w-3.5" />
-              </a>
-              <a
-                href={SITE_PROFILE.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-text"
-              >
-                LinkedIn <ArrowUpRight className="btn-arrow h-3.5 w-3.5" />
               </a>
             </div>
           </div>
@@ -142,7 +133,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 02 — SELECTED WORK + INLINE CASE STUDIES + FULL 16-PROJECT ARCHIVE (WHITE CANVAS) */}
+      {/* 02 — MEDIGUARD INTERACTIVE VERIFICATION FLOW + WORK ARCHIVE */}
+      <section id="mediguard" className="ds-section scroll-mt-20 pb-0">
+        <div className="ds-container">
+          <MediGuardStepper />
+        </div>
+      </section>
+
       <section id="work" className="ds-section scroll-mt-20">
         <div className="ds-container">
           <ExpandableProjectSection
@@ -153,9 +150,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 03 — ENGINEERING EXPERTISE (OCCASIONAL #F7F6F3 SURFACE) */}
+      {/* 03 — ENGINEERING EXPERTISE & PRINCIPLES (OCCASIONAL #F7F6F3 SURFACE) */}
       <section
-        id="expertise"
+        id="principles"
         className="ds-section scroll-mt-20 border-y"
         style={{
           background: "var(--color-surface)",
@@ -500,58 +497,7 @@ export default function HomePage() {
             </h2>
           </div>
           <div className="lg:col-span-6">
-            <div className="border-t" style={{ borderColor: "var(--color-border-strong)" }}>
-              <a
-                href={`mailto:${SITE_PROFILE.email}`}
-                className="flex items-center justify-between border-b py-4 text-[15px] font-medium transition-colors hover:text-[var(--color-accent)]"
-                style={{
-                  borderColor: "var(--color-border-strong)",
-                  color: "var(--color-ink)",
-                }}
-              >
-                <span>{SITE_PROFILE.email}</span>
-                <Mail className="h-4 w-4" style={{ color: "var(--color-accent)" }} />
-              </a>
-              <a
-                href={SITE_PROFILE.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between border-b py-4 text-[15px] font-medium transition-colors hover:text-[var(--color-accent)]"
-                style={{
-                  borderColor: "var(--color-border-strong)",
-                  color: "var(--color-ink)",
-                }}
-              >
-                <span>WhatsApp · {SITE_PROFILE.whatsapp}</span>
-                <ArrowUpRight className="h-4 w-4" style={{ color: "var(--color-accent)" }} />
-              </a>
-              <a
-                href={SITE_PROFILE.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between border-b py-4 text-[15px] font-medium transition-colors hover:text-[var(--color-accent)]"
-                style={{
-                  borderColor: "var(--color-border-strong)",
-                  color: "var(--color-ink)",
-                }}
-              >
-                <span>LinkedIn</span>
-                <ArrowUpRight className="h-4 w-4" style={{ color: "var(--color-accent)" }} />
-              </a>
-              <a
-                href={SITE_PROFILE.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between border-b py-4 text-[15px] font-medium transition-colors hover:text-[var(--color-accent)]"
-                style={{
-                  borderColor: "var(--color-border-strong)",
-                  color: "var(--color-ink)",
-                }}
-              >
-                <span>GitHub</span>
-                <ArrowUpRight className="h-4 w-4" style={{ color: "var(--color-accent)" }} />
-              </a>
-            </div>
+            <ScraperFreeContact />
           </div>
         </div>
       </section>

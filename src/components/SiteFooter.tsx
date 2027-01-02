@@ -36,18 +36,10 @@ export function SiteFooter() {
             LinkedIn
           </a>
           <a
-            href={SITE_PROFILE.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#contact"
             className="transition-colors hover:text-[var(--color-accent)]"
           >
-            WhatsApp
-          </a>
-          <a
-            href={`mailto:${SITE_PROFILE.email}`}
-            className="transition-colors hover:text-[var(--color-accent)]"
-          >
-            Email
+            Contact
           </a>
         </div>
       </div>
