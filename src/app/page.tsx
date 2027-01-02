@@ -141,7 +141,7 @@ export default function HomePage() {
 
       {/* 02 — THE GRAND CURIOSITY CABINET (WIDE GALLERY BREAKOUT — ZERO OVERLAP) */}
       <section id="atlas" className="ds-section scroll-mt-20 pb-0">
-        <div id="work" className="mx-auto w-full max-w-[1380px] scroll-mt-20 space-y-6 px-5 md:px-7 lg:px-10">
+        <div id="work" className="mx-auto w-full max-w-[1440px] scroll-mt-20 space-y-6 px-4 md:px-6 lg:px-6">
           <div className="max-w-2xl">
             <p className="technical-label" style={{ color: "var(--color-accent)" }}>
               {SECTION_COPY.atlas.eyebrow}

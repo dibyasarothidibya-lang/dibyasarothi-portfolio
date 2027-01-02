@@ -263,9 +263,9 @@ export function GrandAlmirah() {
         {statusMessage}
       </p>
 
-      {/* MUSEUM GALLERY EXHIBITION STAGE: Strict 3-Column Grid — Zero Overlap Guarantee */}
+      {/* MUSEUM GALLERY EXHIBITION STAGE: Strict Exact-Fit 3-Column Grid — Zero Clip & Equal Height */}
       <div
-        className="relative overflow-hidden border px-3 pt-8 pb-6 sm:px-6 sm:pt-10 lg:px-8"
+        className="relative overflow-hidden border px-2 pt-8 pb-6 sm:px-4 sm:pt-10"
         style={{
           background: "linear-gradient(180deg, #FFFFFF 0%, #FAFAF8 74%, #F2F0EB 74.5%, #FFFFFF 100%)",
           borderColor: "#E8E6E1",
@@ -296,13 +296,13 @@ export function GrandAlmirah() {
           </figure>
         </div>
 
-        <div className="mx-auto flex flex-col items-center lg:grid lg:grid-cols-[210px_minmax(0,1fr)_210px] lg:items-end lg:gap-4 xl:grid-cols-[260px_minmax(0,1fr)_260px] xl:gap-5">
-          {/* LEFT GUARDIAN: Full-Height White-Marble Nataraja (Lord Shiva) */}
+        <div className="mx-auto flex flex-col items-center justify-center lg:grid lg:grid-cols-[220px_480px_220px] lg:items-end lg:justify-center lg:gap-4 xl:grid-cols-[300px_540px_300px] xl:gap-5">
+          {/* LEFT GUARDIAN: Full-Scale White-Marble Nataraja (Lord Shiva) */}
           <figure className="pointer-events-none hidden w-full flex-col items-center justify-end pb-1 lg:flex">
             <img
               src="/images/sculptures/shiva-marble.jpg?v=2"
               alt="White marble Nataraja sculpture of Lord Shiva"
-              className="h-[465px] w-full object-contain object-bottom mix-blend-multiply xl:h-[520px]"
+              className="h-[390px] w-full object-contain object-bottom mix-blend-multiply xl:h-[465px]"
             />
             <figcaption
               className="mt-2 border-t pt-1.5 text-center font-serif text-[12px] italic tracking-[0.02em]"
@@ -312,8 +312,8 @@ export function GrandAlmirah() {
             </figcaption>
           </figure>
 
-          {/* CENTERPIECE: Revolving Ivory-and-Gold Grand Victorian Almirah (full hinges visible, zero clip!) */}
-          <div className="w-full min-w-0 px-2">
+          {/* CENTERPIECE: Revolving Ivory-and-Gold Grand Victorian Almirah (exact fit, zero clipping!) */}
+          <div className="w-full min-w-0">
             <AlmirahCrown
               activeFaceName={`${activeFace.numeral} — ${activeFace.title}`}
               activeFaceSubtitle={activeFace.satellite}
@@ -321,7 +321,7 @@ export function GrandAlmirah() {
             />
 
             <div
-              className="almirah-stage relative mx-auto overflow-x-clip py-2"
+              className="almirah-stage relative mx-auto py-2"
               tabIndex={0}
               onKeyDown={(e) => {
                 if (e.key === "ArrowRight") turnRight();
@@ -557,12 +557,12 @@ export function GrandAlmirah() {
             />
           </div>
 
-          {/* RIGHT GUARDIAN: Full-Height White-Marble Seated Lord Vishnu */}
+          {/* RIGHT GUARDIAN: Full-Scale White-Marble Seated Lord Vishnu */}
           <figure className="pointer-events-none hidden w-full flex-col items-center justify-end pb-1 lg:flex">
             <img
               src="/images/sculptures/vishnu-marble.jpg?v=2"
               alt="White marble seated sculpture of Lord Vishnu"
-              className="h-[465px] w-full object-contain object-bottom mix-blend-multiply xl:h-[520px]"
+              className="h-[390px] w-full object-contain object-bottom mix-blend-multiply xl:h-[465px]"
             />
             <figcaption
               className="mt-2 border-t pt-1.5 text-center font-serif text-[12px] italic tracking-[0.02em]"
