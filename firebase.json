@@ -8,12 +8,6 @@
     ],
     "cleanUrls": true,
     "trailingSlash": true,
-    "rewrites": [
-      {
-        "source": "/api/**",
-        "function": "api"
-      }
-    ],
     "headers": [
       {
         "source": "**/*.html",
@@ -25,8 +19,5 @@
         ]
       }
     ]
-  },
-  "functions": {
-    "source": "functions"
   }
 }

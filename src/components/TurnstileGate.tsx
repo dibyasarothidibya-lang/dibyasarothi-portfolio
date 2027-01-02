@@ -48,6 +48,8 @@ export function useProtectedGate() {
   return useContext(GateContext);
 }
 
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "";
+
 export function ProtectedDataProvider({ children }: { children: React.ReactNode }) {
   const [data, setData] = useState<ProtectedData | null>(null);
   const [status, setStatus] = useState<GateContextValue["status"]>("checking");
@@ -55,7 +57,7 @@ export function ProtectedDataProvider({ children }: { children: React.ReactNode 
 
   useEffect(() => {
     let active = true;
-    fetch("/api/protected", { credentials: "same-origin" })
+    fetch(`${API_BASE}/api/protected`, { credentials: "include" })
       .then(async (res) => {
         if (!active) return;
         if (res.ok) {
@@ -113,10 +115,10 @@ export function TurnstileVerificationCard() {
           setLocalStatus("verifying");
           setLocalError(null);
           try {
-            const res = await fetch("/api/verify", {
+            const res = await fetch(`${API_BASE}/api/verify`, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              credentials: "same-origin",
+              credentials: "include",
               body: JSON.stringify({ token }),
             });
             const body = await res.json();

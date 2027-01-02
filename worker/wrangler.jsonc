@@ -1,0 +1,11 @@
+{
+  "name": "dibyasarothi-portfolio-gate",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-01-01",
+  "r2_buckets": [
+    {
+      "binding": "PRIVATE_ASSETS",
+      "bucket_name": "dibyasarothi-private-assets"
+    }
+  ]
+}
