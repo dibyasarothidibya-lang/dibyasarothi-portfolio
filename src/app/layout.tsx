@@ -40,6 +40,14 @@ export const metadata: Metadata = {
   description:
     "Single-page engineering portfolio of Dibya Sarothi Simanta (Dhaka, Bangladesh). Backend systems, full-stack web applications, data pipelines, and applied AI.",
   metadataBase: new URL("https://dibyasarothi.is-a.dev"),
+  icons: {
+    icon: [
+      { url: "/dibya-icon-32.png?v=2", sizes: "32x32", type: "image/png" },
+      { url: "/dibya-icon.png?v=2", sizes: "256x256", type: "image/png" },
+    ],
+    shortcut: "/dibya-icon-32.png?v=2",
+    apple: "/apple-touch-icon.png?v=2",
+  },
   openGraph: {
     title: "Dibya Sarothi Simanta — Software Developer",
     description:
